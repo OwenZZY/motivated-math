@@ -1,0 +1,197 @@
+% !TEX root = ./csi-main.tex
+\chapter{Advancing from Calculus}
+
+As we have proceeded with a rich amount of knowledge in probability theory, we are geniously equipped with enough intuition on the notations. In this chapter, we advance to unify random variables and introduce more notions in 
+
+
+A probability space $(\Omega, \calF, \pp)$ is also known as a {\em measure space} with an extra condition such that $\pp(\Omega) = 1$. 
+
+
+Consid
+
+\section{A brief introduction to measure}
+
+We won't delve into measure theory in depth, but will only cover what is sufficient for the narrative so that, later, the narrative flows more smoothly. First, we ``add'' another element to the real number set. Note that the set of non-negative real numbers is sometimes equivalently denoted by $\rr_+ = [0, \infty)$, where $\infty$ is a notion standing for an element $\infty\not\in\rr_+$ and is comparable with all real numbers such that 
+\[ \forall x\in \rr,\, x <\infty. \] 
+\begin{definition}[The Infinity]
+We define $\infty$ to be an abstract element (having no internal structure), not in $\rr$, and possessing the following properties where
+\begin{itemize}[noitemsep]
+\item $\forall x\in\rr,\,\, x < \infty$; 
+\item $\forall x\in\rr,\,\, x+\infty = \infty$;
+\item If there is another element $\infty'$ so that it satisfies the above conditions, then $\infty = \infty'$. 
+%there is a unique isomorphism $\phi$ so that 
+%\[ \psi: \rr\cup\{\infty\} \to \rr\cup\{\infty'\} \]
+%where $\psi(x) = x$ for all $x\in\rr$, $\psi(\infty) = \infty'$. 
+\end{itemize}
+We therefore may write $[0, \infty)\cup \{\infty\} = [0, \infty]$. 
+\end{definition}
+
+We may also define $-\infty$ similarly, with some symmetric property; however, defining both $\infty$ and $-\infty$ can lead to a messy rabbit hole. In this booklet (and generally for measure theory) we care only about $\infty$. Therefore, we leave the readers to decide if they want a detour to the full extension of $\rr\cup\{-\infty, \infty\}$.
+
+%By introducing the abstract element $\infty$, 
+
+Let $\Omega$ be a set, $\calF$ is a $\sigma$-algebra on $\Omega$. Recall that $\pp$ is a probability function that satisfies a few rules, one of which is that $\pp(\Omega) = 1$; simply remove this rule, then $\pp$ is a measure. In particular, a measure is a function $\mu: \calF \to [0, \infty]$. 
+
+A common measure is the Lebesgue measure. Consider $\Omega = \rr$; the {\em Borel $\sigma$-algebra} on $\rr$, denoted by $\calB(\rr)$, is the minimal $\sigma$-algebra so that it contains all intervals of $\calB(\rr)$. The {\em Lebesgue measure $\lambda$ on $\rr$}, which we do not formally define here, is a measure that possesses satisfies that,  
+%\[\lambda: \calB(\rr) \to [0, \infty] \] 
+for any $a, b\in\rr$ such that $a<b$, every component with endpoints $a$ and $b$, such as $I \in \{(a, b), [a, b), (a, b], [a, b]\}$ has 
+\[\lambda(I) = b - a; \] and for any unbounded collection of intervals $I$, such as $\rr$ and $\rr_+$, we have $\lambda(I) = \infty$. In a way, measures on $\calB(\rr)$ assign weights to intervals; especially, Lebesgue measure assigns equal weight to intervals with equal length, and singletons, intervals with no length, have weight 0.  
+%\[ \int_A f(x) ~\dd x = \int_A f ~\dd\lambda. \] 
+
+
+We leave the full definitions to analysts and measure-theoretists. Where the above two properties do not make it the definition of $\lambda$, it is that $\calB(\rr)$ is ``too large'' and contains, by the Axiom of Choice, some set that violates the intuitive ``sum over interval.''
+
+
+Note that, we may now define {\em almost everywhere} formally such that, given a measure space $(\Omega, \calF, \mu)$, two functions $f, g$ defined on $\Omega$ are {\em equal $\mu$-almost everywhere} if any set $N\in\calF$ such that 
+\[\text{for all}~x\in N,\,\, f(x) \neq g(x), \]
+has that  $\mu(N) = 0. $
+
+%\subsection{Lebesgue Integral}
+
+In order to {\bf not} fall into the trap of playing with symbols, we consider the following definitions of integrals; non-rigorously, a big difference between a Riemann integral and a Lebesgue integral is that the definition invokes the Axiom of Choice. Given $\Sigma_X$ and $\Sigma_Y$ being $\sigma$-alebras of $X$ and $Y$, respectively; a function $f: X\to Y$ is {\em $(\Sigma_X, \Sigma_Y)$-measurable} if, for all $B \in \Sigma_Y$, there is some $A\in \Sigma_X$ so that $f(A) = B$. As a special case, we say $f$ is {\em $\Sigma_X$-measurable} if $\Sigma_Y$ is some well-understood $\sigma$-algebra such as $\calB(\rr)$ and $\calB(\rr)$. 
+
+Let $(\Omega, \calF, \mu)$ be a measure space and let $A\in\calF$. A $\calF$-measurable function $f: A \to [0, \infty)$ is said to be simple if the image $\operatorname{im}(f)$ is a finite set. That is, there exists $n\in\nn$, such that there is a partition $A = A_1 \cup A_2\cup\dots \cup A_n$ and a list of real numbers $c_1, c_2,\dots, c_n\in\rr_+$ so that, for all $x\in A$, 
+\[ s(x) = \sum_{i = 1}^n c_i \bm1_{A_i}(x); \]
+that is, since $A_i$-s partitions $A$, precisely one $i\in\{1,2,\dots,n\}$ has that $\bm1_{A_i}(x) = 1$ and $s(x) = c_i$ when $x\in A_i$. 
+%; \quad\text{or equivalently, } s(x) = c_i \] if $x\in A_i$.
+%A {\em finite measurable partition} of $A$ is a partitioning of $A$ into finitely many subsets $A = A_1 \cup A_2 \cup \dots \cup A_n$ where $A_i \in \calF$ for all $n \in \nn$. A function $s: A\to\rr_+$ is said to be {\em simple} if there is a finite measurable partition of $A_1 \cup A_2\cup \dots \cup A_n$ and $c_1, c_2, \dots, c_n \in \rr_+$ so that 
+The {\em integral of a simple function over $A$, given the partition and coefficients}, is defined as 
+\[ \int_A s ~\dd \mu := \sum_{i = 1}^n c_i \mu(A_i). \]
+We omit the proof of the well-definedness of this integration and leave it to the readers. For any non-negative function $f:A\to [0,\infty)$; the integral of $f$ is 
+\[ \int_A f~\dd\mu = \sup\left\{ \int_A s~\dd \mu : \text{$s$ is simple with } 0 \leq s\leq f \right\},\]
+where the comparison $0\leq s \leq f$ is pointwise. We may note that the integral is defined once it is bounded from above. With this definition, the ordinary Riemann integral coincides with integrating with respect to the Lebesgue measure $\lambda$ such that 
+\[ \int_a^b\! f(x)~\dd x = \int_{[a, b]} f~\dd \lambda.  \]
+Virtually, there is no difference since if you only keep your eyes on continuous functions over $A$, then the two integrals are identical. In contrast, the Lebesgue integral relaxes the requirement of continuity, which always implies integration over an interval. In the Lebesgue integral, we may assign weights to singletons and calculate the sum over the corresponding measure. 
+
+By definition, we may observe the linearity of an integral. 
+\begin{lemma}
+Let $(\Omega, \calF, \mu)$ be a measure space. If $f, g: \Omega \to [0, \infty)$ are two $\calF$-measurable functions and $a, b\in\rr$, then 
+\[ \int_A af + bg ~\dd\mu = a \int_A f~\dd\mu + b \int_A g ~\dd\mu. \tag*{\qedsymbol} \]
+\end{lemma}
+
+In particular, if we set $a = -1$ and $b=0$, we have that 
+\[ \int_A -f ~\dd\mu = - \int_A f~\dd\mu. \]
+For a function $f:\Omega\to\rr$, we define $f^+, f^- : \Omega\to [0, \infty)$ 
+\[ f^+(x) = \left\{
+\begin{array}{ll}
+f(x) & \text{if $f(x)>0$} \\
+0 & \text{otherwise}
+\end{array} \right.
+\quad\text{and}\quad 
+f^-(x) = \left\{
+\begin{array}{ll}
+- f(x) & \text{if $f(x)<0$} \\
+0 & \text{otherwise}
+\end{array}\right. 
+\]
+so that $f^+$ and $f^-$ are both non-negative functions. Suppose that 
+\[\int_{\Omega} f^+ ~\dd\mu < \infty\quad\text{and}\quad\int_{\Omega} f^- ~\dd\mu < \infty,\] we then write $f$ as 
+\[\int_\Omega |f| ~\dd\mu < \infty. \]
+We now may write integrals for functions with any image. 
+
+\begin{definition}
+Let $(\Omega, \calF, \mu)$ be a measure space and $f$ be a $\calF$-measurable function $f: \Omega \to \rr$ such that $\int_\Omega |f| ~\dd\mu < \infty;$ we then write
+\[ \int_\Omega f ~\dd\mu = \int_{\Omega} f^+ ~\dd\mu - \int_{\Omega} f^- ~\dd\mu. \]
+\end{definition}
+
+
+\section{Absolute Continuity and Change of Measure}
+
+Let $\Omega$ and $\calF$ be a set and a $\sigma$-algebra of it and $\nu$ and $\mu$ be two measures defined over $\calF$; we say {\em $\nu$ is absolutely continuous with respect to $\mu$}, denoted by $\nu \ll \mu$ if, for every $A\in \calF$, we have that 
+\[ \mu(A) = 0 \imp \nu(A) = 0. \]
+In other words, the support of $\nu$ is bounded by the support of $\mu$. The Radon-Nikodym Theorem states the unique determination between the two. 
+
+\begin{theorem}[Radon-Nikodym Theorem]\label{thm:rn-theorem}
+Let $(\Omega, \calF, \nu)$ and $(\Omega, \calF, \mu)$ be measure spaces such that $\nu \ll \mu$; there exists a function $f:\Omega \to [0, \infty)$ so that for all $ A\in\calF$, 
+\[ \nu(A) = \int_A f ~\dd \mu. \]
+Further, if any other $g$ satisfies $\nu(A) = \int_A g ~\dd \mu$, then $f = g$. 
+\end{theorem}
+The real-valued function $f:\Omega \to [0, \infty)$ that satisfies the Radon-Nikodym Theorem for $\nu \ll \mu$ is denoted by 
+\[ f = \frac{\dd \nu}{\dd \mu} \]
+and is also known as the {\em Radon-Nikodym derivative}. 
+
+
+
+
+\begin{proposition}[Change of Variables]\label{prop:cov-measure}
+Let $(\Omega, \calF, \mu)$ and $(\Omega, \calF, \nu)$ be measure spaces such that $\nu\ll \mu$. 
+Suppose $f, g:\Omega \to \rr$ are functions where $f$ is non-negative $\calF$-measurable function and $g =\frac{\dd\nu}{\dd\mu}$; we have that 
+\[\int_A f ~\dd \nu = \int_A fg~\dd \mu. \]
+\end{proposition}
+
+This is a core of the Lebesgue integral and, in particular, the nature of it is to decompose a function into its positive and negative parts so each part can be 
+
+In particular, using this notation gives us some syntax sugar in calculus. 
+
+\begin{corollary}\label{cor:change-of-variable}
+Let $\nu, \mu, \xi$ be measures defined on a $\sigma$-algebra $\calF$ such that $\rho \ll \nu \ll \mu$; 
+\[ \frac{\dd \rho}{\dd \mu} = \frac{\dd \rho}{\dd \nu} \frac{\dd \nu}{\dd \mu}. \]
+\end{corollary}
+\begin{proof}
+By the definition of a Radon-Nikodym derivative, we have that the unique functions 
+\[ g = \frac{\dd \rho}{\dd \nu}\qquad\text{and}\qquad f= \frac{\dd \nu}{\dd \mu}. \]
+By Proposition~\ref{prop:cov-measure}, for any $A \in \calF$, we have that
+\[ \rho(A) = \int_A g ~\dd\nu = \int_A g \left(\frac{\dd\nu}{\dd\mu}\right) ~\dd \mu = \int_A gf ~\dd\mu \]
+by substitution. By Theorem~\ref{thm:rn-theorem}, we have that 
+\[ \frac{\dd \rho}{\dd \nu} \frac{\dd \nu}{\dd \mu} =  gf = \frac{\dd\rho}{\dd\mu} \]
+is the unique representation. 
+\end{proof}
+
+%\subsection{Riemann integral}
+
+We study the Riemann integral in measure theory language to clarify some notions in order to, again, avoid using tricks like $\dd y/\dd x = y/x$. 
+
+By Radon-Nikodym Theorem, Reimann integral of a continuous function $f$ over $\rr$, in fact, defines another measure $\mu$ that is unique, and $\mu$ ``induces'' the antiderivative of $f$, denoted by $F$ so that every component $I$ of $\rr$ with endpoints $a, b\in\rr$, with $a<b$, has that 
+\[ \mu(I) = \int_{I} f ~\dd\lambda = \int_a^b f(x) ~\dd x = F(b) - F(a). \]
+In particular, suppose $f$ is continuous at $x\in\rr$, we have $h$ sufficiently small so that 
+\[ \mu([x, x+h)) = \int_{x}^{x+h} f(t) ~\dd t \quad\text{and} \quad \lambda([x, x+h)) =  h; \]
+so, literally, we have 
+\[ \frac{\mu([x, x+h))}{\lambda([x, x+h))} = \frac{F(x + h) - F(x)}{h} = \frac1h\int_{x}^{x+h} f(t) ~\dd t \]
+We may then apply an $\epsilon$-$\delta$ argument on the continuity, and obtain that $\lim_{h\to 0} \frac1h\int_{x}^{x+h} f(t)~\dd t = f(x). $  In other words, as long as $f$ is continuous at $x$, then 
+\[\lim_{h\to 0}\frac{\mu([x, x+h))}{\lambda([x, x+h))} = f(x) = \frac{\dd\mu}{\dd\lambda}(x). \]
+Using this convention, we may then denote the {\em infinitesimal} at $x$ to that $\dd x = [x, x+h)$ for arbitrarily small $h>0$,
+\[  f(x) = \frac{\dd \mu}{\dd \lambda}(x) = \frac{\mu(\dd x)}{\lambda(\dd x)}\quad \text{and, thus,} \quad f(x)\lambda(\dd x) = \mu(\dd x) \]
+is but a notation that should be understood by substituting the equations back. 
+%\section{Measure-theoretic language in probability}
+\section{Random Variables Revisted}
+
+We now formally state the definition of a random variable, though the previous intuition of a random variable being a notation or an observation remains valid. Given a probability space $S = (\Omega, \calF, \pp)$, a {\em random variable} defined on $S$ is a value-assigning $\calF$-measurable function $X: \Omega \to \rr$ and, when we talking about quantities like the expectation $\ee[X]$ or $\var(X)$, we are considering the probability space 
+\[ \left( \rr, \quad \calB(\rr),\quad \pp\circ (X^{-1}) \right). \]
+We usually denote $\pp_X = \pp\circ(X^{-1}):\calB(\rr)\to\rr$. In particular, now, for some collections of intervals $B\in\calB(\rr)$, the notation $X\in B$ should be interpreted as, for $A = X^{-1}(B)$, $\pp(X\in B) = \pp_X(B) = \pp(X^{-1}(B))  = \pp(A)$, and we have this chain of mappings and the corresponding measures so that 
+\[ \begin{array}{ccccc}
+\calB(\rr) & \to & \calF & \to & \rr. \\
+\pp_X &  & \pp &  & \lambda. \\
+\end{array}
+\]
+
+\begin{example}
+A common example is when we use $X = \mathrm{id}$ when $\Omega \subset \rr$ already. 
+\end{example}
+
+For a continuous random variable $X$ defined over a probability space $(\Omega, \calF, \pp)$, let $B\in\calB(\rr)$ and $A = X^{-1}(B)$, we have that $\pp_X(B) = \pp\circ(X^{-1})(B) = \pp(A)$ defined by 
+\[ \int_A f_X(x)~\dd x = \int_A f_X~\dd\lambda = \int_A \frac{\dd\pp_X}{\dd\lambda} ~\dd\lambda = \int_A~\dd\pp_X \]
+by, Proposition~\ref{prop:cov-measure}, the change of variables (measure). 
+Similarly, we have $\ee[X]$ being
+\[ \ee[X] = \int_\Omega x f_X(x) ~\dd x = \int_\Omega X \frac{\dd \pp_X}{\dd \lambda} ~\dd \lambda = \int_\Omega X~ \dd \pp_X. \]
+
+It seems there are further connections between density functions and moments, but as far as primitive and general conditions go, there are none; that is, given a sequence of moments $(\ee[X^k])_{k\in\nn}$, we may not recover the density function $f$. 
+
+
+
+\begin{remark} Note that it is generally fine to have some measure $\pp_X \not\ll \lambda$. 
+\end{remark}
+[... talk about that generally $\dd \pp_X /\dd \pp$ is werid to talk about. ]
+
+
+%
+%A measure $\mu$ is a function defined on $\calF$ satisfying that 
+%\begin{itemize}[noitemsep]
+%\item $\mu(\emptyset) = 0$,
+%\item If $(A_i)_{i\in\nn}$ is a sequence of mutually disjoint events, then 
+%\[ \lim_{n\to\infty} \mu\left( \bigcup_{i=1}^n A\right) = \lim_{n\to\infty} \sum_{i=1}^n \mu( A).  \]
+%\end{itemize}
+%The triple $(\Omega, \calF, \mu)$ then is a measure space. 
+%
+
+
+

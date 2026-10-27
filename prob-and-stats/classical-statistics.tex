@@ -1,0 +1,151 @@
+% !TEX root = ./csi-main.tex
+\chapter{Classical Inference}
+
+We started in Chapter 1 by stating that a probability space is defined by a quadruple $(\Omega, {\cal F}, \Theta, \pp_\theta)$ of an outcome space, an event space, a parameter space, and a probability measure. We omit the parameters and their space $\Theta$ because, in Bayesian statistics, we assume the probability space is clear and that $\theta$ is an array of assumed and hypothetical values. For instance, a fair coin flip experiment is a Bernoulli random variable with the probability of landing on a head being $p$; here, the controlling parameter consists of a single element $\theta = p$ and the parameter space is the interval $\Theta_{\mathrm{Ber}} = [0, 1]$. For a normally distributed random variable $X \sim {\cal N}(\mu, \sigma^2)$. Here, the parameter is $\theta = (\mu, \sigma^2)$ is a pair and $\Theta_{\mathrm{Normal}} = \rr\times \rr_+$. However, the question is: how do we determine whether the coin is actually fair; that is, $ p = 1/2$? How do we know a normal distribution actually has a mean of $\mu$ and variance $\sigma^2$? 
+
+In contrast to Bayesian probability, classical statistical inference assumes the domain $\Theta$ but assumes no knowledge of the actual parameter $\theta$ and, sometimes even more, of $\pp_\theta$; it draws all conclusions from the statistical model and the observed data. We may only {\em estimate a value for $\theta$} from existing observation; say, $\hat\theta\in \Theta$ is an {\em estimate} of $\theta$. 
+%Note that it seems contradictory: though we mentioned the no-knowledgeness of $\theta$ and $\Theta$, we generally ``believe'' that $\theta$ lives in $\Theta$. Further, we usually assume that $\Theta$ is a subset of a Euclidean space such as $\rr^d$ for some $d\in \nn$. 
+
+
+{\footnotesize 
+\begin{table}[htbp]
+\begin{tabular}{| c | >{\raggedright\arraybackslash}p{2cm} | p{3cm} |>{\raggedright\arraybackslash}p{4cm}|}\hline
+ & \textbf{Name} & \textbf{Object Type} & \textbf{Description} \\\hline\hline
+$\Omega$ & Outcome Space & Set &  \\\hline
+$\mathcal{F}$ & Event Space & Collection of Subsets of $\Omega$ &  \\\hline
+$\Theta$ & Parameter Space & Set & The assumed, concrete domain from which the true parameter $\theta$ is drawn. \\\hline
+$\theta$ & True Parameter & $\theta\in\Theta$ hypothetically & The fixed, hypothetical, unknown value that governs $\pp_{\theta}$. \\\hline
+$\pp_{\theta}$ & Probability Distribution & $[0, 1]$-valued Function with controlling parameter $\theta$ & \\\hline
+$x$ or $\omega$ & A realization or an observation & $x, \omega \in \Omega$ & The specific observed data points, an outcome of a random variable. \\\hline
+$g_n$ & Estimator Rule & $\Theta$-valued Function defined on $\Omega^n$ & Extened to be defined on lists of random variables \\ \hline
+$\hat{\theta}_n$ & Estimate & $\hat\theta\in\Theta$ &  $\hat{\theta}_n = g_n(x_1, \dots, x_n)$ a concrete instance. \\\hline
+$\hat{\Theta}_n$ & Estimator & Random Variable & Random variable obtained by applying $g_n$ tranformation on a list of random variables, $\hat{\Theta}_n = g_n(X_1, \dots, X_n)$. \\\hline
+$\tilde{\Theta}_n$ & Estimation Error & Random Variable & $\tilde{\Theta}_n = \hat{\Theta}_n - \theta$ \\\hline
+$\mathsf{b}_{\theta}(\hat{\Theta}_n)$ & Bias of $\hat\Theta_n$ & Expectation & The expected estimation error: $\mathsf{b}_{\theta}(\hat{\Theta}_n) = \mathbb{E}_{\theta}[\tilde{\Theta}_n] = \mathbb{E}_{\theta}[\hat{\Theta}_n] - \theta$. \\\hline
+\end{tabular}
+\end{table}
+}
+%\caption{Symbolic notation used in this section.}
+%\label{tab:symbols}
+
+
+Given $S = (\Omega, \mathcal F, \Theta, \pp_\theta)$, a device that awaits observations and generates an estimate is called an {\em estimating rule}. We are usually interested in a generic family of such estimators taking in arbitrarily many observations, and they are specified by a list of $\Theta$-valued functions that take as input a list of observed outcomes in $\Omega$; namely, $\{g_n: n\in\nn\}$ such that 
+\[\begin{array}{cccc}
+g_n: & \Omega^n & \to & \Theta  \\
+ & (x_1, x_2, \dots, x_n) & \mapsto & \hat\theta_n
+\end{array}\] 
+for each $n\in\nn$, where the subscript is usually dropped and implied by the number of inputs. We extend such devices $g_n$ to a list of random variables so that it outputs another random variable; we denote and define this process by 
+\[\hat\Theta_n = g(X_1, X_2, \dots, X_n)\] and also refer to $\hat\Theta$ as an {\em estimator}. In short, an estimating rule is a transformation, and an estimate is a transformed random variable. 
+
+In practice, an estimator estimates a value from a list of observed outcomes from repeated experiments; theoretically, by definition, an estimator is a transformed random variable. 
+% This means that the expectation and variance of an estimate are well-defined; we denote the expectation and variance by 
+%\[\ee_\theta[\hat\Theta_n]~~\text{ and }~~\var_\theta(\hat\Theta_n). \] 
+We are usually interested in a family of estimators of $\theta$ with asymptotic properties that converge as the number of input random variables increases; we are interested in the following quantities, though they are not computable. 
+
+Let $n$ denote an integer representing the number of experiments performed; equivalently, the input number of the estimating rule. Given an estimator $\hat\Theta_n$ of $\theta$, the {\em estimation error} is denoted and defined by $\tilde{\Theta}_n = \hat\Theta_n - \theta$. The {\em bias} of the estimator is denoted and defined by
+\[\rmb_\theta(\hat\Theta_n) = \ee_\theta[\tilde{\Theta}] = \ee_\theta[\hat\Theta_n - \theta] = \ee_\theta[\hat\Theta_n] - \theta. \] 
+The estimator $\hat\Theta$ is {\em unbiased} if $\ee_\theta[\hat\Theta] = \theta$ and is {\em asymptotically unbiased} if $\lim_{n\to \infty} \ee_\theta[\hat\Theta_n] = \theta$. 
+Further, note that the variance of the estimation error is related to the estimate by considering the {\em mean square error}, where
+\[\ee_{\theta}[\tilde{\Theta}_n^2] = \rmb_\theta(\hat\Theta_n)^2 + \var_\theta(\hat\Theta_n) = \var(\hat\Theta). \] 
+If $\hat\Theta$ is unbiased, then the bias and mean square error are the first and the second central moments of it, respectively. 
+%Finally, the hypothetical existence of $\theta$, we say $\lim_{n\to\infty}\Theta_n$ exists and converges to $\theta$.
+
+
+\begin{remark}
+For the rest of the content, we abuse the notation $\theta$ as a variable name since we usually deal with the computable $\hat\theta$. We may use other notations such as $\theta\rast$ to indicate the underlying true parameter, but we will explicitly name the notation for the true parameter. 
+\end{remark}
+
+
+
+
+
+\section{Maximum Likelihood Estimation (Ongoing)}
+
+Let $X = (X_1, X_2, \dots, X_n)$ be a random variable with some outcome space $\Omega_n$, $\theta_X\in \Theta_X$ be the parameter vector of $X$, and $p_X(\cdot; \theta_X):\Omega_n \to \rr$ be the joint probability measure. Let $(x_1, x_2, \dots, x_n)$ be an observation of $X$; the {\em maximum likelihood estimate} of $X$ is defined as 
+\[ \hat\theta_X = \argmax_{\theta_X\in \Theta_X} ~p_X(x_1, x_2, \dots, x_n; \theta_X). \] 
+If $X_1, X_2, \dots, X_n$ are independent and identically distributed random variables, equipped with probability function $p_\theta: \Omega \to \rr$ for some controlling parameter $\theta\in \Theta$, then we have that 
+\[\hat\theta_n = \argmax_{\theta \in \Theta} \prod_{i\in\{1, 2, \dots, n\}}p_\theta(x_i). \] 
+Note that the logarithm function is bijective and increasing over $(0, 1)$; practically, we assume that $p_X(x_i) \neq 0$ always. The maximum likelihood estimate is usually transformed into the {\em log-maximum likelihood estimate} for computational convenience, where 
+\[\hat\theta_n = \argmax_{\theta \in \Theta}\,\log\left(\prod_{i = 1}^n p_\theta(x_i)\right) = \argmax_{\theta \in \Theta}\,\sum_{i = 1}^n \log\left(p_\theta(x_i)\right). \] 
+
+\begin{example}
+Let  $\lambda \in \rr_+$; consider a list of random variables following the exponential distribution $X_1, X_2, \dots, X_n\sim \mathrm{Exp}(\lambda)$. 
+\end{example}
+
+%\section{Estimators for Mean and Variance}
+\section{Unbiased Estimator for Mean}
+\begin{theorem}[Unbiasedness of the Sample Mean]\label{thm:unbiased-sample-mean}
+Let \(X_1, X_2, \dots, X_n\) be independent and identically distributed random variables defined on the probability space \(S = (\Omega, \mathcal{F}, \pp_\theta)\), with controlling parameter \(\theta \in \Theta\). Let $ \mu = \ee_\theta[X_1] $
+be the mean of the underlying distribution $ \pp_\theta $. The estimator
+\[ M_n = \frac{1}{n} (X_1 + X_2 + \dots + X_n). \] is an unbiased estimator of \(\mu\); that is, $\ee_\theta[M_n] = \mu$ for all $\theta \in \Theta.$
+\end{theorem}
+
+\begin{proof}
+Since $X_1, X_2, \dots, X_n$ is a list of identically distributed random variables, we have that \(\ee_\theta[X_1] = \ee_\theta[X_2] = \dots = \ee_\theta[X_n] = \mu\). Hence, by linearity of expectation, we have that 
+\[ \mathbb{E}_\theta[M_n] = \mathbb{E}_\theta\!\left[\frac{1}{n} \sum_{i=1}^n X_i\right]
+= \frac{1}{n} \sum_{i=1}^n \mathbb{E}_\theta[X_i] = \frac{1}{n} \cdot n\mu = \mu. \]
+Therefore, \(M_n\) is unbiased for \(\mu\).
+\end{proof}
+
+Theorem~\ref{thm:unbiased-sample-mean} is an example of an estimator of some property of a distribution. The estimator $M_n$ defined in Theorem~\ref{thm:unbiased-sample-mean}, defined with $n$ i.i.d. random variables, is known as the {\em sample mean}. Since an estimator is a random variable, in addition to its expectation that determines its bias, we can also compute its variance. 
+
+
+We denote by $\ee = \ee_\theta$ where we drop $\theta$. Consider the following quantities. 
+\[ \begin{split}
+\ee\left[\left( \sum_{i=1}^n X_i \right)^2 \right]  & =  \ee\left[\sum_{i = 1}^n X_i^2  + \sum_{i = 1}^n \sum_{j = 1}^n X_iX_j \right] \\ 
+& =  \sum_{i = 1}^n\ee\left[ X_i^2\right]  +  2 \sum_{i = 1}^n \sum_{j > i}  \ee\left[X_iX_j \right] \\ 
+\end{split} \]
+Notice that, since $X_1, X_2, \dots, X_n$ is a list of independent random variables, we have that $\ee[X_iX_j] = \ee[X_i] \ee[X_j]$ for all $i, j \in \{1, 2, \dots, n\}$. We may therefore continue to have 
+\[ \begin{split}
+\ee\left[\left( \sum_{i=1}^n X_i \right)^2 \right]  & =  n \ee[{X_1}^2] + 2\frac{n(n-1)}{2} \ee[X_1]^2 =  n \ee[X_1^2] + n(n-1) \ee[X_1]^2
+\\ 
+\end{split} \] and, thus, 
+\[ \ee[{M_n}^2] = \frac{1}{n^2} \ee\left[ (X_1 + X_2 + \dots + X_n)^2 \right] =  \frac{1}{n}\ee[{X_1}^2] + \frac{n-1}n \ee[X_1]^2 \] 
+Recall that $\ee[M_n] = \ee[X_1]$, for all $\theta \in \Theta$, we have that  
+\[\begin{split} \var_\theta(M_n) ~ & = \ee_\theta[{M_n}^2] - \ee_\theta[{M_n}]^2 \\ 
+& =  \frac{1}{n}\ee_\theta[{X_1}^2] + \frac{n-1}n \ee_\theta[X_1]^2 - \ee_\theta[X_1]^2 \\
+& = \frac{1}{n} \var_\theta(X_1). \end{split}\]
+
+In the above definition of convergence, the lower bound $\epsilon$ on the deviation is called the {\em accuracy level} and $\delta$ is known as the {\em confidence level.} 
+
+\section{Biased and Unbiased Sample Variance}
+
+Note that $\var_\theta(M_n)$ is the variance of the estimator $M_n$, not an estimator of the variance $\sigma^2$ of $X_1$. We now consider the following estimator for the variance $\sigma^2$. 
+
+\begin{theorem}[Biased and Unbiased Sample Variance]\label{thm:unbiased-sample-variance}
+Let $X_1, X_2, \dots, X_n$ be a list of independent and identically distributed random variables. We denote and define the random variables
+\[ S_n^2 = \frac 1n \sum_{i = 1}^n (X_i - M_n)^2 \] and 
+\[ \hat{S_n^2} =  \frac{n}{n-1} S_n^2. \]
+We have that $S_n^2$ is an asymptotically unbiased estimator and $\hat{S_n^2}$ is an unbiased estimator for $\var_\theta(X_1) = \sigma^2. $
+\end{theorem}
+\begin{proof} 
+By expansion, we have 
+\[\begin{split}
+\sum_{i = 1}^n (X_i - M_n)^2~& = \sum_{i = 1}^n ({X_i}^2 - 2X_i M_n +  {M_n}^2) \\
+& = \left( \sum_{i = 1}^n {X_i}^2 \right) - 2 M_n \sum_{i = 1}^n X_i  +  n {M_n}^2 =  \\
+\end{split}\] 
+and 
+\[ \begin{split}
+S_n^2 & = \left(  \frac 1n \sum_{i = 1}^n {X_i}^2 \right) -  2 { M_n}^2   +   {M_n}^2  = \left(  \frac 1n \sum_{i = 1}^n {X_i}^2 \right) -  { M_n}^2  
+\end{split} \]
+Now consider the expectation of $S_n^2$; we drop the subscript $\theta$ since it does not affect our computation and have that 
+\[\begin{split}
+\ee\left[ S_n^2 \right]~ & = \ee\left[\left(  \frac 1n \sum_{i = 1}^n {X_i}^2 \right) -  { M_n}^2   \right] \\
+& =  \ee[ {X_1}^2] - \ee\left[ { M_n}^2   \right]. 
+\end{split}\] 
+Note that $\var({X_1}) = \ee[{X_1}^2] - \ee[X_1]^2$ and $\var(M_n) = \ee[{M_n}^2] - \ee[M_n]^2$ and obtain that 
+\[ \ee\left[ S_n^2 \right] = \left(\var({X_1}) + \ee[X_1]^2\right) - \left(\var(M_n) + \ee[M_n]^2\right) = \var({X_1}) - \var(M_n). \]
+Recall that, $ \var(M_n) = \frac{1}{n} \var(X_1)$ and, therefore, 
+\[ \ee[S_n^2] = \frac{n-1}{n}\sigma^2. \]
+By definition, $S_n^2$ is not an unbiased estimator but is an asymptotically unbiased estimator since $\lim_{n\to\infty} (n-1)/n = 1$.  We then have that 
+\[ \ee[\hat{S_n^2}] =  \frac{n}{n-1} \ee[ S_n^2] = \sigma^2, \]
+which implies that $\hat{S_n^2}$ is an unbiased and consistent estimator. 
+\end{proof}
+For the two variance-related estimators, we may simply refer to them as the {\em biased sample variance}  $S_n^2$ and the {\em unbiased sample variance} $\hat{S_n^2}$. Theorem~\ref{thm:unbiased-sample-mean} and Theorem~\ref{thm:unbiased-sample-variance} indicate that, without any knowledge of the underlying probability distribution, we may estimate the mean and variance of the distribution with a large enough number of experiments. 
+
+\section{Confidence Interval (Ongoing)}
+
+Let $\alpha \in (0, 1)$ and  $\hat\theta^+, \hat\theta^- \in \Theta$. We say the interval $[\hat\theta^-, \hat\theta^+] \subset \Theta$ is an $(1-\alpha)$-confidence interval if 
+\[ \pp_\theta\left( \theta\in [\hat\theta^-, \hat\theta^+]\right) \geq 1 - \alpha \]
+
+

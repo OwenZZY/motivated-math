@@ -1,0 +1,311 @@
+% !TEX root = ./csi-main.tex
+
+
+\chapter{Limiting Theorems for Averages and Fluctuations}
+
+We discuss two classes of limiting theorems in this chapter: Weak Laws of Large Numbers (WLLN) and the Central Limit Theorem (CLT). They are central links between probability theory and practical statistical theory, describing natural phenomena in which repeating the same experiment independently will result in not just a good estimator for its mean and variance, but in the certain property that it converges regardless. Their proofs are usually omitted from many textbooks; however, in this booklet, we have equipped ourselves with preliminary knowledge; moreover, we have well motivated those terms. It is also worth noting that each of WLLN and CLT is not a single theorem but rather a family of laws for sample means under various hypotheses; in this booklet, we list a few of them that are general and iconic. 
+
+We first contextualize Equation~\ref{eqn:e-z-expansion} and draw connections between the Taylor expansion and the characteristic function; this will be a bound used by the proofs of WLLN and CLT. 
+
+\begin{lemma}\label{lemma:te-expansion-3rd-moment}
+Let $X$ be a random variable with a finite $\ee[X]$; the characteristic function of $X$ satisfies 
+\[  \varphi_X(t) = 1  +  \ii t\ee[X] - \frac{t^2}2\ee[X^2] + \frac{\ee[-\ii tX^3 \exp(\ii  X^3)]}{6}t^3. \]
+In particular, if $\ee[X] = 0$ and $\var(X) = 1$, then the modulus of $\varphi_X$ satisfies that 
+\[ |\varphi_X(t) | \leq 1 - \frac{1}2t^2 + \frac{\ee|X^3|}{6}t^3. \]
+\end{lemma}
+\begin{proof}
+Let $f_X$ be the probability density function of some random variable $X$ with outcome space $\cal X$. Consider Equation~\ref{eqn:e-z-expansion} where we Taylor expand $\exp$ at $a=0$ so that
+\begin{equation}\label{eqn:rv-taylor-expansion}\begin{split} 
+\varphi_X(t) = ~&  \int_{\cal X} \exp(\ii t x) f(x) ~\dd x \\
+= ~&  \int_{\cal X} \Big(T_{2, 0}(\exp; t) + R_{2, 0}(\exp; t)\Big)f(x) ~\dd x \\
+= ~&  \int_{\cal X} T_{2, 0}(\exp; t) f(x)~\dd x + \int_{\cal X} R_{2, 0}(\exp; t)f(x) ~\dd x 
+%\left( \sum_{k=0}^2 \frac{(\ii tx)^k}{k!} + \frac 12\int_0^t (t - s)^2 \left(-\ii x^3 \e^{\ii xs}\right)\dd s \right) 
+%=~ & \int_{\cal X} \left(\sum_{k=0}^2 \frac{(\ii tx)^k}{k!}\right)  f(x)  ~\dd x  + \int_{\cal X}  \left(  \frac 12\int_0^t (t - s)^2 \left(-\ii x^3 \e^{\ii xs}\right)\dd s \right) f(x) ~\dd x \\
+\end{split}\end{equation}
+We expand the polynomial term and observe that 
+\[\begin{split} 
+\int_{\cal X} T_{2, 0}(\exp; t) f(x)~\dd x = ~ & \int_{\cal X} \left(\sum_{k=0}^2 \frac{(\ii tx)^k}{k!}\right)  f(x)  ~\dd x \\
+=~ & \int_{\cal X} \frac{(\ii tx)^0}{0!}  f(x)  +  \frac{(\ii tx)^1}{1!}  f(x)  +  \frac{(\ii tx)^2}{2!}  f(x)  ~\dd x \\
+=~ & \int_{\cal X}  f(x) ~\dd x  +  \ii t\int_{\cal X}  x  f(x)  ~\dd x  - \frac{t^2}2 \int_{\cal X}   x^2  f(x)  ~\dd x \\
+ =~ & 1  +  \ii t\ee[X] - \frac{t^2}2\ee[X^2]\\
+ \end{split}\]
+If we assume $\ee[X] = 0$ and $\var(X) = \ee[X^2 - \ee[X]^2] =  \ee[X^2] =  1$, we then have the term simplifies to $\int_{\cal X} T_{2, 0}(\exp; t) f(x)~\dd x  = 1 - \frac{t^2}{2}$. We rearrange the Taylor remainder in Equation~\ref{eqn:rv-taylor-expansion} and apply Fubini's Theorem so that 
+\[ \begin{split}
+\int_{\cal X} R_{2, 0}(\exp; t)f(x) ~\dd x  = ~& \int_{\cal X}  \left(  \frac 12\int_0^t (t - s)^2 \left(-\ii x^3 \e^{\ii xs}\right)\dd s \right) f(x) ~\dd x\\
+=~ &\frac 12     \int_0^t \int_{\cal X}  (t - s)^2 \left(-\ii x^3 \e^{\ii xs}\right) f(x)~\dd x\dd s \\
+=~ &\frac 12     \int_0^t (t - s)^2  \left( \int_{\cal X} -\ii x^3  \e^{\ii xs} f(x)~\dd x \right)\dd s \\
+=~ &\frac 12     \int_0^t (t - s)^2  \ee[ -\ii X^3  \e^{\ii Xs} ]\dd s. 
+\end{split} \]
+We now evaluate the modulus of the remainder. Note that one convenience of raising a power to a complex number, $\exp(\ii X t)$, is that $| \exp(\ii X t) | =  1 = |-\ii|$. We now apply the triangle inequality; we have that 
+\[ \begin{split} 
+\left| \int_{\cal X} R_{2, 0}(\exp; t)f(x) ~\dd x \right| & \leq \frac 12     \int_0^t (t - s)^2  \ee\left| -\ii X^3  \e^{\ii Xs} \right|\dd s \\
+%& = \frac12 \int_0^t (t - s)^2  \ee[\left| X^3 \right| |\e^{\ii Xs} |]\dd s\\
+& = \frac12 \int_0^t (t - s)^2  \ee\left| X^3 \right|\dd s \\
+& = \frac{\ee| X^3 | t^3}6
+\end{split}\]
+This concludes the statement. 
+\end{proof}
+
+%\[ \varphi_{Y}(t) = \ee[\e^{\ii t Y}] = 1  - \frac{t^2}{2}  + \ee\left[\frac 12\int_0^t (t - s)^2 \left(-\ii Y^3 \exp(\ii s Y)\right)\dd s\right]. \] 
+
+\section{Central Limit Theorem}
+
+Let $f, f_n: \rr\to\rr$ for $n\in\nn$. A sequence of functions $(f_n)$ {\em converges pointwise} to $f:\rr\to\rr$ if, for all $x\in\rr$, $f_n(x) \to f(x)$ as $n\to\infty$; precisely, for all $\epsilon \in \rr_{++}$, for each $x\in\rr$, there is some $N = N(\epsilon, x)\in\nn$ so that $|f_n(x) - f(x)|<\epsilon$ for $n > N$; that is, 
+\[ \forall \epsilon \in\rr_{++},~\forall x\in\rr, ~\exists N\in\nn, ~\forall n>N,~ \left|f_n(x) - f(x)\right|<\epsilon. \]
+The sequence $(f_n)$ {\em converges uniformly} to $f$ if, for all $\epsilon \in \rr_{++}$, there is some $N = N(\epsilon)\in\nn$ so that $| f_n(x) - f(x) | < \epsilon$ for every $x\in\rr$ and $n > N$; in its symbolic form, 
+\[ \forall \epsilon\in\rr_{++},  ~\exists N\in\nn,~\forall x\in\rr, ~\forall n>N,~\left|f_n(x) - f(x)\right|<\epsilon. \]
+
+The above are two common notions of convergence of functions; however, pointwise convergence is too weak, and the additional uniformity is too strong for what we need later. We consider some intermediate uniformality for what follows. The sequence $(f_n)$ is {\em locally uniformly convergent} if, for all bounded interval $T$, the sequence of restricted functions $({f_n}|_{T})_{n\in\nn}$ is uniformly convergent. An example of a sequence of functions that is pointwise convergent but not locally uniform is the sequence of functions $(nx(1-x)^n)_{n\in\nn}$ defined on $[0, 1]$; it is pointwise convergent so that $f\equiv 0$, while, for any interval $[0, \delta)$ for $\delta\in(0,1)$, the restricted function does not converge uniformly. For a function $f$ defined on $\cal X$, we denote by $\calC(f)\subset \cal X$ the set of continuous points of $f$. We say a sequence of function $(f_n)_{n\in\nn}$ {\em converges to $f$ at continuous points} if, for all $x\in \calC(f)$, $(f_n(x))_{n\in\nn} \to f(x)$.   
+%]
+\begin{proposition}[L\'evy's Continuity Theorem]
+Let $X_1, X_2, \dots$ be a sequence of random variables; we denote by $F_1, F_2, \dots$  the sequence of cumulative distribution functions and $\varphi_1, \varphi_2, \dots $ the sequence of characteristic functions; the following are equivalent. 
+\begin{itemize}[noitemsep]
+ \item[$(U_0)$] If there is $\psi:\rr\to\cc$ satisfying that $(\varphi_n(0))_{n\in\nn}\to \psi(0)$ and $\psi$ is continuous at 0, then there is a cumulative distribution function $F_X$ of some random variable $X$ so that $(F_n)$ converges to $F_X$ at continuous points and $\psi$ is the characteristic function of $X$. 
+ \item[$(C)$] If there is a cumulative distribution function $F_X$ such that $(F_n)$ converges to $F_X$ at continuous points, then the convergence $(\varphi_n) \to \varphi_X$ is locally uniform, where $\varphi_X$ is the characteristic function of $X$. 
+ \item[$(U_\rr)$] If there is $\psi:\rr\to\cc$ satisfying that $(\varphi_n)$ locally uniformly converges to $\psi$, then there is a cumulative distribution function $F_X$ of some random variable $X$ so that $(F_n)$ converges to $F_X$ at continuous points and $\psi$ is the characteristic function of $X$. 
+\end{itemize}
+\end{proposition}
+
+Many textbooks list only $(U_0) \iff (C)$ or $(U_\rr) \iff (C)$ as L\'evy's Continuity Theorem. To interpret more precisely, one may understand the continuity theorem as $(U_0) \imp (C) \imp (U_\rr) \imp (U_0)$; note that $(C)\imp (U_\rr)$ and $(U_\rr) \imp (U_0)$ are trivial by definition. L\'evy's continuity theorem pairs two modes of convergence that let analytic terms such as $\varphi_n$ be read back as probabilistic information about the law of $X$. This is what motivates the following definition. We define that a sequence of random variables $(X_n)_{n\in \nn}$ {\em converges in distribution} if there is a random variable $X$ so that its cumulative distribution function $F_X$ satisfies that $(F_n)$ converges to $F_X$ at continuous points; we denote such a convergence by $(X_n) \convergeindist X$. More precisely, for every continuous point $x\in\calC(F_X)$; for all $\epsilon \in \rr_{++}$ and $x\in \calC(F_X)$, there is some $N  = N(\epsilon, x) \in\nn$ so that 
+\[ |F_n(x) - F_X(x)| < \epsilon \]
+for all $n\geq N$. The following proposition will be used in the proof of the central limit theorem. 
+
+\begin{proposition}
+The characteristic function of a standard normal distributed random variable $X\sim N(0, 1)$ is $\exp(-t^2/2)$. 
+\end{proposition}
+\begin{proof}
+Recall that the standard normal distribution has its probability density function $ \exp\left(-x^2/{2}\right)/\sqrt{2\pi}. $ We have the characteristic function being 
+\[\begin{split} 
+\varphi_X(t)~& = \int_\rr \exp(\ii t x) \frac{1}{\sqrt{2\pi}}\,\exp\left(-\frac{x^2}{2}\right) ~\dd x \\
+&= \exp\left(-\frac{t^2}{2}\right)\frac{1}{\sqrt{2\pi}} \int_\rr \exp\left(-\frac{(x-\ii t)^2}2\right) ~\dd x .  \end{split}\] 
+The last integral evaluates to $\sqrt{2\pi}$, and the statement holds. 
+\end{proof}
+
+
+We may also consider the expression $e^{\ii t} = \cos(t) + \ii \cdot \sin(t)$; the coefficients of the complex terms in the expansion are controlled by the expansion of $\sin$. 
+
+\begin{theorem}[Lindeberg-L\'evy CLT]
+Given a list of independent and identically distributed random variables $X_1, X_2, \dots$ with outcome space $\rr$, mean $\mu$, and variance $\sigma^2$. Define the random variable $S_n :=X_1 + X_2 + \dots X_n$ and we have \[ \frac{S_n- n\mu}{\sqrt{\sigma^2 n}}\] converges in distribution to the standard normal distribution $N(0, 1)$. 
+\end{theorem}
+\begin{proof}
+For $n\in\nn$, define the random variable $Y_n = (X_n - \mu)/\sigma$. Observe that 
+\[ \ee[Y_n] = \frac{\ee[X_n] - \mu}{\sigma} = 0\quad\text{and}\quad \var(Y_n) = \left(\frac{1}{\sigma}\right)^2\var(X_n) = 1, \] where $Y_1, Y_2, \dots $ reamins to be independent and identically distributed. Denote by 
+ \[U_n := \frac{S_n- n\mu}{\sqrt{\sigma^2 n}} = \frac{1}{\sqrt n} \sum_{j=1}^n Y_j, \] we have that
+\[ \varphi_{U_n}(t) = \ee\left[ \exp\left( \ii t \frac{1}{\sqrt n}\sum_{j=1}^n Y_j \right) \right] 
+= \ee\left[ \prod_{j=1}^n\exp\left( \ii \frac{t}{\sqrt n}  Y_j \right) \right] = \prod_{j=1}^n \ee\left[ \exp\left( \ii \frac{t}{\sqrt n}  Y_j \right) \right], \]
+where the last equality holds by a corollary of independence. Since the list of $Y_j$ are identical, we have 
+\[ \varphi_{U_n}(t) = \left(\varphi_{Y_1}\left(\frac{t}{\sqrt n}\right)\right)^n.\]
+
+Since $Y_1, Y_2, \dots, Y_n$ remains independent, we write $Y = Y_1$ without loss of generality. By applying Lemma~\ref{lemma:te-expansion-3rd-moment}, we have that 
+\[ \varphi_Y\left(\frac{t}{\sqrt n}\right) = 1 - \frac{t^2}{2n} + R_{2, 0}(\varphi)\left(\frac{t}{\sqrt n}\right) = 1 - \frac{\frac{t^2}{2} -  n\cdot R_{2, 0}(\varphi)\left(\frac{t}{\sqrt n}\right)}{n} \]
+With this evaluation, we would show that $t^2/2 + n \cdot R(t/\sqrt n) \to t^2/2$ as $n\to \infty$ to conclude that $\phi_Y(t/\sqrt n) \to \exp(-t^2/2)$ as $n\to\infty$. As we showed, 
+\[ \begin{split} 
+\frac{t^2}{2} -  n\cdot R\left(\frac{t}{\sqrt n}\right) ~ & 
+= \frac{t^2}{2} -  n\cdot \frac{\ee| Y^3| (t/\sqrt n)^3}6\\
+& = \frac{t^2}{2} -   \frac{\ee| Y^3| }{6\sqrt n}t^3 \\ 
+\end{split}\]
+Clearly, the coefficient of $t^3$ has an increasing term $\sqrt n$ in the denominator; we conclude that the entire $ t^3$ term vanishes as $n\to\infty$. This concludes the statement. 
+\end{proof}
+
+\section{Convergences in Distribution and in Probability}
+
+In the preceding section, we introduced the notion of a sequence of random variables converging to another random variable in distribution, meaning that the sequence of cumulative distribution functions converges pointwise to a function. We now consider an even stronger condition in convergence. 
+
+Let $X, X_1, X_2, \dots $ be a sequence of random variables defined on the same probability space with outcome space $\rr$, and consider the transformed random variable $X_n - X$ for $n\in\nn$. The sequence $(X_n)_{n\in\nn}$ {\em converges to $X$ in probability} if, for all $\epsilon, \eta\in \rr_{++}$ , there is $N = N(\epsilon, \eta) \in \nn$ and satisfying that 
+\[ \pp(|X_n - X| > \epsilon) < \eta\]
+for all $n > N$; we denote the convergence in probability by $(X_n)\convergeinprob X$. We may then write in a limit form such that $(X_n)$ converge to $X$ in probability if, for all $\epsilon \in \rr_+$, we have 
+\[ \lim_{n\to \infty} \pp(|X_n - X|\geq \epsilon) = 0 ~~\text{or, equivalently}~~\lim_{n\to \infty} \pp(|X_n - X|\leq \epsilon) = 1. \]
+The notion of convergence in probability implies the convergence in distribution.
+ 
+\begin{theorem}
+Let $X, X_1, X_2, \dots $ be a sequence of random variables defined on the same probability space with outcome space $\rr$. If $(X_n)\convergeInProb X$, then $(X_n)\convergeInDist X$. 
+\end{theorem}
+\begin{proof}
+Suppose that $(X_n)\convergeinprob X$ and we want to show that $(X_n) \convergeindist X$; more precisely, we want to show that, for arbitrary $\epsilon \in \rr_{++}$, we would show that for all $x\in\calC(F_X)$, there is $N_0 = N(\epsilon, x)$ so that $|F_n(x) - F_X(x) | < \epsilon$ for all $n>N_0$. We start by fixing arbitrary $\epsilon \in \rr_{++}$ and $x\in\calC(F_X)$. 
+
+By the hypothesis, we expand by the definition of convergence in probability so that, for all $\epsilon_p, \eta \in \rr_{++}$, there is $N = N(\epsilon_p, \eta)\in\nn$ so that 
+\[\pp(|X_n - X| > \epsilon_p) < \eta\] for all $n > N$. By the definition of continuity, for all $\alpha \in \rr_{++}$, there is $d = d(\alpha)\in\rr_{++}$ so that $ \left| F_X(x \pm d) - F_X(x)  \right| \leq \alpha; $ since $F_X$ is a cumulative distribution function, $F_X$ is nondecreasing; we have that 
+\[ F_X(x + d) - F_X(x)\leq\alpha,\qquad F_X(x) - F_X(x - d)\leq\alpha . \]
+
+Consider the event $X_n \leq x$; a necessary condition for it to happen is the union of the events $X \leq x + \epsilon_p$ and $|X_n - X| > \epsilon_p$. In this case, consider the cumulative probability that 
+\[ F_n(x) = \pp(X_n \leq x) \leq  \pp(X\leq x+\epsilon_p) + \pp(|X_n - X| > \epsilon_p)  <  F_X(x + \epsilon_p) + \eta. \] Symmetrically, the event $X_n\leq x$ is implied by simeoutenously the events that $|X_n - X| \leq \epsilon_p$ and $X \leq x - \epsilon_p$; we thus have 
+\[ F_n(x) \geq  \pp(X \leq x - \epsilon_p) - \pp(|X_n - X| > \epsilon_p) \geq F_X(x - \epsilon_p) - \eta; \]this inequality is accomplished by considering the universal inequality between events $A$ and $B$ such that $\pp(A\cap B)\geq \pp(A) - \pp(B^c)$, where $B^c$ is the complement of $B$.
+
+We may choose $\alpha$ on hold and assume that $d$, for $d = d(\alpha)$ satisfies that $d = \epsilon_p$, which will be determinant after choosing $\alpha$, so that 
+\[F_X(x) - (\alpha + \eta) < F_X(x - \epsilon_p) - \eta < F_n(x) < F_X(x+\epsilon_p) + \eta \leq F_X(x) + (\alpha + \eta) \] 
+and we may rearrange so that 
+\[ \left| F_n(x) - F_X(x) \right| < \alpha + \eta. \]
+Finally, since $\alpha, \eta$ are arbitrary, we may choose $ \alpha < \epsilon/2$ and $\eta < \epsilon/2$, we conclude that given any $\epsilon \in \rr_{++}$, there is $N_0 = N = N(\epsilon_p, \eta)$ so that 
+\[ |F_n(x) - F_X(x)| < \alpha + \eta < \epsilon \] for all $n>N$: recall that $\epsilon_p$ is now defined by $d(\alpha)$. 
+\end{proof}
+
+The converse direction generally does not hold; one of the cases that does hold is when the limiting distribution is a constant random variable. A random variable is said to be {\em constant } if it is defined on a probability space $(\Omega, {\cal F}, \pp)$ where $|\Omega| = 1$ with $\pp(\Omega) = 1$. Since we mainly deal with continuous random variables on $\rr$, we may extend to $\omega\in\Omega$ and consider a Dirac function so that $\bm 1_c(c) = \infty$ and $\bm1_c(x) = 0$ for all $x \in \rr \setminus \{c\}$ so that we may consider the convergence of continuous functions that integrate to 1 over an infinitely narrow interval. Usually, we denote simply by $(X_n) \convergeinprob c$. 
+
+\begin{theorem}
+Let $X_1, X_2,\dots$ be a sequence of random variables and $F_1, F_2, \dots $ be their cumulative distribution functions. Suppose $(F_n)_{n\in\nn}$ converges to $F:\rr\to\{0,1\}$ where, for some $c\in\rr$, 
+\[ F(x) = \left\{\begin{array}{ll} 
+0 & \text{ if } x < c \text{ and } \\
+1 & \text{ if } x \geq c
+\end{array}\right.. \] 
+Let $X$ be the random variable with the probability density function $\bm1_c$ so that $F$ is its cumulative distribution function; we have that $(X_n)$ converges to $X$ in probability. 
+\end{theorem} 
+\begin{proof}
+Fix $\epsilon, \eta \in \rr_{++} $. Since $F$ is a step function, we have $F(c + \epsilon) = 1 $ and $F(c-\epsilon) = 0$. As $(F_n)$ converges to $F$ over $\calC(F)$, there exist $N_1, N_2 \in \nn$ so that 
+\[ F_n(c + \epsilon) = \pp(X_n > c + \epsilon) > 1 - \eta/2 \] for $n > N_1$ and 
+\[ F_n(c - \epsilon) = \pp(X_n < c - \epsilon) < \eta/2 \] for $n > N - 2$. 
+Thus, $\pp( |X_n - c| > \epsilon ) < 1 - (1 - \eta/2 - \eta/2) = \eta$. We choose $N = \max(N_1, N_2)$ and we showed that $\pp(|X_n - X| > \epsilon) < \eta$, which follows the definition of convergence in probability. 
+\end{proof}
+
+\section{Weak Laws of Large Numbers}
+
+\subsection{Khinchin's WLLN}
+
+\begin{theorem}[Khinchin's WLLN]\label{thm:wlln}
+Let $X_1, X_2, \dots$ be a sequence of independent and identically distributed random variables with $\ee[X_1] = \mu$. Let $M_n = \frac{1}{n} (X_1 + X_2 + \dots + X_n)$; we have that $(M_n)_{n\in\nn}\convergeinprob \mu$. 
+\end{theorem}
+\begin{proof}
+Observe that the characteristic function of $M_n$ satisfies that 
+\[\begin{split}
+\varphi_{M_n}(t) ~& = \ee\left[\exp\left(\ii t \frac{X_1 + X_2 + \dots + X_n}{n}\right) \right]  \\
+& = \ee\left[\prod_{i=1}^n\exp\left(\ii \frac{t}n X_i\right) \right]  \\
+& = \ee\left[\exp\left(\ii \frac{t}n X_1\right) \right]^n \\
+& = \varphi_{X_1}\left(\frac{t}{n}\right)^n
+\end{split}\] where the last part holds since $X_1, X_2, \dots, X_n$ are independent. We then apply Lemma~\ref{lemma:te-expansion-3rd-moment} so that 
+\[ \varphi_{X_1}\left(\frac{t}{n}\right) = 1  +  \ii \frac{t}{n}\ee[X_1] - \frac{t^2}{2n^2}\ee[{X_1}^2] + \frac{\ee[-\ii t{X_1}^3 \exp(\ii  {X_1}^3)]t^3}{6n^3}. \]
+Observe that the term with $t^2$ and $t^3$ vanishes as $n\to\infty$, we then have that 
+\[ \lim_{n\to\infty} \varphi_{X_1}\left(\frac{t}{n}\right)^n = \lim_{n\to\infty}\left( 1  +  \frac{\ii t \ee[X_1]}{n} + o\left( \frac tn \right) \right)^n  = \exp(\ii t \ee[X_1]), \]
+where $o(t/n)$ vansihes as $n\to\infty$. This conclusion gives that 
+\[  \lim_{n\to\infty} \varphi_{M_n}(t) =  \lim_{n\to\infty} \ee[\exp(\ii t M_n)] = \lim_{n\to\infty} \ee[\exp(-\ii t\ee[M_n])] = \exp(\ii t \ee[X_1]). \] 
+We have discussed in Section~\ref{calculus} that $z \mapsto \e^z$ is a bijection, we obtain that 
+\[ \lim_{n\to\infty} {M_n} = \ee[X_1] = \mu,\] 
+which proves the statement. 
+\end{proof}
+
+\subsection{Chebyshev's WLLN}
+
+
+\begin{theorem}[Markov Inequality]\label{markov-inequality}
+For a random variable $X$ defined on a probability space $(\Omega, \mathcal{F}, \pp)$ where $\Omega\subset \rr_+$. Let $a \in \Omega$; we have that 
+\[ \pp(X \geq a) \leq \frac{\ee[X]}{ a }.  \] 
+\end{theorem}
+\begin{proof}
+Let $a \in \Omega$. We assume that $X$ is a continuous and $\pp(A) = \int_A f$ so that 
+\[ \ee[X] = \int_{0}^{\infty} x f(x)~\dd x \] 
+Note that, for any subset $A \subset \Omega$, we have that $\int_{x\in A} x f(x)~\dd x \geq 0$ since $x\in \rr^+$ and $f(x)\geq 0$. We decompose the integral into two parts, where
+\[ \begin{split}
+\ee_\theta[X] ~ & = \int_{a}^{\infty} xf(x)~\dd x + \int_{0}^{a} xf(x)~\dd x \\
+& \geq \int_{a}^{\infty} xf( x)~\dd x \\
+& \geq \int_{a}^{\infty} a f(x)~\dd x \\
+& = a \int_{a}^{\infty} f(x)~\dd x \\
+& = a \pp_\theta(X \geq a); 
+\end{split}\]  where the last equality holds by definition. 
+\end{proof}
+
+We consider the first application of the Markov Inequality. For any random variable $X$ defined on any probability space $(\Omega, \mathcal{F}, \pp)$ where $\Omega\subset \rr$ with $\mu = \ee[X]$ and $\sigma^2 = \var(X)$. We obtain the random variable by a transformation $Z = ((X - \mu)/\sigma)^2$, where its outcome space is a subset of $\rr_+$. Note that 
+$\ee[Z] = 0$ and $\var(Z) = \frac{1}{\sigma^2}\var(X) = 1$. Applying the Markov Inequality, we obtain that 
+\[ \pp\left( \left(\frac{X - \mu}{\sigma}\right)^2 \geq a \right) \leq \frac{\ee\left[\left(\frac{X - \mu}{\sigma}\right)^2\right]}{a} = \frac{\ee\left[\left(X - \mu\right)^2\right]}{a\sigma^2}  = \frac 1 a.  \]
+After some computation, this inequality can be described as ``the probability of the sample deviating from the mean is proportional to the variance, which is usually stated as the Chebyshev Inequality. 
+
+\begin{theorem}[Chebyshev Inequality]\label{chebyshev-inequality}
+For a random variable $X$ defined on some probability space with a defined variance $\var(X) = \sigma^2$. 
+For any $c \in \rr_{++}$, we have that 
+\[ \pp( |X - \ee[X] | \geq c ) \leq \frac{\var(X)}{c^2} \]
+\end{theorem}
+\begin{proof}
+Let $\sigma = \sqrt{\var(X)}$ where $\sigma > 0$. 
+Since we choose $c > 0 $ and $\var(X) \geq 0$, the Markov Inequality $\pp\left( Z \geq a\right)\leq \ee[Z]/ a $ holds with $a = c^2/\var(X)$ and $Z = ((X-\mu)/\sigma)^2$  such that 
+\[ \pp\left( \left(\frac{X-\mu}{\sigma}\right)^2 \geq \frac{c^2}{\sigma^2} \right)  \leq \frac{\sigma^2}{c^2} \ee\left[ \left(\frac{X-\mu}{\sigma}\right)^2 \right]. \]
+We then have that
+\[ \pp\left( \left| X - \mu \right| \geq c \right)  \leq \frac{\sigma^2}{c^2} \frac{\sigma^2}{\sigma^2}  = \frac{\sigma^2}{c^2} \]
+This concludes the Chebyshev Inequality. 
+\end{proof}
+
+
+\begin{theorem}[Chebyshev-Markov WLLN]
+Let $X_1, X_2, \dots $ be a sequence of pairwise independent random variables (not necessarily identically distributed) and $M_n = \frac{1}{n}\sum_{i=1}^n X_i$. Let $\mu_i = \ee[M_i]$ and ${\sigma_i}^2 = \var(M_i)$ for $i\in\{1, 2, \dots, n\}$; that is, their existence are assumed. Suppose that there is a constant $\mu \in \rr$ such that
+\[  (\mu_n)_{n\in\nn} \to \mu \qquad \text{and}\qquad  \left( {\sigma_n}^2 \right)_{n\in\nn } \to 0; \]
+we have that $(M_n) \convergeinprob \mu$. 
+\end{theorem}
+\begin{proof}
+Fix $\epsilon, \eta \in \rr_{++}$; we would show that there is some $N_0 \in \nn$ so that $\pp(|M_n - \mu| > \epsilon ) < \eta$ for all $n > N_0$. 
+
+By the definition of $(\mu_n)\to \mu$. Let $N \in \nn$ sufficiently large so that
+\[ |\mu_n - \mu| < \epsilon/2 \quad \text{and} \quad {\sigma_n}^2 < \frac{\epsilon^2\eta}{4} \]
+ for all $n > N$. Observe that $|M_n - \mu| > \epsilon$ only if $|M_n - \mu_n| > \epsilon/2$ and $|\mu_n - \mu| < \epsilon/2$; we then have that 
+\[ \pp(|M_n - \mu| \geq \epsilon) \leq \pp(| M_n - \mu_n | > \frac{\epsilon}2). \]
+We then apply the Chebyshev Inequality so that 
+\[ \pp(| M_n - \mu_n | > \frac\epsilon2) \leq \frac{{\sigma_n}^2}{(\epsilon/2)^2} = \frac{4{\sigma_n}^2}{\epsilon^2} < \eta. \] 
+Thus, we have for all $\epsilon, \eta \in \rr_{++}$, there is $N_0 = N$ so that $\pp(|M_n - \mu| \geq \epsilon) < \eta$. 
+\end{proof}
+
+The hypothesis on the convergence of the variance is sometimes replaced by the condition that all variances of the sequence of random variables are bounded by an absolute constant; that is, $\var(X_i) < C$ for some $C\in\rr_{++}$; it is straightforward to verify that this condition implies $(\var(M_n))_{n\in\nn} \to 0$. 
+
+It is also notable that Khinchin's WLLN and the Chebyshev-Markov WLLN have different hypotheses, and neither is stronger than the other: one assumes that $X_1, X_2, \dots$ are identically distributed random variables, and the other assumes finite variances; many textbooks and lecture notes take the statement of Chebyshev-Markov WLLN and make an implicit assumption on the finiteness of variances since it is true under most statistical or practical scenarios. Yet, it would be genuinely invalid to apply Chebyshev-Markov's proof to Khinchin's statement without finite variances. Regardless, it is good practice to see two WLLNs and their proofs to understand the hypothesis's hidden meaning.
+
+\section{Strong Law of Large Numbers}
+
+In this section, we discuss the statement and some required techniques for the family of strong laws of large numbers. However, we leave the proof of SLLN to a later chapter when we are closer to the applications of SLLN. 
+
+The previous section discussed weak laws of large numbers. In a sequence-series language, it concerns the sequence of sample means $(M_1, M_2, \dots)$ so that
+\[\forall \epsilon, \eta\in\rr_{++}, ~\exists N = N(\epsilon, \eta)\in\nn, ~\forall n>N, ~\pp(|M_n - \mu| > \epsilon) < \eta. \]
+In a way, the subject of this definition is querying the real number sequence 
+\[ \Big( \pp\left(\left|M_n - \mu\right| > \epsilon\right) \Big)_{n\in\nn} =  \Big( \pp\left(\left|M_1 - \mu\right| > \epsilon\right), \pp\left(\left|M_2 - \mu\right| > \epsilon\right), \dots \Big) \] 
+whether it converges to 0. A condition that is even stronger than convergence in probability is to consider the family of all sequences in the form of  
+\[ \Big( \left| M_1 - \mu\right| \Big)_{n \in \nn} = \Big( \left| M_1 - \mu\right|, \left| M_2 - \mu\right|, \dots \Big) \] 
+whether it converges to the constant random variable 0. 
+
+Let $X, X_1, X_2, \dots$ be independent and identically distributed random variables with output space $\rr$. Consider the joint probability space with an output space $\rr^\nn$, which corresponds to all possible sequences that $(X_n)_{n\in \nn}$ can take. We denote by 
+\[ \begin{split} 
+\calK =\Big\{((a_n)_{n\in\nn}, a) \in \rr^\nn\times \rr : ~& \forall \eta \in \rr_{++},\\
+& \exists N = N(\eta, (a_n)) \in\nn,  \\
+& \forall n> N,~ |a_n - a | < \eta  \Big\}.
+\end{split}\]
+The sequence $(X_n)_{n\in\nn}$ {\em converges to $ X $ almost surely} if 
+\[ \pp\Big(((X_n), X) \in \calK \Big) = 1; \] 
+we denote it by $(X_n)\convergeas X$. Equivalently, we may write that 
+$\pp(\lim_{n\to\infty} X_n = X) = 1 $. We should first verify that it indeed is a stronger convergence. A law of large numbers, then, is categorized as weak or strong depending on whether the convergence is in probability or almost surely. 
+
+\begin{theorem}
+Suppose $X, X_1, X_2, \dots$ is a sequence of independent and identically distributed random variables; if $(X_n)_{n\in\nn} \convergeas X$, then $(X_n) \convergeinprob X$. 
+\end{theorem}
+\begin{proof}
+We denote $\pp_X$ as the probability distribution of the transformed random variable $|X_n - X|$ and $\pp$ by the joint probability distribution with outcome space $\rr^\nn$. We fix arbitrary $\epsilon, \eta\in \rr_{++}$; we would show that there is some $N_0$ so that $n > N_0$, we have that $\pp_X(|X_n - X| > \epsilon) < \eta$. 
+
+Let $\calK$ denote the event of convergence, and we start by fixing $\epsilon, \eta\in\rr_{++}$ and consider a collection of sets of bad events, for $N\in\nn$, that $B_{\epsilon, N}\subset \calK^c$, where $\calK^c$ is the complement of $\calK$, such that 
+\[ B_{\epsilon, N} = \left\{ ((a_n), a): \exists m\in\nn,~m > N,~ |a_m - a| > \epsilon \right\}. \] Since $\pp(\calK) = 1$, we have that $\pp(\bigcap_{N\in\nn} B_{\epsilon, N}) = 0$. 
+Also observe the implication that
+\[ B_{\epsilon, 1} \superset B_{\epsilon, 2} \superset B_{\epsilon, 3} \superset \dots \imp \pp(B_{\epsilon, 1} ) \geq \pp(B_{\epsilon, 2} ) \geq \pp(B_{\epsilon, 3} ) \geq \dots; \]
+We obtain a convergent sequence with a limit value of 0. 
+
+We have fixed some $\eta > 0$; we may say that there is some $N \in \nn$ so that, for all $n> N$, we have that $\pp(B_{\epsilon, n}) < \eta$. For the joint random variable $((X_n), X)$, we have that $\pp(((X_n), X)\in B_{\epsilon, N}) < \eta$ implying that $\pp_X(|X_n - X| > \epsilon) < \eta$ for all $n > N$. 
+\end{proof}
+
+
+\subsection{Kolmogorov's SLLN}
+
+The typical version of a strong law of large numbers is the following statement by Kolmogorov. In a way, one may consider Kolmogorov's SLLN as the enhancement of Khinchin's WLLN. 
+
+\begin{theorem}[Kolmogorov SLLN]
+Let $X_1, X_2, \dots $ be a sequence of independent and identically distributed random variables and suppose that their expectation converges absolutely; that is, $\ee|X_1|$ exists (and is finite) and $\ee[X_1] = \mu$. Let $M_n = \frac 1n \sum_{i = 1}^n X_i$; we have that $ (M_n)_{n\in \nn }\convergeas \mu. $
+\end{theorem}
+
+A key lemma for the proof of SLLN, though we will not prove it in this chapter, is the event that happens infinitely often. 
+
+\begin{definition}[Infinity Ofteness]
+Let $\omega\in\Omega$ for some  probability space $(\Omega, \calF, \pp)$. The outcome $\omega$ is said to {\em happen infinitely often} if there is some sequence of events $\calA = (A_n)_{n\in\nn}$ so that for all $N \in \nn$, there exists $m>N$ so that $\omega \in A_m$. 
+We denote the event consisting of outcomes that happen infinitely often in a sequence $\calA = (A_n)_{n\in\nn}$ by 
+\[ \IO(\calA) = \bigcap_{N\in \nn}\left( \bigcup_{n\in \nn\setminus\{1,2,\dots, N-1\}} A_n\right). \]
+\end{definition}
+
+\begin{theorem}[First Borel-Cantelli Lemma]
+\label{thm:borel-cantelli-first}
+Let \((\Omega,\calF,\pp)\) be a probability space, and $\calA=(A_n)_{n\in\nn}$ be a sequence of events in \(\calF\). If $ \lim_{N\to\infty }\sum_{n = 1}^N\pp(A_n) $ exists, then $ \pp\left(\IO(\calA)\right)=0.$
+\end{theorem}
+
+\begin{theorem}[Second Borel-Cantelli Lemma]
+\label{thm:borel-cantelli-second}
+Let \((\Omega,\calF,\pp)\) be a probability space and $\calA=(A_n)_{n\in\nn}$ be a sequence of mutually independent
+events in \(\calF\). If $ \lim_{N\to\infty }\sum_{n = 1}^N\pp(A_n)$ is not bounded from above, then $ \pp\left(\IO(\calA)\right)=1. $
+\end{theorem}
+
+

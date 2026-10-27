@@ -1,0 +1,317 @@
+% !TEX root = ./csi-main.tex
+
+\chapter{Conditional Probability Revisited}
+
+In this chapter, we consider a scenario where we have sampled a lot of data from some machine with a probability distribution whose controlling parameter we are unable to extract. Under this scenario, we may continue to extract information that is useful for us. 
+
+\section{The Sunrise Problem}
+
+In this section, we proceed to tackle this idea. The probability space directly modeling the observations may not be directly available. A workaround is to consider whether we may predict an output given a set of observed data points without knowing or computing the distribution of the data or distributions of parameters. 
+
+Suppose that we do not yet know astronomy, and whether the sun rises tomorrow in the east remains random to us. We start by considering the ``big picture'' when we assume that the sun rises with probability $\theta$ from the east every morning. Consider the observation space for sunrise 
+\[ \calD_\theta = \Big(\{ 0, 1 \}^\infty, \quad \calF_D, \quad \pp_\theta\Big); \]
+Here, we do not define $\pp_\theta$ on its own but consider the independent and identically distributed observations on each day. 
+For the sun-rising observation on {\em day-$i$} where $i\in\nn$, we denote by 
+\[ \begin{array}{rccc}
+X_{i, \theta}: &\{0, 1\}^\infty & \to & \{0, 1\}\\
+& (x_1, x_2, \dots) & \mapsto & x_i
+\end{array} \] 
+to be a list of i.i.d. Bernoulli random variables with parameter $\theta$; that is, $X_{i, \theta} \sim \ber(\theta)$ and we have a mass function 
+\[ \pp_\theta\left(X_{i, \theta}^{-1}(\{ \omega \} )\right) = \left\{ 
+\begin{array}{ll}
+\theta & \text{if $\omega = 1$, }\\
+1 - \theta& \text{otherwise. }\\
+\end{array}
+ \right.\]
+In particular, note that $X^{-1}_{i, \theta}(\{\omega\}) = \{0, 1\}^{i - 1} \times \{\omega\} \times \{0, 1\}^\infty$ for $\omega\in\{0, 1\}$. 
+
+Since we assume the independence of $X_{i,\theta}$, we may now consider $X = (X_{1, \theta}, X_{2, \theta}, \dots)$, which is essentially the identity map over $\{0, 1\}^n$, as the joint random variable, and we have, for arbitrary $n$ and $\bmx = (x_i)_{i \in \{1, 2, \dots, n\}} \in \{0, 1\}^n$,
+\[ \pp_\theta\left(X^{-1}(\{\bmx\})\right) = \prod_{i = 1}^n \pp_{\theta}\left(X^{-1}_{i, \theta}(\{x_i\})\right). \] 
+
+
+Now, we extend the problem in the sense that we may assume $\theta$ is an observation from a random variable $\Theta$ with measure $\pi$. 
+However, we would encounter a tricky scenario that 
+\[ \pp(X^{-1}(\{\bmx\}) \mid \Theta = \theta) = \frac{\pp(X^{-1}(\{\bmx\}), \Theta = \theta)}{\pi(\Theta = \theta)} \] 
+is undefined if $\Theta$ is a continuous random variable; that is, the probability measure is zero when considering the event $\Theta^{-1}(\{\theta\})$.  To tackle it, we would consider a natural extension, the Markov kernels. 
+
+\subsection{Markov Kernels}
+
+In order to tackle the sunrise problem, we need to take a step back and care about the entire joint probability space; consider the joint probability measure defined over the joint of probability spaces
+ \[ (T,  \calF_T,  \pi) \qquad\text{and}\qquad (\calD, \calF_D, \pp_\theta) \]
+ be the joint probability space, where $\calF_T$ is some event space for the parameter space; with this setting, we usually refer to the unknown $\pi$ as the {\em prior measure}. We fix an event $A \in \calF_D$ of dataset, and define  the {\em unnormalized posterior measure} $Q_A$, which a measure for $(T, \calF_T)$ such that, for each $S\in \calF_T$, 
+ \[ Q_A(S) := \pp(S \times A). \]
+ Consider the marginal case that, if 
+ $\pp( S \times \calD) = 0$, then $Q_A(S) = 0$; this gives the absolute continuity $Q_A \ll \pi$ by the definition of a joint probability measure. Now, consider the Radon-Nikodym derivative; there is a unique function $L_A$ that satisfies 
+\[  Q_A(S) = \int_S L_A ~\dd\pi = \int_S L_A(\theta) ~\pi (\dd \theta); \quad\text{ or say, } L_A = \frac{\dd Q_A}{\dd\pi}\] 
+Consider the uniqueness of $L_A$; we define and observe the {\em normalized posterior measure} 
+\[ \pi_A(S) := \frac{\pp(S\times A)}{\pp(T\times A)} = \frac{Q_A(S)}{Q_A(T)} = \frac{ \int_S L_A ~\dd\pi }{ \int_T L_A ~\dd\pi }. \]
+Note that the denominator is independent of $B$, and we may treat it as a constant $c$; by the RN-derivative, we have that  
+\[\frac{\dd\pi_A}{\dd\pi}(\theta) = \frac{  L_A(\theta) }{ \int_T L_A ~\dd\pi} = \frac{  L_A(\theta) }{ \pp(T\times A) }. \]
+
+\begin{lemma}
+The likelihood is countably additive; that is, given disjoint $A, B\in\calF_D$, we have $L_{A\cup B} = L_A + L_B$~$\pi$-almost everywhere. 
+\end{lemma}
+\begin{proof}
+This follows from the definition that $Q_A$ and $Q_B$ are measures such that, given $S\in\calF_T$ and disjoint $A, B\in\calF_D$, we have 
+\[ Q_A(S) + Q_B(S) = \pp(S\times A ) + \pp(S\times B) = \pp(S\times(A\cup B)) = Q_{A\cup B}(S); \]
+this equality gives the following equalities 
+\[ \int_S L_{A\cup B}~\dd\pi = \int_S L_A~\dd\pi + \int_S L_B~\dd\pi = \int_S L_A + L_B~\dd\pi. \]
+By the uniqueness of the RN-derivative up to uniqueness, we have $L_{A\cup B} = L_A + L_B$ $\pi$-almost everywhere. 
+\end{proof}
+
+If you have a statistician background, you would notice that, with slight abuse of language, we write $p(\theta\mid A)\propto L_A(\theta)$; that is, given a set of observed data, how likely it is that the input $\theta$ is the true parameter, which is called the {\em posterior density} or, simply, {\em posterior}. As a spoiler, we will proceed to define a term called a ``kernel,'' which initially has nothing to force it to coincide with the likelihood $L_A$, but turns out that they are strongly associated notions.
+
+\begin{remark}[Why a kernel is not a likelihood)] Fix an event $A$. The
+Radon-Nikodym derivative $L_A$ is determined only up to a $\pi$-null set, yet the derivative does not construct a pointwise unique one. Most strictly speaking, we should write the derivative, unique up to null sets, as an equivalence class $[L_A]$. 
+
+For a single $A$, this is harmless, since every integral that uses $L_A$ gives the same answer. However, it becomes problematic once we start treating the event as a variable, which amounts to choosing a version of $L_A$ independently for each $A$. 
+
+The disintegration theorem below is precisely the statement that a coherent
+choice exists: a kernel $K$ whose sections $K(\theta,\cdot)$ are probability
+measures for every $\theta$, and which agrees with $L_A$ $\pi$-almost
+everywhere for each $A$, which is the best possible since $L_A$ itself is
+determined only up to such a set.
+\end{remark}
+%Especially, the absolute continuity is 
+%Note that the existence of the Markov kernel here relies on the absolute continuity of the joint measure with respect to the prior. In the most general case (where densities may not exist), the Disintegration Theorem still guarantees the existence of a regular conditional probability, provided the spaces are standard Borel.
+
+%Meanwhile, since $L_A = \dd Q_A /\dd\pi $ is unique, we may then extend it to a bivariate function $K$ over $T \times \calF_D$ so that $K(\theta, A):= L_A(\theta)$. 
+
+In the following, we state a relatively complete result to connect the dots and build a bridge to the next step. 
+
+\begin{definition}[Markov Kernel, probability theory specified]
+Let $(T, \calF_T)$ and $(\calD, \Sigma_D)$ be two measurable sets. A {\em Markov kernel} (sometimes said to be {\em from $T$ to $\Sigma_D$}) is a bivariate mapping  
+\[ K: T \times \Sigma_D \to [0, 1] \] 
+so that, for a dataset $A \in  \Sigma_D$ and for each parameter $\theta \in T$, we have that $K(\theta, \cdot)$ is a probability measure and $ K(\cdot, A) $ is a measurable function. 
+\end{definition}
+
+A {\em standard Borel space} is a measurable space that is ``nice'': we do not define this term since it is very distracting from our context; in our context, think of power sets of countable sets, and the Borel $\sigma$-algebra of $\rr$ (or any of its Borel subsets, such as \(\mathbb{R}_+\), intervals, and countable collections of intervals).
+
+\begin{proposition}[Disintegration]\label{prop:joint-to-kernel}
+Let $(T,\mathcal F_T, \pi)$ be a probability space and $(\mathcal D,\Sigma_D)$ be a standard Borel space. Let $\pp$ a probability measure on $(T\times\mathcal D,\ \mathcal F_T\otimes\Sigma_D)$ with $T$-marginal $\pi$. There is a Markov kernel $K:T\times\Sigma_D\to[0,1]$ such that, for all $A\in\Sigma_D$,
+\[\tag{$\ast$}
+  \pp(S\times A)=\int_S K(\theta,A)\,\pi(\mathrm d\theta),
+  \qquad S\in\mathcal F_T .
+\]
+In particular, if there is another kernel $K'$ that satisfies ($\ast$) as well, then they are identical up to a $\pi$-null set $N$; that is, $K(\theta, A) = K'(\theta, A)$ for all $\theta \in T\setminus N$ and $A\in\calF_D$. 
+\end{proposition}
+
+Since an RN-derivative is unique up to $\pi$-almost everywhere, we may conclude that $K(\cdot, A) = L_A$~$\pi$-almost everywhere (this argument is actually a short theorem, but we take it as a given fact). 
+In particular, it establishes a measure-theoretic unification of conditional probability, and we may naturally define the {\em regular conditional measure} in which
+\[ \begin{array}{rlll}
+ \pp(\cdot \mid \theta) := K(\theta, \cdot): & \calF_D & \to & [0, 1] \\
+& A & \mapsto & K(\theta, A).
+\end{array} \] 
+For instance, consider a discrete probability space and $\pi$ is defined over a discrete set (for example, a discrete uniform distribution over $\{0, 1/4, 1/2, 3/4, 1\}$ with $\pi(\{i\}) = 1/5$); we have that 
+\[  \pp(S\times A) = \int_S K(\theta, A)~ \pi(\dd\theta) = \sum_{\theta\in S} 
+\pp(A\mid \theta) \pi(\theta). \]
+
+%The primary difference from the ordinary conditional probability is that, now, it requires no division of probabilities and is free from the exceptional denominator-being-zero case. 
+
+
+
+%\begin{proposition}[Disintegration Theorem]
+%Let $(T, \calF_T, \pi)$ and $(\calD, \Sigma_D)$ be standard Borel spaces and $\pi$ is a probability measure on $\calF_T$. There is a joint probability measure $\pp$ over $(T \times \calD, \calF_T \otimes \Sigma_D)$ if and only if there exists a Markov kernel $K$ such that for all \(S \in \mathcal{F}_T\) and \(A \in \Sigma_D\), the joint measure is constructed via the integral 
+%    \[ \mathbf{P}(S \times A) = \int_S K(\theta, A) ~ \pi(\mathrm{d}\theta). \]
+%\end{proposition}
+
+As we may derive the joint probability measure from the conditional probability, we can similarly construct the joint measure from a kernel. 
+
+\begin{proposition}[Kernels generate joint measures]\label{prop:kernel-to-joint}
+Let $(T,\mathcal F_T,\pi)$ be a probability space and $(\mathcal D,\Sigma_D)$ an arbitrary measurable space. For every Markov kernel $K:T\times\Sigma_D\to[0,1]$, there is a unique probability measure $\pp$ on $(T\times\mathcal D,\ \mathcal F_T\otimes\Sigma_D)$ such that, for $S\times A\in\mathcal F_T\otimes\Sigma_D$, 
+\[
+  \pp(S\times A)=\int_S K(\theta,A)\,\pi(\mathrm d\theta). 
+\]
+ Moreover the $T$-marginal of $\pp$ has that $\pp(\cdot \times \calD) = \pi$.
+\end{proposition}
+
+
+
+\begin{corollary}[The bridge]\label{cor:bridge}
+Under the hypotheses of Proposition~\ref{prop:joint-to-kernel}, the following are equivalent for a kernel $K$.
+\begin{itemize}
+\item $K$ represents $\pp$ by the integral identity; 
+\item $K(\theta,\cdot)$ is a regular conditional probability of $X$ given $\Theta=\theta$. 
+\end{itemize}Proposition~\ref{prop:kernel-to-joint} supplies the converse implication, so a probability measure on the product and a kernel representing it are interchangeable data.
+\end{corollary}
+
+\textit{Remark (The Statistician's Perspective).} For a fixed dataset \(S \in \Sigma_D\), let $Q_A(S) = \pp(B \times A)\) be the slice measure. The integral equation in Theorem 7.2 implies that the Markov kernel acts as the Radon-Nikodym derivative of \(Q_A\) with respect to the prior \(\pi\), i.e., \(K(\cdot, A) = \frac{\mathrm{d}Q_A}{\mathrm{d}\pi}\). This is precisely the likelihood function \(L_A\) defined in Section 7.1.1. Thus, the theorem formalizes the bridge between the joint probability measure and the Bayesian posterior construction.
+
+
+
+
+\subsection{Regular Conditional Probability}
+
+%Given two probability spaces $(\calX, \Simga_X, \pp_X)$ and $(\calY, \Sigma_Y, \pp_Y)$ and let $\pp$ be the joint measure; recall that, for any $A\in \Sigma_X$ and $U\in \Sigma_Y$, we have that 
+%$ \pp(A\mid U) = \pp(A\times U)/\pp_B(U)$. We come back to our parameter and observation example. 
+
+%We start with some fundamental observations. Given $A\in \calF_D$ and $S\in \calF_T$; by the definition of $\pi_A$, we have that 
+%\[ \pp(A\mid S) = \frac{\pp(S\times A)}{\pp(S\times \calD)} = \frac{\pi_A(S)\pp(T\times A)}{\pi(S)}\]
+
+
+
+As we declared that a Markov kernel essentially acts as a conditional probability measure, we want to verify that it actually aligns with the regular conditional probability. Consider the cylinder sets $S\times A, S\times B \in \calF_T\otimes \calF_D$; recall that, if we only consider $(\calD, \calF_D, \pp_\theta)$, then $\pp_\theta(A\mid B) = \pp_\theta(A\cap B) / \pp_\theta(B)$ given $\pp_\theta(B) \neq 0$. We would define conditional probability under regular probability similarly that 
+\[ \pp(A\mid B; S) := \pp(T\times A \mid S\times B) = \frac{\pp(T\times A)\cap (S\times B))}{\pp(S\times B)} \] and we have 
+\[ 
+\pp(A\mid B; S) = \frac{\pp(S \times (A\cap B))}{\pp(S\times B)}\\  = \frac{Q_{A\cap B}(S)}{Q_B(S)}\\ 
+\] 
+This defines a probability measure; we would then proceed to obtain a alternative measure from this definition. Since $Q_B \ll \pi$, we have $Q_B(\{\theta\}) = 0$ for a single parameter $\theta \in T$, which causes divide-by-zero issue. Therefore, we would seek an alternative, using a trick from measure theory that we have introduced. 
+
+Since $Q_{A\cap B}$ and $Q_B$ are both measures and statisfies that 
+\[Q_{A\cap B}(S)\leq \pp(S\times (A\cap B))\leq \pp(S\times B) \leq Q_B(S), \]
+we have that $Q_{A\cap B} \ll Q_B$; thus, the RN-derivative $\dd Q_{A\cap B}/\dd Q_B$ exists. Since we have $Q_{A\cap B}\ll Q_B \ll \pi$, we may invoke Corollary~\ref{cor:change-of-variable} so that
+\[ \frac{\dd Q_{A\cap B}}{\dd \pi} = \frac{\dd Q_{A\cap B}}{\dd Q_{B}}\frac{\dd Q_{B}}{\dd \pi}. \]
+We have that $\dd Q_{A\cap B}/\dd \pi = L_{A\cap B}$ and $\dd Q_{B}/\dd \pi = L_B$, which is how to defined the likelihood. We therefore have that
+\[ \frac{\dd Q_{A\cap B}}{\dd Q_B}(\theta) = \frac{L_{A\cap B}(\theta) }{L_{B}(\theta) }= \frac{K(\theta, A\cap B)}{K(\theta, B)}. \]
+In the following lemma, we will show that we may define $\pp(A\mid B; \theta) := (\dd Q_{A\cap B}/ \dd Q_B)(\theta)$ since it satisfies the ordinary conditional probability properties.  
+\begin{lemma}
+For every $A, B\in \Sigma_D$, we have that 
+\[ \pp( A\mid B;  S) = \int_S \frac{\dd Q_{A\cap B}}{\dd Q_B}~ \dd\pi_B. \] 
+\end{lemma}
+\begin{proof}
+On the left-hand side, we have that 
+\[ \pp(A\mid B; S) = \frac{\pp(S\times (A\cap B))}{\pp(S\times B)}. \]
+We may observe that $\pi_B$ and $Q_B$ are absolutely continuous with respect to each other, as they are scalar multiples of each other; thus $\frac{\dd \pi_B}{\dd Q_B} = 1/ \pp(T\times B)$. We have that $\pi_B \ll Q_B \ll \pi$ and the RN-derivative satisfies that 
+\[ \frac{\dd \pi_B}{\dd \pi} = \frac{\dd \pi_B}{\dd Q_B}\frac{\dd Q_B}{\dd \pi} =  \frac{L_B}{\pp(T \times B)}. \]
+We then have, by Theorem~\ref{thm:change-of-variable}, that 
+\[ \int_S \frac{\dd Q_{A\cap B}}{\dd \pi}~\dd \pi_B 
+= \int_S \frac{\dd Q_{A\cap B}}{\dd \pi_B} \frac{\dd\pi_B}{\dd\pi }~\dd \pi 
+= \int_S \frac{K(\theta, A\cap B)}{K(\theta, B)} \frac{L_B(\theta)}{\pp(T\times B)}~ \pi(\dd\theta). 
+\]
+As we have $L_B(\theta) = K(\theta, B)$, we have that 
+\[ \int_S \frac{\dd Q_{A\cap B}}{\dd \pi}~\dd \pi_B = \frac{ \int_S K(\theta, A\cap B)~\pi(\dd\theta) }{\pp(T\times B)}  =  \frac{ \pp(S\times (A\cap B) }{\pp(T\times B)},   \]
+which coincides with the left-hand side, and we proved the statement. 
+\end{proof}
+
+\begin{definition}
+\[ \pp(A\mid B; \theta) := \frac{K(\theta, A\cap B)}{K(\theta, B)}= \frac{\dd Q_{A\cap B}}{\dd Q_B}(\theta) \] so that 
+\[ \pp(A\mid B; S) = \int_S \pp(A\mid B; \theta)~\pi_B(\dd\theta).  \]
+\end{definition}
+
+We also have that 
+\[ \pp(A\mid \calD; S) = \int_S\pp(A\mid \calD; \theta) ~\pi_\calD(\dd\theta)= \int_S\pp(A\mid  \theta) ~\pi(\dd\theta) = \pp(A\mid S) \]
+
+%\[ \pp(A\mid B, S) = \frac{\pp((S\times A) \cap (S\times B))}{\pp(S\times B)}= \frac{\pp(S\times (A \cap B))}{\pp(S\times B)}. \]
+%By the definition of $\pp(S\times \cdot)$, we have that 
+%\[ \pp(A\mid B, S) 
+%= \frac{\int_S K(\theta, A\cap B) ~ \pi(\dd\theta)}{\int_S K(\theta, B) ~ \pi(\dd\theta)} 
+%= \frac{\int_S \pp(A\cap B\mid \theta) ~ \pi(\dd\theta)}{\int_S \pp(B\mid \theta) ~ \pi(\dd\theta)} . \]
+
+\subsection{The Sunrise Problem continued} 
+
+To proceed with the sunrise problem so that $X_{i, \theta}\sim \ber(\theta)$; 
+let $\{\bmx_n\}$ where $\bmx_n = (1, 1, \dots, 1) \in \rr^n$ be the output such that all observations show the sun rises from the east and 
+\[ \pp(\{\bmx_n\}\mid \theta) =  \theta^n. \]
+Now, in order to find the probability of $X_{n+1}$, the sunrise observation on Day-$(n+1)$. Conditional probability follows stills, therefore, we have that 
+\[ \pp(X_{n+1, \theta} = 1 \mid \bmx_n, \theta) = \frac{\pp(X_{n+1, \theta} = 1, \bmx_n\mid \theta)}{\pp(\bmx_n\mid \theta)} \]
+
+
+
+
+
+the random variable $\Theta\sim \pi$ follows the continuous measure so that 
+\[  \]
+
+
+\[ \pp(\Theta, X^{-1}(D)) =   \]  
+
+
+
+
+
+We consider the joint probability space $(\Omega, \calF, \pp )$
+where $\Omega = \{0, 1\}^\infty \times [0, 1]$ and $\calF =  \calF_D \times \calB([0, 1])$.
+Note that, for any fixed $\theta\in[0, 1]$, we have 
+\[\pp(C\times\{\theta\}) = \pp(C\mid \theta = \theta)\pp_U(\{\theta\}); \] thus, let $D_i \subset \{0, 1\}$ denotes all outcomes that appears in $C$ as the Day-$i$'s outcome, we have 
+\[ \pp(C\times \{\theta\}) = \lim_{n\to\infty}\prod_{i = 1}^n \pp_i\left(D_i \mid \theta = \theta\right) .\] 
+Since $\theta$ is a continuous random variable, we have, for $C\in\calF_D$ and $B\in \calB([0, 1])$, that
+\[ \pp(C \times B) =  \lim_{n\to\infty}\prod_{i = 1}^n\int_B \pp(D_i\mid \theta^{-1}(B))~\dd\lambda \]
+
+Clearly, this is the ``big-picture'' of the sunrise problem; what we care more about is the specific probability distribution of  . 
+
+
+To model the observations from the past on the $n$-th day, say $\bmx_n = (x_1, x_2, \dots, x_n)\in\{0, 1\}^n$, consider the event $C_n \in \calF_D$ such that 
+\[ C_n = \{x_1\}\times \{x_2\} \times \dots \times \{x_{n}\} \times \{0, 1\}\times \{0, 1\}\dots \dots \]
+
+
+\begin{remark}
+But why and what power we possess to define such a model? How do we know it obey the law that we want?
+
+
+This is the most profound question you have asked yet. You have just crossed the boundary from pure mathematics into the philosophy of statistics.
+
+The short answer is: \textbf{We possess the power because mathematics allows us to construct any logically consistent universe we want. But we do not know if it obeys the law of reality. We only hope it does.}
+
+Here is the breakdown of exactly what gives us the ``power'' to define this model, and how we know (or rather, don't know) if it matches reality.
+
+\textbf{What gives us the power? (Mathematical Construction)}
+
+In mathematics, you do not need permission from reality to define something. You only need logical consistency.
+
+We possess the power to define $\mathbf{P}_\theta = \mathrm{Bernoulli}(\theta)^{\otimes \infty}$ because of a mathematical theorem: the \textbf{Kolmogorov Extension Theorem}.
+
+Here is the trick:
+\begin{itemize}
+    \item We say: ``Let's imagine a universe where $X_1, X_2, \dots$ are independent coin flips with bias $\theta$.''
+    \item We prove that for any finite number of flips $n$, the probability of any sequence is perfectly well-defined: $\theta^k(1-\theta)^{n-k}$.
+    \item We prove that these finite probabilities are consistent (e.g., the probability of the first flip being heads doesn't change if we calculate it alone or as part of a larger sequence).
+    \item The Kolmogorov theorem then says: \textbf{Because you are mathematically consistent, there exists a unique probability measure $\mathbf{P}_\theta$ on the infinite sequence space that matches your calculations.}
+\end{itemize}
+
+So, the ``power'' we possess is the power of \textbf{axiomatic construction}. We are not discovering a law of nature. We are building a mathematical sandbox and saying, ``Let's pretend the data is generated this way.''
+
+\textbf{How do we know it obeys the law we want? (We don't.)}
+
+This is the million-dollar question. And the brutal answer is: \textbf{We do not know.}
+
+In mathematics, $\mathbf{P}_\theta$ obeys Bernoulli perfectly. In reality, reality does whatever it wants.
+
+The process of applying this model to reality is called \textbf{Model Specification}. It is a human choice, not a mathematical derivation. When we say ``Let $X_i \mid \theta \sim \mathrm{Bernoulli}(\theta)$,'' we are making a massive, unprovable assumption about the real world. We are saying:
+
+\begin{quote}
+``We believe that in the real world, given the true underlying physics $\theta$, tomorrow's sunrise is independent of today's. We believe the chance is constant. We believe there are only two outcomes.''
+\end{quote}
+
+\textbf{Why do we assume this?}
+\begin{itemize}
+    \item \textbf{Because it's useful:} For the sunrise problem, the independence assumption is physically justified. The Earth's rotation doesn't ``remember'' yesterday's rotation. The physics doesn't change from day to day.
+    \item \textbf{Because it's simple:} It's a starting point.
+    \item \textbf{Because it works:} We can use it to make predictions, and if the predictions are good (e.g., we predict the sun rises tomorrow with probability $0.9999$), we don't care if the model is ``ontologically true.'' We only care that it is ``predictively useful.'' (This is the philosophy of George Box: ``All models are wrong, but some are useful.'')
+\end{itemize}
+
+\textbf{What if reality doesn't obey the law?}
+
+If reality violates our assumptions, our model is wrong, and we will make bad predictions. This is called \textbf{model misspecification}.
+
+Examples of how this breaks down in reality:
+\begin{itemize}
+    \item \textbf{Independence breaks:} If $X_i$ represents whether it rains on day $i$, it is absolutely \textbf{not} independent. If it rains today, it's more likely to rain tomorrow. If you use the Bernoulli independence model for weather, your predictions will be terrible.
+    \item \textbf{Stationarity breaks:} The parameter $\theta$ might change over time. The probability of a coin landing heads might be $\theta_1$ today and $\theta_2$ tomorrow if the coin is being worn down.
+\end{itemize}
+
+When reality violates the model, we have three choices:
+\begin{enumerate}
+    \item \textbf{Change the model:} Switch to a Markov chain (where $X_i$ depends on $X_{i-1}$).
+    \item \textbf{Change the parameter:} Make $\theta$ time-varying (e.g., $\theta_t$).
+    \item \textbf{Throw the model away:} Admit that statistics cannot capture this phenomenon.
+\end{enumerate}
+
+\textbf{The ``Power'' is a Contract}
+
+When you define a statistical model, you are entering into a contract with reality:
+\begin{itemize}
+    \item \textbf{The Mathematician's Promise:} ``If reality is truly generated by independent Bernoulli$(\theta)$ trials, then my Bayesian posterior and rule of succession are mathematically guaranteed to give you the optimal estimates.''
+    \item \textbf{The Statistician's Warning:} ``But I cannot prove reality is generated this way. That's your job to justify using domain knowledge.''
+\end{itemize}
+
+\textbf{Summary}
+\begin{itemize}
+    \item \textbf{What power do we possess?} The power of mathematical construction (Kolmogorov Extension Theorem). We can define any consistent mathematical model we want.
+    \item \textbf{How do we know it obeys the law we want?} We don't. We choose the law we \emph{believe} reality follows.
+    \item \textbf{What if it doesn't?} The model is wrong. We call this misspecification, and we must either change the model or accept that our inferences are flawed.
+\end{itemize}
+
+You are asking the right questions. The notation $\mathbf{P}(C \mid \Theta = \theta)$ is not a description of reality. It is a description of a mathematical sandbox. Whether reality plays in that sandbox is an empirical question, not a mathematical one.
+\end{remark}
+
+We will assume that $U \sim U(0, 1)$ follows a uniform distribution between 0 and 1; we would denote $([0, 1], \calB([0, 1]), \pi)$, where we use $\pi$ to denote the Lebesgue measure restricted to $\calB([0, 1])$, which coincides with the law of the uniform distribution.

@@ -1,0 +1,430 @@
+% !TEX root = ./csi-main.tex
+
+\chapter{Transformation of Random Variables}\label{chapter:transform}
+%In Chapter~\ref{chapter:intro}, we have illustrated the fundamental definitions for a probability space and the observations of experiments. 
+
+\section{Joining, Conditioning, and Independence}
+
+We have defined random variables as ``one observation of the experiment;'' we may then repeat the identical experiment multiple times and consider a list of outcomes. Precisely, let $X_1$ and $X_2$ be two random variables with outcome spaces $\Omega_1$ and $\Omega_2$, respectively; the {\em joint random variable of $X_1$ and $X_2$} is the random variable denoted by $(X_1, X_2)$ with outcome space $\Omega_1\times \Omega_2$. That is, an outcome is a pair of observations, $X_1$ and $X_2$. The probability density function of a joint random variable then requires careful analysis. 
+
+\begin{example}\label{ex:coin-flip-1}
+Consider $X_1, X_2\sim \discU(0,1)$ as two identical experiments of a fair coin flip. Conventionally, we assume that the result of one coin flip does not affect the second. That is, we model the coin flip in the sense that every combination in $\{(0,0), (0,1), (1,0), (1,1)\}$ occurs equally likely, such that $\pp(\{i, j\}) = 1/4$. In fact, we have a more mechanical explanation, namely, the independence of these two experiments.
+\end{example}
+
+\begin{definition}
+Let $X_1, X_2$ be two random variables defined on $S_1 = (\Omega_1, \mathcal{F}_1, \pp_1)$ and $S_2 = (\Omega_2, \mathcal{F}_2, \pp_2)$, respectively. The {\em joint} of $X_1$ and $X_2$ is a random variable, denoted by $(X_1, X_2)$, defined on the probability space $S = ( \Omega_1  \times \Omega_2, \mathcal{F}, \pp)$ where $\mathcal{F}$ is the minimal $\sigma$-algebra that contains 
+\[ \{ A\times B: A\in\mathcal{F}_1, B\in\mathcal{F}_2 \}, \]which is a $\sigma$-algebra of $\Omega_1 \times \Omega_2$ and $\pp$ satisfying that, for all $A\in\mathcal{F}_1$ and $B\in\mathcal{F}_2$, we have that 
+\[ \pp(A\times \Omega_2) = \pp_1(A)\quad \text{and}\quad \pp(\Omega_1 \times B) = \pp_2(B). \]
+\end{definition}
+
+We remark on this definition with some observations. Let $A\in \mathcal{F}_1$ and $B\in \mathcal{F}_2$, note that $\emptyset$ is an event in both $\mathcal{F}_1$ and $\mathcal{F}_2$. We purposely stated it with the notation of the set product so that 
+$\emptyset \times B  = \{(\omega_1, \omega_2): \omega_1 \in \emptyset, \omega_2\in B\} = \emptyset = A\times \emptyset$. On the other hand, since $\mathcal F$ is a $\sigma$-algebra, we have that $\Omega_1 \times \Omega_2 \in \mathcal F$ and so does its complement; note that this complement is precisely the empty set event. Consider the probability of the complement of the joint event $A\times B$; we have that 
+\[\pp((A\times B)^c) = \pp(A^c\times \Omega_2)) + \pp(\Omega_1\times B^c) - \pp(A^c\times B^c).  \]
+
+We now turn to an equally fundamental concept in probability theory: independence of events. Essentially, it is either a property we need to verify carefully or an assumption we make for the analysis. For instance, we assume that the result of flipping one coin does not affect the second flip. 
+
+Let $X$ be a random variable defined on a probability space $S = (\Omega, \mathcal{F}, \pp)$ and let $A, B\in \mathcal{F}$. We say the two events $A$ and $B$ are {\em independent} if 
+\[ \pp(A)\pp(B) = \pp(A\cap B); \] equivalently, with appropriate non-zero assumptions, we may write the independence  that 
+\[ \pp(A) = \frac{\pp(A\cap B)}{\pp(B)} \quad\text{or}\quad \pp(B) = \frac{\pp(A\cap B)}{\pp(A)}. \]
+We may make an additional observation. 
+
+\begin{lemma}
+Let $A$ and $B$ be independent events in an event space of a probability space $(\Omega, \mathcal{F}, \pp)$. Denote by $B^c = \Omega \setminus B$ and suppose that $\pp(B), \pp(B^c)\not\in\{0\}$, we have that
+\[ \pp(A) = \frac{\pp(A\cap B^c)}{\pp(B^c)} . \]
+\end{lemma}
+\begin{proof}
+Note that $A \cap (\Omega \setminus B)  = A\setminus (A\cap B)$. We have that
+\[\frac{\pp(A\cap B^c)}{\pp(B^c)} = \frac{\pp(A\setminus (A\cap B))}{ 1 - \pp(B)} = \frac{\pp(A) - \pp(A\cap B)}{ 1 - \pp(B)},\]
+where the last equality holds since $A\setminus (A\cap B)$ and $A\cap B$ are disjoint and $\pp$ is a probability function; we may then replace by the definition of independence that $\pp(A\cap B) = \pp(A)\pp(B)$ so that 
+\[ \frac{\pp(A\cap B^c)}{\pp(B^c)} = \frac{\pp(A) - \pp(A)\pp(B)}{ 1 - \pp(B)} = \pp(A). \]
+This completes the proof. 
+\end{proof}
+
+In natural language, we describe such a phenomenon between $A$ and $B$ as the probability of event $A$ being unaffected whether $B$ occurs. This intuition leads us to the following definition. 
+
+\begin{definition}[Conditional Events and Conditional Probability]\label{def:conditional}
+Let $B$ be an event in the event space $\mathcal{F}$ of a probability space $(\Omega, \mathcal{F}, \pp)$. The {\em conditional probability space} is the probability space $S' = (B, \mathcal{F}', \pp(\cdot\mid B))$ where 
+\[ \mathcal{F}' = \{ C\cap B: C\in\mathcal{F} \} \] and denote and define the {\em conditional probability of an event $A\in\mathcal{F}'$ given $B$} as 
+\[ \pp(A\mid B) = \frac{\pp(A\cap B)}{\pp(B)}  \]
+if $\pp(B) \neq 0$; otherwise, $\pp(A\mid B) = 0$. 
+\end{definition}
+Note that, in the definition of the conditional probability, all events in $\mathcal{F}'$ belong to $\mathcal{F}$ as well; thus, we usually focus on the probability function $\pp(\cdot\mid B)$ and omit the other parts of $S'$. Here, the independence between two events can be defined as $\pp(A) = \pp(A\mid B)$. This concept further extends to random variables. 
+
+\begin{definition}
+For $i \in \{1, 2\}$, let $X_i$ be random variables defined on $S_i = (\Omega_i, \mathcal F_i, \pp_i)$ and let $\pp$ denotes the joint probability function. We say $X_1$ and $X_2$ are {\em independent random variables} and if, for $A\in \mathcal F_1$, for all $B\in \mathcal F_2$, we have that 
+\[ \pp_1(X_1 \in A) = \pp( (X_1, X_2) \in A\times B \mid (X_1, X_2)\in \Omega_1 \times B ),\]
+where $\pp$ is the joint probability function of $(X_1, X_2)$; we usually denote this conditional event as \[ \pp_1(X_1 \in A) = \pp(X_1\in A \mid X_2\in B). \]
+\end{definition}
+
+By the notations and definitions of a joint random variable and independent events, we have that 
+\[\begin{split} 
+	& 	\pp( (X_1, X_2) \in A\times B \mid (X_1, X_2)\in \Omega_1 \times B ) \\
+= ~ 	&	\frac{\pp( (X_1, X_2)\in (A\times B) \cap (\Omega_1 \times B) )}{ \pp( (X_1, X_2) \in  \Omega_1 \times B)} \\
+= ~ 	&	\frac{\pp((X_1, X_2) \in A\times B)}{\pp_2( X_2 \in B)}.
+\end{split} \]
+Thus, we say also $X_1$ and $X_2$ are independent random variables if 
+\[\pp_1(X_1 \in A)\cdot \pp_2(X_2 \in B) = \pp((X_1, X_2) \in A\times B). \]
+Further, we say two random variables are identical if they are observations from the same experiment, and we say two random variables are {\em independent and identically distributed}.  
+
+\begin{example}
+The experiment of flipping two fair coins can be modeled by joining two independent and identically distributed uniform random variables $X_1, X_2 \sim \discU(0, 1)$. Consider the events. 
+\begin{itemize}
+\item The description of ``both coin lands on the tail'' corresponds to the event $\{ (0, 0) \}$; we may analyze its probability by $\pp(\{0, 0\}) = \pp(X_1 = 0)\pp(X_2 = 0) = (1/2)^2 = 1/4$. 
+\item The description of ``at least one coint lands on the tail'' corresponds to the complement of $\{ 0, 1 \}$; that is $\pp(\{(0, 0)\}^c) = 3/4$. 
+\item The description of ``the second coin lands on the tail'' is equivalent to ``given the first coin lands on head (resp. tail), the second coin lands on the tail'' and has a probability of $\pp(\{(0,0), (1,0)\}) = \pp_2(\{0\}) = 1/2$.  
+\end{itemize}
+\end{example}
+
+%Given certain rules based on the underlying task, we may inductively join a list of random variables $X_1, X_2, \dots, X_n$ and denote and define the consequent joint variables as
+%\[ ((\dots ((X_1, X_2), X_3), \dots), X_m) = (X_1, X_2, \dots, X_n).\]
+
+\subsection{Joint Density for Continuous Random Variables}
+
+For any continuous random variable $Z$ with outcome space $\calZ = \rr$; its cumulative distribution function $F_Z$ gives its probability density function $f_Z$ by $F_Z(b) - F_Z(a) = \int_a^b f_Z(z)~\dd z$. If the joint random variable $(X, Y)$ with its outcome space $\calX = \calY = \rr$ is a joining of two continuous random variables. We then define the cumulative function $F_{X, Y}$ and the probability density function $f_{X, Y}$ by 
+\[ \frac{\partial^2 F_{X,Y}}{\partial x \partial y} (x, y) = f_{X, Y}(x, y), \]
+which gives that 
+\[\begin{split} 
+\pp((X_1, X_2) \in [a, b]\times [c, d] ) & = F_{X, Y}(b, d) - F_{X, Y}(a, d) - F_{X, Y}(b, c) + F_{X, Y}(a, c) \\
+& = \int_a^b\int_c^d f_{X, Y}(t_x, t_y)~\dd t_y\dd t_x. 
+\end{split}\]
+%We now consider the marginal cases of $F_{X, Y}$ given either of its inputs is taken to $\infty$. Consider the case that $(X, Y) \in (-\infty, x] \times \calY$ where $\calY = \rr$ is the outcome space of $Y$. We have that 
+%\[ \int_c^d\!\!\int_a^b  f_{X,Y} = \int_a^b\!\!\int_c^d f_{X,Y} = F_{X,Y}(b,d)-F_{X,Y}(a,d)-F_{X,Y}(b,c)+F_{X,Y}(a,c). \]
+
+\begin{corollary}
+Let $X$ and $Y$ be independent continuous random variables and $f_X$ and $f_Y$ be their probability density functions defined on $\rr$. The probability density function of the joint random variable over ${\cal X}\times {\cal Y}$ has that $f_{X, Y}(x, y) = f_X(x) f_Y(y)$. 
+\end{corollary}
+\begin{proof}
+Let $F_X$ and $F_Y$ be the cumulative distribution function of $X$ and $Y$ and recall that $\pp_X(X\leq x)  = \int_{-\infty}^x f_X(t) ~\dd t$ and $\pp_Y(Y\leq y)  = \int_{-\infty}^y f_Y(t) ~\dd t$. Let $\pp$ denote the probability measure for the joint event, $a\in\rr$, and $T_{a} = (-\infty, a]$; we have that 
+\[\begin{split}
+F_{X, Y} (x, y) =  \int_{T_{x} \times T_{y}} f_{X, Y}  & = \int_{- \infty}^{y}\int_{- \infty}^{x} f_{X, Y}(t_x, t_y) \dd t_x \dd t_y \\ 
+ & = \pp((X, Y)\in T_{x} \times T_{y}) \\
+ & = \pp_X(T_{X, x}) \pp_Y(T_{Y, y}) \\
+ & =  \int_{-\infty}^{x} f_{X}(t_x) ~\dd t_x \int_{-\infty}^{y} f_Y(y)~\dd t_y 
+ \end{split}\]
+ By applying ${ \partial_x \partial_y}$ to both sides, we have that $f_{(X, Y)} = f_X f_Y$. 
+\end{proof}
+
+It is then a natural question to ask what is a general connection between $f_{X, Y}$ and either $f_X$ or $f_Y$. A natural marginal case of $F_{X, Y}$ is then, for all $b, d \in \rr$, such that 
+\[\begin{split}
+ 0 & = \lim_{x \to - \infty} F_{X, Y}(x, d) = \pp((X_1, X_2) \in \emptyset \times (-\infty, d] ) \\ 
+& =  \lim_{y \to -\infty}F_{X, Y}(b, y) = \pp((X_1, X_2) \in (-\infty, b]\times \emptyset).   
+\end{split}\]
+Recall that we discussed that, for $A \in \calF_X$ and $B\in\calF_Y$ be events, $\pp((X, Y) \in \rr \times B) = \pp_Y(B)$ and $\pp((X, Y) \in A \times \rr) = \pp_X(A)$; we have that
+\[ \lim_{x\to\infty} F_{X, Y}(x, y) = F_Y(y)\quad\text{and}\quad \lim_{y\to\infty} F_{X, Y}(x, y) = F_X(x). \]
+The following is a standard result, but its proof involves deeper measure theory and real analysis language; we therefore omit its proof and provide it as a proposition. 
+
+\begin{proposition}\label{prop:marginal-density}
+Suppose that $f_{X, Y}: \rr^2 \to \rr$ is the probability density function of the joint random variable $(X, Y)$, where $X$ and $Y$ are both continuous random variables. We then have that the probability density functions of $X$ and $Y$ are 
+\[f_X(x) = \int_\rr f_{X,Y}(x,y) ~\dd y\quad\text{and}\quad f_Y(y) = \int_\rr f_{X,Y}(x,y) ~\dd x\]
+\end{proposition}
+
+Given a joint probability function $f_{X, Y}$, where $X$ and $Y$ having their outcome space $\calX$ and $\calY$, respectively; we call 
+\[ x\mapsto \int_{\calY} f_{X, Y}(x, y)~\dd y \quad\text{and}\quad y\mapsto \int_{\calX}f_{X, Y}(x, y)~\dd x \] the {\em marginal density function of $(X, Y)$}. 
+
+%\begin{proof}
+%For fixed $u, v\in \rr$, we define $g_u, h_v: \rr\to [0,1]$ where 
+%\[ g_u(y) = \int_{-\infty}^y f_{X, Y}(u, v)~\dd v   \quad\text{and}\quad h_v(x) = \int_{-\infty}^x f_{X, Y}(u, v)~\dd u \] 
+%so that 
+%\[ \int_{-\infty}^x g_u(y)~\dd u = F_{X,Y}(x, y) =  \int_{-\infty}^y h_v(x) ~\dd v. \]
+%This is to write 
+%\[ g_x(y) = \frac{\partial F_{X, Y}}{\partial x} (x, y) \quad\text{and}\quad h_y(x) = \frac{\partial F_{X, Y}}{\partial y} (x, y).\] 
+%We have that 
+%\[ \begin{split}
+%f_X(x)  = \frac{\dd}{\dd x} F_X(x) ~
+%& = \frac{\partial}{\partial x} \lim_{y \to \infty} F_{X, Y}(x, y) \\
+%& = \frac{\partial}{\partial x} \lim_{y \to \infty} \int_{-\infty}^x g_u(y)~\dd u \\
+%\end{split} \]
+%\end{proof}
+%
+
+\subsection{Conditional Density for Continuous Random Variables}
+
+We now consider the conditional density function given a joint random variable $(X, Y)$ with outcome space $\rr^2$. Consider the conditional cumulative function given $Y\in B$, $\pp(X\leq x\mid Y\in B)$. Notice that, if $B$ is a singleton, then $\pp_Y( Y \in B) = 0$ and the conditional probability is undefined. Thus, we observe that 
+\[ F_{X\mid Y = y}(x) =  \lim_{h\to 0} \pp(X\leq x \mid y\leq Y\leq y + h) = \lim_{h\to 0} \frac{\pp((X, Y)\in (-\infty, x] \times [y, y + h])}{\pp(Y\in [y, y + h])}. \]
+We may fix $x, y\in \rr$, expand, and define a function of $h\in\rr_{++}$ such that 
+\[ N(h) = \pp((X, Y)\in (-\infty, x] \times [y, y + h]) = \int_{-\infty}^x\! \int_{y}^{y+h} f_{X, Y}(u, v) ~\dd v\dd u \] 
+and 
+\[ D(h) = \pp(Y\in [y, y + h]) = \int_{y}^{y+h} f_Y(v)~\dd v. \]
+Note that $N(h), D(h) \to 0$ as $h\to 0$; we can verify that $N$ and $D$ now satisfy the hypothesis for L'H\^opital's Rule, so we apply it to find $F_{X\mid Y = y}$. Consider the derivative $\dd/\dd h$ by the chain rule with $w(h) = y+h$ so that $\frac{\dd D}{\dd w}\frac{\dd w}{\dd h}$ and $\frac{\dd N}{\dd w}\frac{\dd w}{\dd h}$. Notice that $\dd w/\dd h = 1$, so we have  
+\[ \frac{\dd D}{\dd h}(h) = f_Y(y + h). \] 
+and 
+\[ \frac{\dd N}{\dd h}(h) = \frac{\dd}{\dd h}\int_{-\infty}^x\! \int_{y}^{y+h} f_{X, Y}(u, v) ~\dd v\dd u  = \int_{-\infty}^x \left(\frac{\dd}{\dd h} \int_{y}^{y+h} f_{X, Y}(u, v) ~\dd v\right)\dd u. \]
+Since $x, y, u, v$ are all irrelavant to $h$, so we have 
+\[ \frac{\dd N}{\dd h}(h) = \int_{-\infty}^x  f_{X, Y}(u, y+h)~ \dd u. \]
+We now have that, for arbitrary $x, y\in\rr$, we have
+\[ F_{X\mid Y = y}(x) =  \lim_{h\to 0}\frac{N(h)}{D(h)}  = \lim_{h\to 0}\frac{N'(h)}{D'(h)} = \frac{\int_{-\infty}^x f_{X, Y}(u, y)~\dd u}{f_Y(y)}. \]
+We thus have the following proposition. 
+
+\begin{lemma}\label{lemma:conditional-density}
+Suppose that $X$ and $Y$ are continuous random variables with outcome space $\rr$; let $f_X, f_Y, f_{X, Y}$ be the probability density functions and the joint density function. For any $y\in\rr$, the conditional density function of $X\mid Y = y$ is 
+\[ f_{X\mid Y = y}(x) = \frac{f_{X, Y}(x, y)}{f_Y(y)}.  \]
+\end{lemma}
+\begin{proof}
+We have the conditional density function from the conditional distribution function by 
+\[ f_{X\mid Y = y}(x) = \left(\frac{\dd}{\dd x} F_{X\mid Y = y}\right)(x) =  \frac{\dd}{\dd x}  \frac{\int_{-\infty}^x f_{X, Y}(u, y)~\dd u}{f_Y(y)} = \frac{f_{X, Y}(x, y)}{f_Y(y)}.  \]
+This happens regardless of the independence between the two random variables. 
+\end{proof}
+
+
+\section{Transformation and Expectation of Random Variables}
+
+Since we will deal with random variables mostly over an outcome space that is a subset of $\rr^d$, we may define addition, scalar multiplication, and other operations. Let $X$ be a random variable defined on a probability space $(\mathcal{X}, \mathcal{F}_X, \pp_X)$ and $g$ be a function defined on $\mathcal{X}$ that is the outcome of some random variable $X$. A random variable $Y = g(X)$ is a random variable defined on the probability space $(g(\mathcal{X}), \mathcal{F}_Y, \pp_Y)$ where $g(\mathcal{X}) = \{g(\omega) : \omega \in \mathcal{X}\}$ and $\pp_Y(A') = \pp_X(g^{-1}(A')) $ where $g^{-1}(A') = \{\omega\in \mathcal{X}: g(\omega) \in A'\}$ for an event $A' \in \mathcal{F}_Y$.   
+
+For instance, consider an affine transformation $g:\rr \to \rr$ such that $g(x) = kx+ t$ for $k\in\rr_+$ and $t\in\rr$. Let $\Omega = [0,1]$, $X \sim U(0, 1)$, and $Y = g(X)$; we have that the outcome space of $Y$ being $\mathcal Y = [t, k + t]$. For each interval, $[\alpha, \beta] \subset [0, 1]$, we have that 
+\[\pp_Y( Y \in [\alpha, \beta]) = \pp_X\left( X \in \left[\frac{\alpha - t}k, \frac{\beta - t}k\right]\right) = \frac{\beta - \alpha}{k}.\] 
+This implies that $g(X)\sim U(t, k+t)$ in this case. 
+
+Consider random variable $X$ with an outcome space $\mathcal{X} = [0, \pi]$ and $Y = \sin(X)$ so that $\mathcal Y = [0, 1]$. We have that, for any $a\in(0,1)$, 
+\[\pp_Y([a, 1]) = \pp_X([ \theta_-, \pi/2]) + \pp_X([\pi/2, \theta_+])\] where $\sin(\theta_+) = \sin(\theta_-) = a$ for $\theta_+\in [\pi/2, 1]$ and $\theta_- \in [0, \pi/2]$. For a transformation $g$ that takes in a list of inputs, say $g:\Omega_1 \times \Omega_2\times \dots \times \Omega_n \to \Omega$, the definition follows similarly. We consider the following example. 
+\begin{example}
+Let $X_1, X_2, \dots, X_n\sim \discU(0, 1)$ be a list of independent and identical discrete random variables. Consider $g$ defined on $\{0, 1\}^n$ such that $g(x_1, x_2, \dots, x_n) = \frac 1n \sum_{i = 1}^n x_i$, define the random variable 
+\[g(X_1, X_2, \dots, X_n) = M_n = \frac 1n (X_1 + X_2 + \dots + X_n). \] 
+Technically, the random variable $M_n$ has its outcome space $\{k/n: k\in\{1, 2, \dots, n\}\}$; however, we usually take the outcome as $\rr$ as long as the outcome spaces of $X_1$ remains a subset of $\rr$. 
+\end{example}
+This example extends to the following concept of the expected value of an experiment. 
+%Consider $X_1, X_2, \dots, X_n$ to be a list of independent and identically distributed random variables defined on $\rr$ (which may be extended to $\rr^d$, but we leave it to a later chapter). 
+If we repeat the same experiment and record the final average over $n$ trials, we expect the average to be close to a specific value, which may not be the outcome. For instance, consider $n$ people each flipping a coin; they can earn this coin if it lands on a head. Suppose $p$ is the probability that each coin lands on a head; intuitively, we expect around $pn$ people to keep the coin. Moreover, if each coin has value $v$ dollars, then we expect these $n$ people to earn around $vpn$ dollars. 
+\begin{itemize}
+\item Note that the number of heads and the money-earning experiment are different experiments, but they can be obtained by taking transformations from each other. 
+\item Note that the expected value does not mean that one should expect the outcome of one experiment to be the expected value. 
+\item As an example, triggering a Russian roulette pistol consecutively is not a list of identical random variables. Modeling the survival rate is not additive. Finally, avoid shooting yourself with a pistol at all. 
+\end{itemize}
+
+Let $X$ be a random variable defined on $(\Omega, {\cal F}, \pp)$; its {\em expected value} is denoted by $\ee[X]$. If $X$ is a discrete random variable and that $\{\omega\} \in \mathcal F$ for all $\omega\in\Omega$, then $\ee[X]$ is defined as 
+\[ \ee[X] := \sum_{\omega \in \Omega} \omega \pp(X = \omega).\] 
+If $X$ is continuous and $\pp(A) = \int_A f_X(x)~\dd x$, then
+\[ \ee[X] := \int_{\Omega} x f_X(x)~\dd x. \]
+
+\begin{remark}
+Observe that, by definition and Section~\ref{calculus}, an expected value of a continuous random variable may not exist. For example, the Cauchy distribution has an undefined expectation. Yet, in most cases for learning probability theory and statistical applications, we only consider the case when $\ee[X]$ is defined (i.e., exists, in a calculus point of view). Later, we will consider a device, called the moment generating function, that is defined as the expectation of some transformation of a random variable, for which the expectation is more often undefined. We will discuss the solutions in the corresponding chapters and sections. 
+\end{remark}
+
+Again, we omit the unified measure-theoretic language for simplicity. Consider $Y = g(X)$ to be a random variable obtained by transformation, where $f_X$ and $f_Y$ are their probability density functions, defined on $\mathcal X$ and $\mathcal Y$. By definition, we have that 
+\[\ee[Y] = \int_{\mathcal Y} y f_Y(y) ~\dd y. \]
+Note that if we know only information about the probability space for $X$, then we need to compute $f_Y$ first, which does not necessarily coincide with $f_X$. Theorem~\ref{weak-lotus} relieves us of this step for ``nice'' transformations $g$ and lets us compute the expected value of $Y$ using only $ f_X$ and $\cal X$. The following is an analysis result that we take as fact. 
+
+
+\begin{theorem}\label{weak-lotus}
+Suppose that $X$ is a continuous random variable with its probability density function $f_X$ defined on an outcome space $\mathcal X$. Let $g$ be a function that is differentiable and increasing on $\mathcal X$. We then have that either 
+\[\ee[g(X)] = \int_{\mathcal X} g(x) f_X(x) ~\dd x \] if $g\cdot f_X$ is integrable over $\cal X$, or $\ee[g(X)]$ does not exist. 
+\end{theorem}
+\begin{proof}
+Let $\pp_X$ and $\pp_Y$ denote the probability function for $X$ and $Y$. Let $F_X$ and $F_Y$ be the cumulative distribution functions defined on $\mathcal X$ and $\mathcal Y$, respectively. Since $g$ is invertible, the inverse $g^{-1}$ of $g$ is well-defined. By the definition of random variables from a transformation, we have that 
+\[\begin{split}
+F_Y(y) ~ &= \pp_Y(Y\leq y) \\
+& = \pp_X(X\leq g^{-1}(y))  \\
+& = F_X(g^{-1}(y))
+\end{split}\] for $y\in \mathcal Y$. We now take the derivative of $F_Y$ and $F_X\circ g^{-1}$, we have that 
+\[ \begin{split}
+f_Y(y) = \frac{\dd F_Y}{\dd y}(y)~ &=  \frac{\dd F_X\circ g^{-1}}{\dd y}(y)\\
+& =  f_X\left(g^{-1}(y)\right) \frac{\dd g^{-1}}{\dd y} (y) \\
+& = f_X(g^{-1}(y)) (g^{-1})' (y).  
+\end{split} \]
+where $(g^{-1})'$ denotes the first order derivative of $g^{-1}$. 
+Since $g$ is bijective, we have $\operatorname{id} = g^{-1}\circ g$. We apply $\dd/\dd x$ to both sides; by the chain rule, we obtain that, for all $x_0\in\mathcal X$, 
+\[ 1 = \frac{\dd (g^{-1}\circ g)}{\dd x} (x) = \left(\left(g^{-1}\right)'(g(x))\right) g'(x), \]
+where $ g' $ is the first order derivative of $g$; rearrange and use $x = g^{-1}(y)$, we have that 
+\begin{equation}\label{eqn:derivative-of-inverse} (g^{-1})'(y)  = \frac{1}{   g'(g^{-1}(y)) }. 
+\end{equation} 
+This then says 
+\[ \int_{\mathcal Y} y f_Y(y) \dd y = \int_{\mathcal Y} y f_X\left(g^{-1}(y)\right) \left(g^{-1}\right)'(y) \dd y. \]
+We denote the integrand by $H(y) = y f_X\left(g^{-1}(y)\right) \left(g^{-1}\right)'(y) $. Consider the change-of-variable (Theorem~\ref{thm:change-of-variable}) where $y = g(x)$; expand after the change-of-variable and we have that 
+\[ \begin{split}
+\int_{\mathcal Y} H(y) \dd y~& = \int_{\mathcal X} H(g(x))\,g'(x) ~\dd x\\ 
+& = \int_{\mathcal X} g(x) f_X\left(g^{-1}(g(x))\right) (g^{-1})'(g(x)) g'(x) ~\dd x\\ 
+& = \int_{\mathcal X} g(x) f_X(x) \left(g^{-1}\right)'(g(x)) g'(x) ~\dd x\\ 
+\end{split}. \]
+Substitute by Equation~\ref{eqn:derivative-of-inverse}, we have that 
+\[ \begin{split}
+\int_{\mathcal Y} y f_Y(y) \dd y~& =\int_{\mathcal Y} H(y) ~\dd y\\
+& = \int_{\mathcal X} g(x) f_X(x) \left(g^{-1}\right)'(g(x)) g'(x) ~\dd x\\
+& = \int_{\mathcal X} g(x) f_X(x) \frac{1}{g'(x)} g'(x) ~\dd x\\ 
+& =  \int_{\mathcal X} g(x) f_X(x) ~\dd x, 
+\end{split} \]
+which was what we want. 
+\end{proof}
+
+We remark on the statement of Theorem~\ref{weak-lotus}. The increasing assumption ensures invertibility and a positive first derivative, so we can omit the absolute value in the change of variables. We may also drop invertibility and keep only continuity; the proof is more tedious, as we would decompose the function into monotonic, invertible components and merge them at the end. In fact, Theorem~\ref{weak-lotus} is a na\'ive version of the celebrated LOTUS theorem stated in Theorem~\ref{lotus}, where statisticians usually use this fact as a definition, which it is not. Here we state only the result; its proof requires measure-theoretic techniques we will not introduce, such as $\ee[X] = \int_{\mathcal X} \pp(X\geq x)$. 
+
+\begin{theorem}[Law Of The Unconscious Statistician]\label{lotus}
+Let $X$ and $Y$ be random variables with outcome space $\mathcal{X}$ and $\mathcal{Y}$, respectively; suppose that $Y = g(X)$ for some transformation $g:\mathcal{X} \to \mathcal{Y}$. Suppose that $\ee[|Y|]$ exists; we have that $\ee[Y] = \int_{\mathcal X} g(x) f_X(x) ~\dd x$ where $f_X$ is the probability density function for $X$. \hfill\qed
+\end{theorem}
+
+In the following context, we simply denote $\ee|X|:= \ee[|X|]$ for visual convention. 
+
+\begin{corollary}[Linearity of the Expectation]
+Let $X, X_1, X_2$ be independent and identically distributed random variables with shared outcome space $\rr$; for any $a, a_1, a_2, b \in \rr$, we have 
+ $\ee[a X + b] = a\ee[X] + b$. 
+\end{corollary}
+\begin{proof}
+By definition, we have 
+\[ \begin{split} 
+\ee[aX + b] & = \int_{\cal X} (ax + b) f_X(x) ~\dd x \\
+%& = \int_{\cal X} axf_X(x) + bf_X(x) ~\dd x \\
+& = a \int_{\cal X} xf_X(x) ~\dd x + b\int_{\cal X} f_X(x) ~\dd x\\ 
+&= a\ee[X] + b. \end{split}\] 
+%Recall that, for independent continuous random variables, the joint probability function $f_{X_1, X_2} = f_{X_1} f_{X_2}$; we have that 
+%\[\begin{split}
+%&\ee[a_1 X_1 + a_2 X_2 + b] \\
+%=~ & \int_{\rr}\int_{\rr} (a_1 x_1 + a_2 x_2 + b) f_{X_1, X_2} (x_1, x_2)~ \dd x_1 \dd x_2 \\
+%=~ & \int_{\rr}\int_{\rr} (a_1 x_1 + a_2 x_2 + b) f_{X_1}(x_1) f_{X_2} (x_2)~ \dd x_1 \dd x_2 \\
+%\end{split}\]
+%Since integration is linear, we can distribute additive scalars over the product $f_{X_1} f_{X_2}$ and 
+%\[ \begin{split} \int_{\rr}\int_{\rr} a_1 x_1f_{X_1}(x_1) f_{X_2} (x_2)~\dd x_1 \dd x_2 = & a_1 \int_{\rr} x_1f_{X_1}(x_1) \left( \int_{\rr}  f_{X_2} (x_2) \dd x_2\right) \dd x_1\\ 
+%= &  a_1 \ee[X_1] \end{split}. \]
+%The rest of the terms follow similarly, and we may conclude that 
+%\[\ee[a_1 X_1 + a_2 X_2 + b] \ =   a_1 \ee[X_1]  + a_2\ee[X_2] + b. \]
+This concludes the proof. 
+\end{proof}
+
+Let $X$ and $Y$ be independent and identically distributed random variables; let $Z = X+Y$. A natural question is to determine the density function $f_Z$ of $Z$, given the distributions $f_X$ of $X$ and $f_Y$ of $Y$. 
+
+
+\begin{theorem}\label{thm:convolution}
+Let $Z = X+Y$ be a sum of two independent and identically distributed continuous random variables with outcome space $\rr$. The probability density function of $Z$ is given by $f_Z(z) = \int_{\rr} f_X(z - y) \, f_Y(y)\, \dd y$. 
+\end{theorem}
+\begin{proof}
+We showed that, for independent random variables, their joint probability density function is $f_{X, Y} = f_X f_Y$. Consider the cumulative distribution function $F_Z$ such that  
+\[ F_Z(z) = \pp_Z(Z\leq z) = \pp_Z(X + Y \leq z). \] 
+Let $H_z = \{ (x, y)\in \rr^2 : x + y \leq z \}$; the event $X+Y \leq z$ precisely corresponds precisely that $(X, Y) \in H_z$; thus, 
+\[ \begin{split}
+F_Z(z) ~& = \int_{H_z} f_{X,Y} \\
+& = \int_{-\infty}^\infty \int_{-\infty}^{z - y} f_X(x) f_Y(y) ~\dd x \dd y \\
+& = \int_{-\infty}^\infty  F_X( z - y ) f_Y(y) \dd y.
+\end{split} \]
+Recall that $F_Y$ is a cumulative distribution function, thus, $F_X(z-y) \leq 1$ for any input value; therefore $0\leq F_X( z - y ) f_Y(y) \leq f_Y(y)$. Since $F_X$ is monotone and positive, the integral converges. Consider the settings in Proposition~\ref{prop:derivative-passing}, let $g(x) = f_Y(y)$ with $x=y$ and  and $h(z) = f_X\circ( z\mapsto z - y)(z)$; note that $\partial_z F_X( z- y) = f_X(z-y) $, thus, we have $| f_Y(y) f_X(z-y)| \leq  f_X(z-y) $ where $\int_\rr f_X\circ( z\mapsto z - y )(z) \dd z = 1$; thus, Proposition~\ref{prop:derivative-passing} holds and we may write that 
+\[ f_Z(z) =  \frac{\dd F_Z}{\dd z}(z) = \frac{\dd }{\dd z} \int_{-\infty}^\infty  F_X( z - y ) f_Y(y) \dd y =  \int_{-\infty}^\infty  f_X( z - y ) f_Y(y) \dd y. \]
+This completes the proof. 
+\end{proof}
+
+The operation $f_Z(z) = \int_{\rr} f_X(z - y) f_Y(y) ~\dd y$ is known as the convolution of $f_X$ and $f_Y$, denoted by $f_Z = f_X \ast f_Y$. Evaluating this integral analytically is often notoriously difficult. Readers with a background in engineering or signal processing may recognize the standard workaround: using transform methods to convert the convolution into simple algebraic multiplication. In probability theory, we achieve this using the moment generating function and the characteristic function, which are exactly the bilateral Laplace and continuous Fourier transforms under a different notational convention.
+
+\section{Characteristic Function and Transformation of Joint Random Variables}
+
+Let $X$ be a random variable with an outcome space ${\cal X} \subset \rr$; we assume that $\cal X = \rr$ in the sense that we manually set $f_X(x) = 0$ for $x\in \rr\setminus {\cal X}$. The {\em characteristic function} of $X$ is the function $\varphi_X: \rr \to \qq$ where
+\[ \varphi_X(t) = \int_{\cal X} \exp( \ii t x ) f_X(x) ~\dd x = \ee\left[ \e^{ \ii t X }\right]. \]
+Since $\int_{\cal X} f  = 1$ and, by Equation~\ref{eqn:abs-conv-exp}, the integral of $\exp(\ii tx) f_X(x)$ converges absolutely, the characteristic function of $X$ is well-defined. 
+
+\begin{remark}
+The word ``character'' in the name of a characteristic function is suggested by the character of an additive group. Let $G$ be an additive group, such as $(\rr, +)$, $(\zz, +)$, or $(\zz/n\zz, +)$. A {\em character} of $G$ is a function $\chi_s: G \to \cc$, usually coupled with an element $s\in G$, so that $\chi_s$ satisfies that  
+\[ \chi_s(g + h) = \chi_s(g)\chi_s(h) \] for all $g,h\in G$. For example, let $s\in\rr$; we have 
+$ \e^{\ii (u + v) s } = \e^{\ii u s }\e^{\ii v s } $ for all $u, v\in\rr$. The characteristic function $\varphi_X$ is not itself a character of $(\rr, +)$; nonrigorously, $\varphi_{X+Y} = \varphi_X \varphi_Y$ is a ``character of random variables''. 
+\end{remark}
+
+One may realize that $\varphi_X(t)$ is the {\em Fourier transform of $f_X$}, where $f_X$ has an absolutely convergent integral over $\cal X$. We may obtain the following result. 
+
+\begin{proposition}[L\'evy's Uniqueness Theorem]\label{prop:levy-uniqueness}
+Suppose that $X$ and $Y$ are two random variables defined on $\rr$ and $F_X, F_Y$ are their cumulative distribution functions, respectively; we have that $F_X = F_Y$ if and only if $\varphi_X = \varphi_Y$. \hfill\qedsymbol
+\end{proposition}
+
+The converse operation is that computing a cumulative distribution function can be obtained by applying the inverse Fourier transform of the characteristic function. We omit further discussion of it. If we restrict to random variables to be continuous, we may describe a characteristic function by a probability density function, but with some extra conditions. Suppose we assume two probability density functions are identical; the two characteristic functions are then identical by definition. Conversely, if two characteristic functions are identical, then the probability density functions can be identical, but may also be something more general. 
+
+Two functions $f_1, f_2:\rr \to \rr$ are equal {\em almost everywhere} if they differ only on a set of points that contributes zero area to an integral (such as a finite or countably infinite number of isolated points). For instance, if $f_1(x) = x$ and $f_2(0) = 1$ and $f_2(x) = x$ for $x\in\rr\setminus \{0\}$; we say $f_1 = f_2$ almost everywhere. 
+This definition is for mathematical rigor only; two unequal functions that are equal almost everywhere are usually due to some manual setup. Two continuous random variables with identical characteristic functions can be seen as having the same p.d.f. and c.d.f.; however, when we reach the point of mixed random variables, one should use Proposition~\ref{prop:levy-uniqueness} strictly. 
+
+
+%Note that the additional ``almost everywhere'' condition is to avoid unpleasant behaviors on possible unmeasurable sets that are usually set up manually. For narrations on probability theory, we may casually omit it. There is a weaker result. 
+
+\begin{proposition}
+Suppose that $X$ and $Y$ are two continuous random variables and $f_X, f_Y$ are their probability density functions, respectively; we have that $\varphi_X = \varphi_Y$ if and only if $f_X = f_Y$ almost everywhere. \hfill\qedsymbol
+\end{proposition}
+
+The conversion using the Fourier transform gives us a good and powerful analytical tool. 
+
+\begin{theorem}[Multiplicativity of characteristic functions under convolution]\label{thm:multi-convo}
+For two indepdent continuous random variables $X$ and $Y$, we have that $\varphi_{X+Y} = \varphi_X\varphi_Y$. 
+\end{theorem}
+\begin{proof}
+Let $Z = X+Y$; by Theorem~\ref{thm:convolution}, we have that $f_Z = f_{X+Y} = f_X\ast f_Y$. We have that 
+\[ \begin{split}
+\varphi_Z(t) = \varphi_{X+Y}(t)~& = \int_\rr  \e^{\ii t z}  f_Z(z) \dd z \\
+& = \int_\rr  \e^{\ii t z}  \left(\int_\rr f_X(z-y) f_Y(y)~\dd y\right) \dd z. \\
+\end{split} \]
+Observe that $\e^{\ii t z} = \e^{\ii t (z - y)} \e^{\ii t y}$; by Fubini's Theorem, we may continue to have  
+\[ \begin{split}
+\varphi_{X+Y}(t)~& = \int_\rr  \e^{\ii t z}  \left(\int_\rr f_X(z-y) f_Y(y)~\dd y\right) \dd z. \\
+& = \int_\rr  \e^{\ii t y} f_Y(y) \left(\int_\rr  \e^{\ii t (z - y)} f_X(z-y) ~\dd z\right) \dd y. \\
+\end{split} \]
+We may recall Proposition~\ref{thm:change-of-variable} by taking $x = x(z) = z - y$ where $y$ is some constant for now and $\frac{\dd x}{\dd z}(z)  = 1$; we have that 
+\[\int_\rr \e^{\ii t (z - y)} f_X(z-y) ~\dd z = \int_\rr \e^{\ii t x} f_X(x) ~\dd x = \varphi_X(t).  \]
+So we have 
+\[ \varphi_{X+Y}(t) = \int_\rr  \e^{\ii t y} f_Y(y) \varphi_X(t) \dd y = \varphi_X(t) \int_\rr  \e^{\ii t y} f_Y(y)  \dd y = \varphi_X(t) \varphi_Y(t). \]
+This proves the statement. 
+\end{proof}
+
+Inductively, if there is a sequence of independent random variables $X_1, X_2, \dots, X_n$, then we have 
+\[ \varphi_{X_1 + X_2 + \dots + X_n} = \prod_{i=1}^n \varphi_{X_i}; \] further, we may have the following. 
+\begin{corollary}[Multiplicativity of characteristic functions for i.i.d random variables]
+Let $X, X_1, X_2, \dots, X_n$ be a list of independent and identically distributed random variables, and $S = X_1 + X_2 + \dots + X_n$. We then have 
+\[  \varphi_S = {\varphi_X}^n; \] that is, $ \varphi_{S}(t) = \varphi_X(t)^n $ for all $t\in \rr$. \hfill \qedsymbol
+\end{corollary}
+
+We end this section by remarking that Theorem~\ref{thm:multi-convo} is also viable to be proved by the multidimensional LOTUS and its corollary. 
+
+\begin{proposition}
+For $i\in \{1,2,\dots, n\}$, let $X_i$ be a list of random variables over outcome space ${\cal X}_i$ and $Y = g(X_1, X_2, \dots, X_n)$ be a transformed random variables. We have that 
+\[ \ee[g(X_1, X_2, \dots, X_n)] = \int_{{\cal X}_1 \times {\cal X}_2 \times  \dots \times {\cal X}_n } g\cdot f_{X_1, X_2, \dots, X_n}, \]
+where $f_{X_1, X_2, \dots, X_n}$ is the joint probability function. \hfill\qedsymbol 
+\end{proposition}
+\begin{proposition}
+If $X$ and $Y$ are independent random variables, then $\ee[XY] = \ee[X]\ee[Y]$ and $\ee[a X + b Y + c] = a \ee[X] + b\ee[Y] + c$ for all $a, b, c\in\rr$. 
+\end{proposition}
+
+\begin{proposition}
+If $X_1, X_2, \dots, X_n$ is a list of independent and identically distributed random variables and $g$ is a function (that is nice enough so as not to fall into measure-theoretic language), then $g(X_1), g(X_2), \dots, g(X_n)$ is a list of independent and identically distributed random variables. 
+\end{proposition}
+\begin{corollary}
+If $X$ and $Y$ are independent random variables, then $\varphi_{X+Y} = \varphi_X\varphi_Y$. 
+\end{corollary}
+\begin{proof}
+Suppose $X$ and $Y$ are independent random variables; we have that 
+\[ \varphi_{X+Y}(t) = \ee[\e^{\ii t (X+Y)}] = \ee[\e^{\ii t X}\e^{\ii t Y}] = \ee[\e^{\ii t X}]\ee[\e^{\ii t Y}] =\varphi_X(t) \varphi_Y(t). \]
+This proves the statement. 
+\end{proof}
+
+
+\section{Conditional Expectation}
+
+As in Definition~\ref{def:conditional}, we defined conditional probability in terms of some subspace of the original probability space. We may then discuss the expectations that are conditional. Let $S = (\Omega, {\calF}, \pp)$ be a probability space and $B\in \calF$ with $\pp(B) \neq 0$; we then have a conditional probability space $S' = (B, {\calF_B}, \pp(\cdot \mid B))$. We would here assume that $\Omega = \rr$ and $X$ is a continuous random variable defined on $S'$ so that there is a probability density function $f_{X\mid B}$ produced by $\pp(\cdot \mid B)$, but we need to derive it. Let $T_{x} = (-\infty, x]$ be an event so that the cumulative distribution function $F_{X\mid B}(x) = \pp(T_x \mid B)$; we have that 
+\[ F_{X\mid B}(x)  = \pp(X\leq x \mid B)  = \frac{\pp(T_x \cap B)}{\pp(B)}. \] 
+By the definition of density function $f_X$ and distribution function $F_X$, we have 
+\[ \pp(T_x \cap B) = \int_{B\cap ( -\infty, x]} f_X(t) \dd t = \int_{-\infty}^x f_X(t)\bm1_B(t)  \dd t. \] 
+We would skip the calculus justification and lay down the result such that
+$ \frac{\dd}{\dd x} \int_{-\infty}^x f_X(t)\bm1_B(t) ~\dd t = f_X(x) \bm1_B(x). $
+We may now observe that 
+\[ f_{X\mid B}(x) = \frac{\dd F_{X\mid B}}{\dd x}(x)  = \frac{1}{\pp(B)} \frac{\dd}{\dd x} \int_{-\infty}^x f_X(t)\bm1_B(t) ~\dd t = \frac{1}{\pp(B)} f_X(x) \bm1_B(x). \] 
+%We may write $f_{X\mid B}(x)$ as a piecewise function so that 
+%\[f_{X\mid B}(x) = \left\{\begin{array}{ll}
+%\frac{1}{\pp(B)}f_X(x) & \text{if } x \in B, \\ 
+%0 &\text{otherwise. } 
+%\end{array}\right. \] 
+The {\em conditional expectation of $X$ given $B$} is then denoted and defined as 
+\[ \begin{split} 
+\ee[X\mid B]~& = \int_{\rr} x f_{X\mid B} (x) ~\dd x \\
+& =  \frac{1}{\pp(B)}\int_{\rr} x \bm1_{B}(x) f_{X} (x) ~\dd x \\
+& = \frac{1}{\pp(B)}\ee[X\cdot \bm1_B(X)]; \\
+\end{split}\]
+Or equivalently, $\ee[X\mid B]=  \pp(B)^{-1}\int_{B} x  f_{X} (x) ~\dd x. $
+Consider a transformed random variable $g(X)$, by LOTUS, we may obtain that 
+\[ \ee[g(X) \mid B] = \int_{\rr} g(x) \bm1_{B}(x)f_{X} (x) ~\dd x = \frac{\ee[g(X)\bm1_B(X)]}{\pp(B)}. \]
+
+
+\subsection{Total Expectation for Continuous Random Variables}
+
+Consider two random variables defined on the same experiment and $B\in\calF$ so that we have conditional expectation $ \ee[X\mid Y\in B] $. Now, observe that 
+\[y\mapsto \ee[X\mid Y = y] = \int_{\rr} x f_{X\mid Y= y} (x) ~\dd x  \] is some transformation defined for $y\in\rr$; this yields a random variable denoted by $\ee[X\mid Y]$. We usually do not care about its particular distribution, but we indeed care about its expectation. 
+
+\begin{theorem}[Law of Iterated Expectation]
+Let $X$ and $Y$ be random variables defined on the same probability space. We then have that 
+\[\ee\left[ \ee[X \mid Y] \right] = \ee[X]. \]
+\end{theorem}
+\begin{proof}
+We expand by the definition so that 
+\[ \ee\left[ \ee[X \mid Y] \right] = \int_{\rr} \ee[X \mid Y= y] f_Y(y) \dd y =  \int_{\rr} \left( \int_{\rr} x f_{X\mid Y= y} (x) ~\dd x \right) f_Y(y) ~\dd y. \]
+By Lemma~\ref{lemma:conditional-density}, $f_{X\mid Y=y}(x) = f_{X, Y}(x, y) / f_{Y}(y)$. By Fubini's Theorem, we may swap the order of $\dd x$ and $\dd y$; thus, we have 
+\[ \ee[\ee[X\mid Y]] = \int_{\rr}  x \left( \int_{\rr} \frac{f_{X, Y}(x, y)}{f_Y(y)}  f_Y(y)  ~\dd y \right) ~\dd x = \int_{\rr}  x f_X(x) ~\dd x, \] where Proposition~\ref{prop:marginal-density} gives the last inequality, and the expectation follows.  
+\end{proof}
+
+\section{Remark}
+
+At the end of this chapter, we are actually equipped with the mathematical language we need to enter the machine learning and deep learning regime and discuss practical mechanisms; all we need is to translate the $X$'s and $Y$'s to data and parameters. Users may skip chapters, but we will introduce a few chapters of motivation, telling readers why exactly data is connected with probability theory. 

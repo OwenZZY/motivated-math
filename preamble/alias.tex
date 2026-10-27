@@ -40,17 +40,24 @@
 \newcommand{\zzn}[1]{\zz/{#1}\zz}
 \newcommand{\qq}{\mathbb Q}
 \newcommand{\nn}{\mathbb N}
-\newcommand{\calM}{\mathcal{M}}
-\newcommand{\calL}{\mathcal{L}}
 \newcommand{\dd}{{\rm d}}
 \newcommand{\set}[1]{\mathcal{#1}}
 \newcommand{\scr}[1]{\mathscr{#1}}
 
 
+\newcommand{\Simga}{\Sigma}
+
 \renewcommand{\leq}{\leqslant}		
 \renewcommand{\geq}{\geqslant}	
 \renewcommand{\preceq}{\preccurlyeq}
 \renewcommand{\succeq}{\succcurlyeq}
+
+%\let\oldtheta\theta
+%\let\oldTheta\Theta
+%\newcommand{\bmtheta}{{\bm\theta}}
+%\newcommand{\bmTheta}{{\bm\Theta}}
+\newcommand{\esttheta}{{\hat{\Theta}}}
+\newcommand{\esterrortheta}{{\tilde{\Theta}}}
 
 % fonts
 \newcommand{\bm}{\boldsymbol}
@@ -70,9 +77,23 @@
 \newcommand{\bmw}{{\bm w}}
 \newcommand{\bms}{{\bm s}}
 \newcommand{\bmt}{{\bm t}}
+%\DeclareMathOperator*{\plim}{\operatorname{p\lim}}
+\DeclareMathOperator*{\convergeInProb}{\overset{\tiny{p}}{\rightarrow}}
+\DeclareMathOperator*{\convergeInDist}{\overset{\tiny{d}}{\rightarrow}}
+\DeclareMathOperator*{\convergeas}{\overset{\tiny{a.s.}}{\rightarrow}}
+\newcommand\convergeinprob\convergeInProb
+\newcommand\convergeindist\convergeInDist 
+
+\DeclareMathOperator*{\cov}{\mathrm{cov}}
+\DeclareMathOperator*{\IO}{\mathrm{IO}}
 
 \newcommand{\bmmu}{{\bm\mu}}
 \newcommand{\bmlambda}{{\bm\lambda}}
+\newcommand{\bmtheta}{{\bm\theta}}
+\newcommand{\bmTheta}{{\bm\Theta}}
+\newcommand{\bmchi}{{\bm\chi}}
+
+\newcommand{\rmb}{{\mathrm{b}}}
 
 \newcommand{\bb}{{\bm b}}
 \newcommand{\bbb}{{\bm b}}
@@ -83,15 +104,29 @@
 \newcommand{\uu}{{\bm u}}
 \newcommand{\vv}{{\bm v}}
 \newcommand{\ww}{{\bm w}}
+\newcommand{\ii}{{\mathrm{i}}}
 
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calK}{\mathcal{K}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\calY}{\mathcal{Y}}
+\newcommand{\calZ}{\mathcal{Z}}
 
-\newcommand{\calP}{\mathcal P}
-\newcommand{\calS}{\mathcal S}
-\newcommand{\calH}{\mathcal H}
-\newcommand{\cat}{\mathcal}
-
-
-
+\newcommand{\discU}{\mathrm{Unif}}
+\newcommand{\Exp}{\mathrm{Exp}}
+\newcommand{\pois}{\mathrm{Pois}}
+\newcommand{\ber}{\mathrm{Ber}}
 
 % operatornames
 
@@ -121,6 +156,7 @@
 \newcommand{\ppn}{\pp^{n}}
 \newcommand{\prob}{\mathbb{P}}
 \newcommand{\ee}{\mathbb{E}}
+\newcommand{\var}{\mathrm{var}}
 \newcommand{\rise}[1]{^{(#1)}}
 \newcommand{\mr}{\operatorname{mr}}
 \newcommand{\paints}[2]{#1\to #2}

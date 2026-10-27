@@ -1,0 +1,349 @@
+% !TEX root = ./csi-main.tex
+\chapter{Introduction}\label{chapter:intro} 
+
+We start with no knowledge of probability and consider the following intuitive example of coin flipping. 
+
+\begin{example}[Coin-Flipping]\label{ex:coin}
+A {\em coin-flipping} experiment is usually modeled with a binary {\em outcome}, represented by the set $\{0, 1\}$, where $0$ represents a landing on the tail and $1$ represents a landing on the head (or the other way around). We may then talk about and denote the {\em events} and the {\em certainty/uncertainty} after performing one experiment. 
+
+%The event space is $ \{\emptyset, \{0\}, \{1\}, \{0, 1\}\}$ so that we can interpret each event with probability as 
+\begin{itemize}[noitemsep]
+\item $\pp(\{0\})$ and $\pp(\{1\})$ are the probabilities of the coin landing on the tail or the head, respectively; if we say $\pp(\{1\}) = p \times 100 \%$ for some real number $0\leq p\leq 1$, then we would say $\pp(\{0\}) = (1-p)\times 100\%$. 
+\item $\pp(\{0, 1\})$ is the probability of the coin landing on the head {\bf or} the tail, which is something that happens certainly; we say that $\pp(\{0, 1\}) = 100\% = 1$. 
+\item $\pp(\{0\} \cap \{1\})$ is the probability of the coin landing on both the tail {\bf and} the head, which is certainly impossible; thus $\pp(\{0\} \cap \{1\}) = \pp(\emptyset) = 0\% = 0$. 
+\end{itemize}
+
+If we assume $\pp(\{0\}) = \pp(\{1\}) = 1/2$, then the experiment is also known as the {\em fair coin-flipping experiment}. When we assume that the coin is manipulated so that it is {\em unfair}, where the probabilities of landing on the two sides are nonidentical, we generally set up a {\em parameter} $\theta = p$ taken from a parametric domain, the real interval $(0, 1)$, so that $\pp(\{1\}) = p$ and $\pp(\{0\}) = 1 - p$.  
+\end{example}
+
+For both classical and Bayesian probability, an experiment is {\em modeled} with a quadruple $S = (\Omega, {\cal F}, \Theta, \pp_{S, \theta})$, where $\Omega$ is a set called the {\em outcome space}, ${\cal F}$ is the set of subsets of $\Omega$ called the {\em event space} that obey certain rules that we will introduce soon, $\pp = \pp_{S, \theta}$ is a real-valued function defined on ${\cal F}$ called the {\em probability distribution}, and $\Theta$ is a set called the parameter space, which usually is a subset of an Euclidean space; For simplicity and depending on the final purpose, the subscripts $S$ and $\theta$ of $\pp_{S, \theta}$ are often omitted when the context is clear and $\theta$ is omitted if the true value of the parameter $\theta \in \Theta$ is assumed. 
+
+In the coin-flipping experiment, the outcome space is $\Omega = \{0, 1\}$ and the event space is $ {\cal F} = \{\emptyset, \{0\}, \{1\}, \{0,1\}\} $, which consists of all subsets of $\Omega$; such a set is also known as the power set of the outcome space $\{0, 1\}$. A {\em power set} of a set $S$ is the set of all subsets of $S$, denoted by $\calP(S)$. The real-valued probability function $\pp$ satisfies the property that 
+\begin{itemize}[noitemsep]
+\item for all $A \in \cal F$, we have $\pp(\Omega \setminus A) = 1 - \pp(A)$. 
+\item $\pp(\emptyset) = 0$ and $\pp(\Omega) = 1$, and, 
+\item for $A, B\in {\cal F}$, we have that 
+\[ \pp(A\cup B) = \pp(A) + \pp(B) - \pp(A\cap B). \]
+\end{itemize}
+
+\begin{example}[Dice-Rolling]\label{ex:dice}
+A {\em fair 6-sided dice-rolling} experiment is usually modeled with the outcome space $\Omega = \{1, 2, 3, 4, 5, 6\}$ where each element corresponds to the number represented on each side. If the dice is fair, then we assume $\pp(\{i\}) = 1/6$ for all outcomes $i \in \{1, 2, \dots, 6\}$. For the event space $\calP(\{1, 2, \dots, 6\})$, we may describe events in natural language; for examlple: 
+\begin{itemize}
+\item $\pp(\{1, 3, 5\}) = \pp(\{2, 4, 6\}) = 1/2$ are probabilities of the events such that the die lands on ``an odd number'' or ``an even number'', respectively. 
+\item $\pp(\{4, 6\}) = \pp(\{2, 4, 6\}\cap \{4,5,6\})$ is the probability of the event when the die lands on ``an even number that is greater than three''; this event coincides with the event that the die lands on ``an even number that is greater than two''. 
+\end{itemize}
+More generally, a fair or {\em unfair} dice-rolling experiment may be modeled with a $D$-dimensional real array as a parameter, where the $i$-th entry represents the probability of landing on the $i$-th side (however you assign), and the parameter space is
+\[\Theta = \left\{(d_1, d_2, \dots , d_D): \forall i\in\{1,2,\dots 6\}, d_i \in\rr, \sum_{i = 1}^D d_i = 1  \right\}. \]
+\end{example}
+
+The event space can be more generally defined as a {\em $\sigma$-algebra} on a set $\Omega$, which satisfies the following condition: 
+\begin{itemize}[noitemsep]
+\item $\emptyset, \Omega \in {\cal F}$,  
+\item If $S \in {\cal F}$, then $\Omega\setminus S \in {\cal F}$. 
+\item $\cal F$ is closed under finite or countable union.
+\end{itemize}
+One may verify that the power set of a set is a $\sigma$-algebra and, moreover, it is a maximal one; that is, any $\sigma$-algebra on $\Omega$ is a subset of $\calP(\Omega)$. In finite outcome spaces, we may assign probability to each singleton that contains only one outcome. In contrast, this is generally infeasible for the uncountable case unless the probability space has a specific setup. 
+%As an example, consider the case when $\Omega = [0,1]$ and we have assigned $\pp(\{\omega\}) = c > 0$ for all elements $\omega \in \Omega $, then the countable subset $\{1/t: t\in \nn_+\} \subset \Omega$ has an undefined probability since each singleton set is disjoint and the sum of their probability does not exist. 
+For uncountable cases, in which we will focus on $\Omega \subset \rr^d$ for $d\geq 1$, the probability is the Riemann integral of some underlying function over an event. That is, let $(\Omega, {\cal F}, \pp)$ be a probability space where $\pp = \int_\cdot f$ for some $f:\Omega \to \rr$; we have that \[\pp(A) = \int_{A} f = \int_{A} f(x)~\dd x ~~~\text{for each $A\in{\cal F}$}.\]
+Note that there is a unified definition of a probability function for both countable and uncountable cases using the Lebesgue integral; this is distracting from our main context, so we skip it. 
+
+\begin{example}\label{ex:uniform}
+We suppose you know nothing about the {\em single-precision floating-point format} (a.k.a. FP32) or any number encoding in the computer and suppose you know nothing about the programming language \texttt{Python}. You want to generate a real number between 0 and 1 with no bias on any specific number; the IT helper gives you a Python code with \texttt{numpy.random.uniform()} and tells you that it is under the probability model such that its outcome space is $\Omega = [0, 1]$ and a probability function $f_U$ satisfies that, for intervals $I = (a, b), J = (c, d)\in{\cal F}$ such that $b-a = d-c$, we have that 
+\[ \int_{a}^b f_U(x)~ \dd x = \int_c^d f_U(x) ~\dd x. \]
+You then realize that, following the rules for a function to be a probability function and the above-mentioned property, we have that $ f_U(x) = 1$. Since you only learned probability for finite outcome spaces, you took a guess and asked the IT help dude, ``so the probability of me getting any number is 100\%?'' My dude did not laugh and gave a short tutorial: ``Well, not at all. When your outcome space is not a discrete set, such as an interval $(0, 1)$, the probability function itself basically represents no probability, but only the integral does.'' He then told you: ``If you take \texttt{numpy.random.uniform(0, 0.1)}, which means a number generator producing a number between 0 and 0.1 uniformly, then you will find that $f_U(x) = 10$ for all $x\in (0, 0.1)$. This does not mean that the function gives you 10 number; if you want 10 number, there is another parameter to insert in this function.'' 
+
+You then immediately caught something and said, ``So, for any number $a\in (0,1)$, the integral over the interval $[a, a]$ is always 0. Does not it mean that it never produces any number?'' My dude is glad that you actually thought about it and answered: ``In Python, a `random number generator' that generates numbers between a lower bound $\ell$ and an upper bound $h$ actually has its outcome space $\Omega$ being a finite subset of the set of rational numbers $\qq\cap (\ell, h)$. The probability of any number being produced is equal and, due to modern number encoding standards, the number that a computer can represent evenly spreads across the number line, which gives us an illusion, or rather a shortcut, in representing the \texttt{random.uniform} as a uniform distribution instead of a probability space with discrete outcome spaces.'' 
+
+You nod and thank the IT dude. Given the lack of actual background, you decided to leave further questions to later chapters. 
+\end{example}
+
+\begin{example}\label{ex:normal}
+%You went to a lecture, and you heard the professor mention that the students' grades ``follow a normal distribution with a mean of 70 and variance of 25.'' You went to the office hours and want some clarification. You clarified that you know the two terms ``mean'' and ``variance'' would appear in later lectures, but you are not certain about what it means to follow a normal distribution. ``The grades can be an integer or an integer plus half points, so the outcome space is never all real numbers between 0 and 100.  
+Students' grade in a course typically follows a normal distribution. This means that we intuitively understand and model the grades with the outcome space $\Omega = \rr$ and the probability function $\phi_{\mu, \sigma^2}$ such that
+\[\phi_{\mu, \sigma^2}(x) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)\]
+where $\mu$ is the average of the class and $\sigma^2$ is a positive scalar measurement so that ``most of the class'' falls within $2\sigma$; for example, $\mu = 75$ and $\sigma = 10$. The curve $f_{\mu, \sigma^2}$ is usually referred to as a {\em bell curve} because of its graph. Certainly, we are not assuming there are students receiving a negative grade, a grade above 200, or a grade of the constant circumference-diameter ratio $\pi$. Depending on the number of students in the course, this means the proportion $p_{[\ell, h]}$ of students in this class who are getting a grade within an interval $[\ell, h]$ is close to the probability $\int_{[\ell, h]} \phi_{\mu, \sigma^2}(x) \dd x. $ However, if we set the length $h - \ell < 1$ and the final grades are rounded to integers (such as between 70.1 and 70.9), then there is no student within that interval but $ \int_{[\ell, h]} \phi_{\mu, \sigma^2}(x) \dd x \neq 0$, which does not make much sense. A better illustration is to think of the distribution as the ``proportion of students receiving a grade, starting from 0 and {\em up to} a certain grade; this is known as the cumulative distribution function. 
+\end{example}
+
+These two examples above illustrate that a probability space is a ``model'' for analysis rather than a generator that produces data with a certain shape. We will discuss how to generate a data set that ``follows'' a certain distribution in a later chapter. 
+
+\begin{example}[Model from Real-World Data]\label{ex:phone}
+We may manually define a probability space. Consider a smartphone company with a series of phones, each represented by the letters `A', `B', and `F', where `F' stands for foldable. Over the past two years, they have collected retail data showing that 10,000 phones were sold in their experimental province. Among all sales, there are 2,000 `A'-series, 4,000 `B'-series, and the remaining are `F'-series. Therefore, they model the probability of sales in the upcoming year with the outcome space $\Omega = \{A, B, F\}$; the probability function is defined by $\pp(\{A\}) = 1/5$, $\pp(\{ B \}) = 2/5$, $\pp(\{ F \}) = 2/5$. 
+\end{example}
+
+\section{Random Variable and Distributions}
+
+What does it really mean by the ``probability of a coin flip'' or the ``probability of an event''? Does it mean that the coin lands on the ground and breaks into half (or two pieces with $p$-part and $(1-p)$-part)? Does it mean that I am guaranteed to have the coin land on the side with the larger probability, or does it mean that after 100 coin tosses, there are precisely 50 landing on the head/tail? 
+
+To some extent, the probability of an event remains a hypothetical notion of ``uncertainty.'' One way to answer is through the frequency of occurrence: if we assert that an event $A$ happens with a probability of $p$, then, after we repeat the experiment for a large enough amount of time, we expect ``roughly'' a proportion of $p$ experiments to have $A$ as their outcome. However, this does not eliminate uncertainty about whether the exact frequency is higher or lower than $p$. Rather, doing so will fall in a circular logic of using the term ``probability.'' We leave the definition of probability here as the metaphysical term ``uncertainty''. 
+
+A {\em random variable}, which is neither random nor variable, is an observation of one experiment with a presumed outcome space. Let $X$ be the observation of a coin-flipping experiment; we may say ``$X = 1$'' if the coin lands on the head and ``$X=0$'' if the coin lands on the tail. Let $Y$ be a random variable in the class-grade case; we may say ``$Y = 65$'' if, under a certain selection strategy, we have selected a student who has a grade of 65.
+
+We make the following assertion. There is a formal measure-theoretic definition for a random variable; however, instead of its definition, we treat $X$ {\bf as a notation} in this booklet. A measure-theoretic definition would pull us off the intuition of practical probability and onto the bedrock itself. 
+
+Let $S = (\Omega, {\cal F}, \pp)$ be a probability space. We say $X$ {\em is a random variable defined on} $S$ if $X$ is an actual or abstract observation of an experiment and we believe, for any event $A\in{\cal F}$, that $\pp(X \in A) = \pp(A)$. If $A = \{a \} $ is a singleton event, then we may say $X = a$; if $A = [a, b]$ is a real number-interval, then we may write $\pp(a\leq X\leq b) = \pp(X\in A)$. 
+
+\begin{example}[Random Variable Notations for Example~\ref{ex:dice}]
+Let $X$ be a random variable defined on a fair dice-rolling experiment, a probability space $(\Omega, {\cal F}, \pp_p)$ where $\Omega = \{1,2,\dots, 6\}$, ${\cal F} = \calP(\Omega)$, and $\pp(\{d\}) = 1/6$ for all $d\in \Omega$. The following are examples of notations for random variables. 
+\begin{itemize}[noitemsep]
+\item $\pp(X = d) = \pp(X\in\{d\}) = 1/6$.
+\item $\pp(1\leq X\leq 3 ) = \pp(1\leq X < 4) = \pp(X\in\{1, 2, 3\}) = 1/2$. 
+\item $\pp(\text{$X$ lands on an even side and is greater than 3}) = \pp(X \in \{4, 6\}) = 1/3.$
+\end{itemize}
+\end{example}
+
+\begin{example}[Random Variable Notaions for Example~\ref{ex:normal}]
+Let $X$ be an experiment of sampling a student's grade from a class with average $\mu$. Moreover, we expect $68.3\%$ of students has a grade within $[\mu - \sigma, \mu + \sigma]$ and $95.4\%$ of students has a grade within $[\mu - 2\sigma, \mu + 2\sigma]$. It ``happens'' that the function $\phi_{\mu, \sigma^2}(x) = \exp\left(-(x-\mu)^2/(2\sigma^2)\right)/\sqrt{2\pi\sigma^2}$ satisfies the condition. One may compute and verify that $\int_{-\infty}^\mu \phi_{\mu, \sigma^2}(x)\dd x = \int_\mu^{\infty} \phi_{\mu, \sigma^2}(x)\dd x = 1/2$ and $\int_{\rr} \phi_{\mu, \sigma^2}(x)\dd x = 1$. 
+\end{example}
+We will discuss this distribution further in a later chapter. 
+
+\section{Discrete and Continuous Random Variables and Cumulative Functions}
+
+As we discussed in this section and Example~\ref{ex:uniform}, we see there are two types of observations in probability theory: the case when the outcome space is a countable set and the case when the outcome space is uncountable. 
+
+If $X$ is a random variable defined over $S_M = (\Omega_M, {\cal F}_M, \pp_M)$ whose outcome space $\Omega_M$ is a countable set, then $X$ is said to be a {\em discrete random variable}, and the probability is defined as, for each $A\in {\cal F}_M$, 
+\[ \pp_M(X \in A) = \sum_{a\in A} \pp_M(X \in \{a\}). \]
+Note that, regardless of whether $A$ is finite or not, $\pp_M$ is a positive function, and $\pp(\Omega)$ is upper bounded by 1; therefore, the summation is always well defined. Often, we denote $p_X = \pp_M$ and refer to it as a {\em probability mass function}. 
+
+If the outcome space is uncountable, then $X$ is said to be a {\em continuous random variable}, and there is some function $f$ associated with $\pp$ so that the probability function is defined as 
+\[ \pp(X \in A) = \int_{A} f(x) \dd x \]
+Note that the probability function takes an event as an input, and the function basically is $\int_{\cdot} f$; the function $f$ is known as the {\em probability density function}. As we discussed earlier, measure theory provides a language that unifies summation and integral notation. We omit further discussion and proceed to the conclusion that we will assume all later random variables in general statements are continuous unless we specify discreteness; this merely avoids the redundancy in defining each term in the discrete and continuous case. 
+
+Given a random variable $X$ defined on a probability space equipped with a probability density function $f$, we usually abbreviate the outcome and event space as they are implied by the domain of $f$ and say {\em $X$ is a random variable that follows the distribution $f$}, denoted by $X\sim f$; we also denote by $f_X = f$ specifying the function serving the random variable $X$. 
+
+We primarily assume that $\Omega \subset \rr^d$, for some $d\in \nn$ so that addition and multiplication serve reality best. For simplicity, we start with $d = 1$ and let $f = f_X$ be a real-valued function defined on $\rr$. For a random variable $X\sim f_X$, the {\em cummulative distribution function} is defined and usually denotede by 
+\[ F_X(x) = \int_{-\infty}^x f_X(t) \dd t. \]
+\begin{remark}
+Notice that, in many textbooks, booklets, and lecture notes, especially in engineering-based material, the notation is very abused in an unacceptable way, such that $F_X(x) = \int_{-\infty}^x f_X(x)\dd x$. This makes no sense at all.
+\end{remark}
+
+By basic calculus knowledge, if we are given some cumulative distribution function of a random variable $X$, say $F_X(x)$ defined for $x\in \Omega$, then we may obtain the probability density function such that 
+\[ \left(\frac{\dd  F_X}{\dd x}\right)(x_0) = \left(\frac{\dd}{\dd x} \left( x\mapsto \int^x_{-\infty} f_X(t) \dd t\right)\right)(x_0)  = f_X(x_0) \] for $x_0\in \Omega$. We provide some examples in the following section. 
+
+\subsection{Special Random Variables}
+
+%There are a few families of distributions that are very popular, commonly used, and versatile in various applications. 
+
+\begin{definition}[Discrete Uniform Distribution]
+Consider experiments such as flipping a fair coin and rolling a fair die, which have discrete outcome spaces and all singleton events occurring with equal probability. More specifically, let $I = [a, b]$  be an interval with $a, b\in \zz$ and $\Omega = I \cap \zz$. 
+Define $X$ to be a discrete random variable defined on a probability space $(\Omega, {\cal F}, p_X)$ where $p_X(\{x\}) = 1/n$ for $x\in \Omega$ and $|\Omega| = n$; in particular, $n = b-a + 1$. We say $X$ follows a {\em discrete uniform distribution} and denote it by $X \sim \discU(a, b)$. Its cumulative distribution function $F_X$ is then
+\[F_X(x) = \frac{x-a}{b-a}\]
+for $x\in \Omega$. We also say that $X$ is a {\em discrete uniform random variable}. 
+\end{definition}
+
+A similar distribution to the uniform distribution when the lower bound is 0 and the upper bound is 1, which can model a fair coin flip experiment. Given $p\in [0,1]$ and the outcome space $\{0, 1\}$ with $\pp(\{1\}) = p$ and $\pp(\{0\}) = 1 - p$; this distribution is known as the {\em Bernoulli distribution}, denoted by $X\sim \ber(p)$. 
+
+\begin{definition}[Continuous Uniform Distribution]
+Let $X$ be a continuous random variable defined on a probability space with outcome space being the real interval $\Omega = (a, b)$ where $a, b\in \rr$. The random variable $X$ is a {\em continuous uniform random variable} if $X \sim f_X$ where 
+\[ f_X(x) = \left\{
+\begin{array}{cl}
+1/(b-a) & \text{ if $x\in (a, b)$, }\\
+0 & \text{ otherwise. } 
+\end{array}
+\right. \] 
+We may derive that its cumulative distribution function is 
+\[F_X(x) = \left\{
+\begin{array}{cl}
+0  & \text{ if $ x\in(-\infty, a] $},\\
+\frac{x-a}{b-a} & \text{ if $x \in [a, b]$, and }\\
+1  & \text{ if $ x\in[b, \infty) $}.
+\end{array} \right. \] 
+We denote the random variable and the distribution by $X\sim U(a, b)$. 
+\end{definition}
+
+\begin{definition}[Normal Distribution]
+For $\mu \in \rr$ and $\sigma\in\rr_+$, define the function $\phi_{\mu, \sigma^2}:\rr \to \rr$ where \[\phi_{\mu, \sigma^2}(x) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right). \]
+We say a random variable $X$ follows a {\em normal distribution} or $X$ is a {\em normally distributed random variable} if there are some $\mu$ and $\sigma$ so that $X\sim \phi_{\mu, \sigma^2}$. Note that its cumulative distribution function is difficult to compute. To tackle this problem, consider the special case where $\mu = 0$ and $\sigma^2 = 1$ so that the function 
+\[\Phi(x) = \int_{-\infty}^x  \phi_{0,1}(t) \dd t= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^x \exp\left(-\frac{t^2}{2\sigma^2}\right) \dd t;\] we will discuss later that knowing $\Phi$ is sufficient for computing the cumulative distribution function for any normally distributed random variable. We denote the normally distributed random variable by $X\sim N(\mu, \sigma^2)$, and the normal distribution $N(0, 1)$ is known as the {\em standard normal distribution}. 
+\end{definition}
+
+The observation on the number of customers visiting within a certain period of time (such as an hour, a day, or a week) with assumptions about the expected number of arrivals, say $ \lambda$-many arrivals, is usually modeled by a Poisson distribution with parameter $\lambda$.  
+
+\begin{definition}[Poisson Distribution]
+Let $r \in (0, \infty)$; we say a discrete random variable follows the Poisson distribution, $N\sim \pois(r)$, if the associated outcome space is $\Omega = \nn_0$, the set of all natural numbers starting from 0, and the probability mass function satisfies that, for $k\in \nn_0$, 
+\[ \pp(N = k) = \e^r \frac{r^k }{k!}. \] 
+\end{definition}
+
+In the reverse direction, the waiting time $t$ until the first customer arrival is usually modeled by the {\em exponential distribution}. 
+
+\begin{definition}[Exponential Distribution]
+Let $\lambda \in (0, \infty)$; we say a continuous random variable follows an {\em exponential distribution} with parameter $\lambda$, $T\sim \Exp(\lambda)$, if the associated outcome space is $\Omega = \rr_+$, the set of all non-negative numbers, and the probability density function satisfies 
+\[ \pp(T = t) = \lambda \e^{- \lambda t} \]
+for $t\in \Omega$. The cumulative distribution function is then, for $t\in \rr_+$, 
+\[ \pp(T \leq t) = 1 - \e^{-\lambda t}. \]
+\end{definition}
+
+In a later chapter, we will see connections between these random variables, and we will develop more random variables in special forms that come in handy. We finish this chapter by addressing some calculus language that clarifies notations that are conventional but often tangled. 
+
+\section{Calculus Preliminaries}\label{calculus}
+
+Let $f$ be a function defined on a domain ${\cal X}$ and with codomain ${\cal Y}$, which is denoted by $ f: {\cal X}\to {\cal Y} $. The {\em derivative} of $f$, denoted by $f'$, is a function defined on the interior of ${\cal X}$ satisfying that, for all $x \in {\cal X}$, 
+\[ f'(x) = \lim_{h \to 0} \frac{ f(x+h) - f(x) }{h}. \] 
+We also conventionally assume that $f$ is defined on an open set, such as an open interval $(a, b)$. We conventionally treat $x$ as a dummy variable, $f = f(x)$, so that $x$ merely is the name of the input instead of a value in $\cal X$; the Leibnitz's notation for the derivative $\dd / \dd x$ is an operator that sends $f(x)$ to $f'(x)$. Technically, by this notation, we cannot send $f$ to $f'$ by $\dd/\dd x$ since the variable $x$ in $\dd/\dd x$ is not really defined. Thus, the notation actually reads as 
+\[ \frac{\dd}{\dd x} \left(f(x)\right) = f'(x) \]
+and, for an actual $x_0\in{\cal X}$, 
+\[ \left.\frac{\dd}{\dd x} \left(f(x)\right)\right|_{x =x_0} = \left. f'(x)\right|_{x = x_0}  = f'(x_0)\]
+where the vertical bar denotes the evaluation of the function with input $x$ as $x_0$, and the last equality holds by the equivalence between the two notations. When we denote the derivative by Leibniz's notation, $\dd f/\dd x$, we really mean that 
+\[ f' = \frac{\dd f(x)}{\dd x}. \]
+Now, if we care only about the derivative as a function so that every input is taken from the same domain ${\cal X}$, then we write it as 
+\[ f'(x) = \frac{\dd f}{\dd x}(x) \]
+by omitting the dummy $x$ following $f$ and add the dummy $x$ after the output function denoted by $\dd f/\dd x = (\dd/\dd x)(f)$. This notation applies more reasonably to multivariable functions such as $g: {\cal X} \times {\cal Y} \to {\cal Z}$ and $g = g(x, y)$, where $x$ and $y$ denote the names of the variables corresponding to the first and the second coordinates. The notation $\partial g/\partial x$ then denotes the first partial derivative with respect to the first input, and then we have 
+\[ \frac{\dd g(x, y)}{\dd x} = \frac{\dd g}{\dd x}(x, y) \]
+If we fix $y_0\in{\cal Y}$, then $g(x, y_0)$ is a single-variable function of $x$. We may abbreviate the notation as 
+\[ \frac{\dd g(x, y_0)}{\dd x} = \frac{\dd g}{\dd x}(x, y_0). \]
+For inline display, we denote by $\partial_x g(x, y)$ the derivative of $g$ with respect to the first coordinate. 
+
+ 
+\begin{proposition}[Change of Variables]\label{thm:change-of-variable}
+Let $U, V\subset \rr$; suppose $s: V \to U$ is an invertible and differentiable function over $U$. Let $h$ be a function defined and integratable over $U$; we have that 
+\[ \int_U h(x) ~\dd x  = \int_V h\left( s(t) \right) \left| s' (t) \right| ~\dd t. \]
+where $s'$ denotes the first-order derivative of $s$. 
+\end{proposition}
+
+We state the following proposition for mathematical rigor; this gives us a convenient tool so that we may ``pass a derivative operator'' into an integral in the sense that $\dd \int = \int \partial$. 
+
+\begin{proposition}\label{prop:derivative-passing}
+Let ${\cal X}, T \subset \rr$ and suppose $g: {\cal X} \to \rr$ and $F: {\cal X}\times T \to \rr$. Suppose that $F$ is continuously differentiable over $T$; that is, the partial derivative of $F(x, t)$ with respect to $t$ exists and $\partial_t F$ is continuous over ${\cal X}\times T$. Suppose that
+\begin{itemize}[noitemsep]
+\item there is a function $h: {\cal X} \to [0, \infty)$ such that $\int_{\cal X} h$ exists and $|g(x) \partial_t F(x, t_0)| \leq h(x)$ for any $t_0 \in T$ and 
+\item 
+\[ \int_{\cal X} g(x) F(x, t_0) ~\dd x\] 
+exists for all $t_0 \in T$. 
+\end{itemize} We then have the two functions of $t$ over $T$ has that  
+\[ \frac{\dd}{\dd t}  \int_{\cal X} g(x)\,F(x, t)~\dd x =  \int_{\cal X} g(x)\, \frac{\partial F}{\partial t} (x, t) ~\dd x. \]
+\end{proposition}
+
+In the following, we extend the notion of {\em Euler's number} $\e$. In a way, many textbooks treat the constant $\e$ and relevant knowledge as given. We do not dive too deep but give a shallow intuition on why some terms are defined. 
+
+\subsection{Taylor Expansion}
+
+Taylor Expansion is motivated by the approximation of a function by using polynomials associated with it. Generally, Taylor expansion does not necessarily give a simpler computational or analytical tool, but it works outstandingly well in the context of probability. 
+
+For a function $f$ defined on the real interval $(a, x)$, we assume $f$ has derivatives of arbitrary order, denoted by $ f^ {(n)} $ for $n\in\nn$, where $f\rise 0 = f$. Consider the Fundamental Theorem of Calculus that \[ f(x) - f(a) = \int_a^x f\rise 1(t)~\dd t.\]
+We take $u(t) = f\rise 1(t)$ and $v(t) = t - x$; we then may integrate by part to obtain that 
+\[\begin{split} \int_a^x f\rise 1(t)~\dd t ~& = \left[f\rise 1(t) (t-x)\right]^x_a - \int_a^x (t-x)f\rise 2(t)~\dd t\\
+& = f\rise1(a)(x-a) + \int_a^x (x-t)f\rise 2(t)~\dd t. \end{split}\]
+We may then rearrange and substitute back to the form of the fundamental theorem of calculus so that 
+\[ f(x) = \frac{f\rise 0(a)}{0!}(x-a)^0 + \frac{f\rise 1(a)}{1!}(x-a) + \int_a^x (x-t)f\rise 2(t)~\dd t. \]
+Indeed, if we further expand the integral $\int_a^x(t-x)f\rise 2(t)~\dd t$, we will find that 
+\[ \int_a^x (x-t)f\rise2(t)~\dd t = \frac{f\rise2(a)}{2!}(x-a)^2 + \frac{1}{2!} \int_a^x (x-t)^2f\rise3(t)~\dd t\] 
+and we may inductively obtain that 
+\[ f(x) = \sum_{k = 0}^n \frac{f\rise k(a)}{k!}(x-a)^k  + \frac{1}{n!}\int_a^x (x-a)^n f\rise{n+1}(t)~\dd t.  \]
+
+
+\begin{definition}
+Let $f:{\cal X} \to \rr$ be a function that is infinitely differentiable on its domain, where ${\cal X}\subset \cc$. The {\em $n$-th Taylor Polynomial} and the {\em $n$-th Taylor Remainder} of $f$ at a point $a\in {\cal X}$ are 
+\[ T_{n, a}(f; x) =  \sum_{k = 0}^n \frac{f\rise k(a)}{k!}(x-a)^k \] 
+and 
+\[R_{n,a}(f; x) = \frac{1}{n!}\int_a^x(x-a)^n f\rise{n+1}(t)~\dd t\]
+where $f\rise k$ denotes the $k$-th derivative of $f$. 
+\end{definition}
+
+In a way, we usually use the $n$-th Taylor Polynomial to approximate the function at some value in the sense that $ f(x) \approx T_{n, a}(f; x) $ for sufficiently small $|x-a|$ and sufficiently large $n$. Analytically, we need to be cautious since the limit of the Taylor polynomial as $n\to\infty$ may not converge; for example, consider $1/(1-x)$. Regardless, the notion of the expansion of any function into a polynomial is extended to series; even if the infinite sum does not converge, the {\em Taylor Expansion} of a function $f$ at $a$ is 
+\[ \sum_{k = 0}^\infty \frac{f\rise k(a)}{k!}(x-a)^k \]
+
+
+Practically, in this booklet, we mainly deal with the cases where the Taylor expansion converges. For instance, consider $\exp(x) = e^x$ defined on $\rr$ and $\frac{\dd \exp}{\dd x}(x) = \frac{\dd ^n\exp}{\dd x^n}(x)  = \exp(x)$ itself and we obtain that 
+\[ \e^x = \sum_{k = 0}^\infty \frac{\e^a}{k!} (x - a)^k. \]
+It seems that it is not computationally cheaper at all since we still need to compute $\e^a$; yet, in later chapters, we will use the expansion of $\e^x$ around $a = 0$ more often, which gives that the expansion
+\[ \e^x = \sum_{k = 0}^\infty \frac{1}{k!} x^k \]
+is an evaluation of a polynomial. 
+
+For the sine and cosine functions, evaluating at $a = 0$ has 
+\[ 
+\cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \frac{x^6}{6!} + \cdots
+\quad \text{and}\quad 
+\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots. 
+\] 
+These two expansions approximate $\cos$ and $\sin$ well for all $x\in \rr$ since the Taylor remainder vanishes as $n\to\infty$, though practically it requires a larger $n$ as $|x-a|$ grows; we will see how to connect $\e$ with $\cos$ and $\sin$ later in the chapter. 
+
+\subsection{Convergence and Improper Integrals}
+
+In the theoretical content of probability theory, many analytical and measure-theoretic propositions are involved; if we lay them out plainly, they will distract from our focus on the chapter goals. Therefore, we make a few remarks on the notions that will appear as part of the sufficiency of propositions. 
+
+We first review the common notion of a limit by its initial definition. Let $\ff$ be a vector space. A sequence in $\ff$ is an $\ff$-valued function defined on $\nn$ such that $a: \nn \to \ff$; the image is usually denoted as $\{a_n\in\ff: n\in \nn \}$ where $a_n = a(n)$, or simply $(a_n) = (a_n)_{n\in\nn}$. 
+We say $(a_n)$ {\em converges} to $\alpha\in\ff$, denoted by $a_n \to \alpha$ as $n\to \infty$, or simply $(a_n) \to \alpha$ if for all $\epsilon\in\rr$ such that $\epsilon > 0$, there is $n_0\in\nn$ such that 
+\begin{equation}\label{eqn:converge} |a_n - \alpha | < \epsilon \end{equation}
+for all $n > n_0$. If we have such a sequence $(a_n) \to \alpha$, then we denote by 
+\[ \alpha = \lim_{n\to\infty} a_n\] 
+or we say the {\em limit of $(a_n)$ exists} if $\alpha$ remains unknown from us. A similar notion of convergence is defined for integrating functions. Let ${\cal X}\subset \rr$, $f:{\cal X} \to \rr$ be a continuous function, and $F$ be the antiderivative of $f$; we assume the continuity for convenience. By the Fundamental Theorem of Calculus, we have that 
+\[F(u) - F(\ell) = \int_{\ell}^u f(x) ~\dd x. \]
+We say that the {\em integral converges}, or {\em $f$ is integrable over $\rr$} if 
+\[ \int_{\rr} f(x) ~\dd x :=  \lim_{\ell\to-\infty} \left(\lim_{u\to \infty} \int_{\ell}^{u} f(x)~ \dd x\right)  \] exists; this requires a three-step verification: for all $u\in\rr_+$ and $\ell \in \rr_-$, the integral $\int_{(\ell, 0)} f$ and $\int_{(0, u)} f$ exist, and then, taking $u\to \infty$ and $\ell \to -\infty$, the two integral exist as well; this gives that 
+\[\begin{split}
+& \lim_{\ell\to-\infty} \int_{\ell}^{0} f(x)~ \dd x + \lim_{u\to \infty} \int_{0}^{u} f(x)~ \dd x  \\
+= ~ &  \lim_{\ell\to-\infty} \left(F(0) - F(\ell)\right) + \lim_{u\to \infty} \left( F(u) - F(0) \right) \\
+= ~ &  \lim_{\ell\to-\infty}  \left( \lim_{u\to \infty} \left( F(u) - F(\ell)\right)\right) \\
+= ~ &  \lim_{\ell\to-\infty} \left(\lim_{u\to \infty} \int_{\ell}^{u} f(x)~ \dd x\right). 
+\end{split}\]
+
+\begin{remark}
+You may have witnessed the following argument of integration: 
+\[ \int_\rr x ~\dd x = \lim_{R \to \infty }\int_{-R}^R x ~\dd x = \lim_{R \to \infty } \frac{x^2}{2} - \frac{(-x)^2}{2} ~\dd x = \lim_{R \to \infty } 0 ~\dd x = 0. \]
+This is known as the Cauchy Principal Value method. This method is usually useful in fields such as physics and complex analysis. 
+
+However, it does not coincide with Riemann integration. Using our definition of integration over $\rr$, we first integrate $x\mapsto x$ over a bounded region and then, in two steps, extend the upper and lower bounds to $\infty$; but such an extension is not defined. For example, $u^2/2 = \int_{0}^u x ~\dd x$ is undefined as $u\to \infty$. Probability theory does not adopt this method and should treat the Cauchy Principal Value method as a new definition of integration for special systems in other fields. 
+\end{remark}
+
+
+
+\subsection{Rise to a Complex Exponent}
+
+The rise of a power to an integral exponent is well-defined: $x^n$ is defined inductively as $x^0 = 1$ and $x^p = x\cdot x^{p-1}$ for $ p\in\nn\setminus \{0\}$. When we consider raising the power to a fractional power, the operation is considered as an inverse function. Let $q\in \nn\setminus \{0\}$ and assume that $x\in\rr_{++}$, we define $x^{1/q} := y$ if $y ^ q = x$. Thus, combining the two operations, we may conclude that, for any $a \in \qq$, where $a = p/q$ for two coprime integers $p$ and $q$, we have that, for $x\in\rr_{++}$, 
+\[ x^a = x^{p/q} = (x^{1/q})^p = (x^{1/q})^p, \]
+where it turns out that the order of the inductive multiplication and the inverse result does not matter. Now, for a real number that is not rational, $a\in \rr\setminus\qq$, it is less clear what the definition is based on the multiplication. We will have to invoke some analytical tools for its definition, but they are intuitive, and this booklet will not cover their proofs. 
+
+\begin{proposition}
+Let \(\alpha\in\mathbb{R}\) and \((a_n)_{n\in\mathbb{N}}\subset\mathbb{Q}\) be a sequence such that \(a_n\to\alpha\). For every \(x>0\), the sequence \((x^{a_n})_{n\in\mathbb{N}}\) converges. Moreover, if \((b_n)_{n\in\mathbb{N}}\subset\mathbb{Q}\) is another sequence with \(b_n\to\alpha\), then
+\[ \lim_{n\to\infty}x^{a_n} = \lim_{n\to\infty}x^{b_n}. \]
+Therefore, one may define
+\[ x^\alpha := \lim_{n\to\infty}x^{a_n}, \]
+and this definition does not depend on the choice of the rational sequence \((a_n)\) converging to \(\alpha\).
+\end{proposition}
+
+For irrational \(\alpha\), one may take \(a_n\) to be the truncation of the decimal expansion of \(\alpha\) to \(n\) decimal places. Each \(a_n\) is then rational and \((a_n)\to\alpha\). The resulting map \(\alpha\mapsto x^\alpha\) is well-defined for every \(x>0\). If \(x\ne 1\), it is strictly monotone and bijective from \(\mathbb{R}\) onto \((0,\infty)\): strictly increasing if \(x>1\), and strictly decreasing if \(0<x<1\). If \(x=1\), it is constant, namely \(1^\alpha=1\) for all \(\alpha\in\mathbb{R}\). Further, we can define $\e^x$ using the Taylor Expansion of $\exp$; equivalently, we need to prove the convergence of the polynomial. 
+
+Now, can we extend the exponents to be complex numbers? For simplicity, we consider only the case where the base is the Euler constant $\e$; that is, $\exp:\rr\to \cc$, and $\operatorname{im}(\exp) = \rr_+$. How do we extend the function to $\exp:\cc \to \cc$? 
+
+
+It is natural to restrict this function to satisfy the following three criteria:
+\[ \frac{\dd \exp}{\dd z}(z) = \exp(z), \quad \quad \frac{\dd \exp}{\dd z}(0) = 1\quad \text{and} \quad \frac{\dd \exp}{\dd t}(t \ii) = \ii\cdot \exp(t \ii). \]
+This way, one may observe that, by Taylor Expansion evaluated at $a = 0$, we have that 
+\[ \e^z = \sum_{k = 0}^\infty \frac{\exp(0)}{k!} z^k = \sum_{k = 0}^\infty \frac{z^k}{k!}  = 1 + z + \frac{z^2}{2!} + \frac{z^3}{3!} + \dots \]
+Note that, let $z = a + b \ii$ for $a, b\in \rr$, for the $k$-th term with $2\mid k$, we have $i$ cancels out to $-1$ and for $4\mid k$, we have $-1$ cancels out to 1. Also notice that $\e^{a+ b\ii}= \e^a \e^{b\ii}$, implying that we may analyze $\e^{b\ii}$ separately such that 
+\[ \begin{split}
+\e^{b\ii} ~& = \left(\sum_{k=0}^{\infty}\frac{(-b)^k}{(2k)!}\right) + \ii  \left(\sum_{k=0}^{\infty}\frac{(-b)^k}{(2k+1)!}\right)\\
+& =  \left(1-\frac{b^2}{2!}+\frac{b^4}{4!}-\cdots\right) + \ii\left(b-\frac{b^3}{3!}+\frac{b^5}{5!}-\cdots\right) \\
+& = \cos(b) + \ii\cdot \sin(b)
+\end{split}\]
+We omit the differential equation part of the justification, but it intuitively suggests the well-definedness of $\exp:\cc\to \cc$ in which 
+\[ \e^{a + b\ii} = \e^a\cos (b) + \ii\cdot \e^a  \sin(b). \]
+Note that, then, the modulus $|\e^{b\ii}| = \cos(b)^2 + \sin(b)^2 = 1$ is constant; alternatively, one may interpret $\e^{b\ii}$ as a natural definition of a point on the unit circle in $\cc$. A critical property of the extension is that $x \mapsto \e^{x \ii}$ is a bounded function/
+%, unlike $\exp$ defined on $\cc$,
+%. This is a critical property that we will adapt since 
+
+We end this subsection by considering the integral related to $\exp$. Consider  its Taylor expansion in the sense that, given $f:{\cal X}\to\rr$, 
+\begin{equation}\label{eqn:e-z-expansion}   \int_{\cal X} \exp(\ii x) f(x) ~\dd x = \int_{\cal X} \left( \sum_{k=0}^\infty \frac{(\ii x)^k}{k!}\right)f(x)~\dd x = \sum_{k=0}^\infty \frac{\ii^k}{k!} \left(\int_{\cal X} x^k f(x)~\dd x\right)  \end{equation}
+Moreover, in practice, we may simply take only the second Taylor polynomial, and the rest of the terms shrink to 0 according to the precise setting, and we evaluate $\int_{\cal X} \exp(\ii x) f(x) ~\dd x$ by 
+\[ \left(\int_{\cal X} f(x)~\dd x\right)  +  \ii \left(\int_{\cal X} x f(x)~\dd x\right)  -  \frac{1}{2} \left(\int_{\cal X} x^2 f(x)~\dd x\right) + R_{3, 0}(f; x), \]
+where usually $R_{3, 0}(f; x)$ is a term that will be omitted due to the exact setting. 
+
+\subsection{Absolute Convergence}
+
+Finally, we reach the pi\`{e}ce de r\'{e}sistance of the chapter after redefining so many seemingly heavy concepts in basic calculus; this section is the payoff. In probability theory, we usually deal with functions $f:\rr\to\rr$ that are integrable over $\rr$; that is, $\int_\rr f $ exists. Many tools that we will use in probability theory come from complex analysis and harmonic analysis; for these reasons, we often require the function that we are dealing with to satisfy a stricter integrability condition. A function $f:{\cal X} \to \rr$, where ${\cal X}\subset \rr$ is integrable {\em absolutely}, or said to be {\em absolutely integrable} if 
+\[ \int_{\cal X} |f| := \int_{\cal X} |f(x)| ~\dd x  \] exists; we sometimes also simply say that the {\em integral of $f$ over $\cal X$ converges absolutely}.  This notion of integrability fits upward with the measure-theoretic Lebesgue integration. We omit any further discussion but consider the following condition. 
+
+Suppose $f$ is a function absolutely integrable over $\cal X$ and $t\in\rr$ being arbitrary constant; we have that the modulus 
+\begin{equation}\label{eqn:abs-conv-exp} |\e^{\ii t x} f(x)| = |(\cos(tx) + \ii\cdot \sin(tx))f(x)| = \sqrt{\cos(tx)^2 + \sin(tx)^2}\left|f(x)\right| = |f(x)|; \end{equation}
+that is, $|\e^{\ii t x} f(x)|$ remains absolutely integrable. This, however, does not extend to $\e^{x}$ solely since the modulus of $ | \e^{x} | $ is not bounded and the integral of $\exp\cdot f$ over $\cal X$ does not necessarily converge absolutely. Finally, we put down a last powerful tool of the chapter. 
+
+\begin{proposition}[Fubini's Theorem, Order Exchange of Integrals]
+Let $\mathcal D \subset \rr^2$ be an open region and $f:\mathcal D \to \cc$. If the integral of $f$ over $\mathcal D$ converges absolutely, then the order of the integration does not matter. More precisely, let $U_x, V_y \subset \rr$ be regions, defined for each $x\in X, y\in Y$, respectively, such that 
+\[\mathcal D = \left\{\bmat{x\\ y}: x\in X, y \in U_x \right\} = \left\{\bmat{x\\ y}: y\in Y,  x\in V_y \right\}; \]
+if $\int_{\mathcal D} |f| $ exists, then 
+\[ \int_X \int_{U_x} f(x, y)~\dd y \dd x = \int_Y \int_{V_y} f(x, y)~\dd x \dd y\]
+\end{proposition}
+
+The simplest case of Fubini's Theorem is to consider the integration over a rectangle $[a, b]\times [c, d] \subset \rr^2$ or simply $\rr^2$ itself, which gives that the order of integration is interchangeable; that is, $\int_{a}^b\int_c^d f(x, y)~\dd y\dd x=\int_c^d\int_{a}^b f(x, y)~\dd x\dd y$ for $\mathcal D = [a, b] \times [c, d]$. Otherwise, the additional hypothesis for defining $\mathcal D$ requires adjusting the upper and lower integration bounds accordingly. For example, the region 
+\[ \left\{ \bmat{x \\ y} : 0< y < x < 1  \right\} \] 
+defines a triangle; the slices $U_x = (x, 1)$ and $V_y = (0, y)$ and we need to write any integral on it by 
+\[ \int_0^1 \int_{x}^1 f(x, y)~\dd y \dd x = \int_0^1 \int_{0}^y f(x, y)~\dd x \dd y.\]

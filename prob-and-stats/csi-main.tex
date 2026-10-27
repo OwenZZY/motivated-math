@@ -1,0 +1,105 @@
+
+
+%\documentclass[12pt]{report}
+
+\documentclass[10pt,twoside]{book}
+
+
+
+\usepackage[
+  paperwidth=8in,
+  paperheight=9in,
+  inner=1.75in,
+  outer=0.90in,
+  top=0.55in,
+  bottom=0.70in,
+  headheight=12pt,
+  headsep=10pt
+]{geometry}
+
+\input{../preamble/packages}
+\input{../preamble/alias}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.0}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE]{\thepage}
+\fancyhead[RO]{\thepage}
+\fancyhead[RE]{\itshape\footnotesize\rightmark}
+\fancyhead[LO]{\itshape\footnotesize\rightmark}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\large\bfseries}
+  {\makebox[1.6em][l]{\thesection}}
+  {0.4em}
+  {}
+\titleformat{\subsection}
+  {\normalfont\bfseries}
+  {\makebox[2.2em][l]{\thesubsection}}
+  {0.4em}
+  {}
+\titleformat{\subsubsection}
+  {\normalfont\bfseries}
+  {\makebox[2.8em][l]{\thesubsubsection}}
+  {0.4em}
+  {}
+\titlespacing*{\section}{-1.6em}{1.6ex plus .2ex}{0.9ex}
+\titlespacing*{\subsection}{-2.2em}{1.4ex plus .2ex}{0.7ex}
+\titlespacing*{\subsubsection}{-2.8em}{1.3ex plus .2ex}{0.6ex}
+
+\usepackage[font=small,labelfont=bf,justification=justified]{caption}
+\usepackage{amsmath,bm}
+
+\usepackage{epstopdf}
+\usepackage{hyperref}
+%\usepackage[pagewise]{lineno}
+%\linenumbers
+%\usepackage{refcheck}
+
+\usepackage{setspace}
+\usepackage{array}
+\setstretch{1.1}
+
+\DeclareMathOperator*{\argmax}{\arg\,\max}
+%\usepackage{comment}
+%\excludecomment{proof} 
+%
+
+\begin{document}
+\title{Bayesian and Classical Statistics with Pedagogical Motivations}
+\author{Zhiyuan (Owen) Zhang}
+%\maketitle
+\tableofcontents
+\newpage
+
+%\let\olddd\dd
+%\renewcommand{\dd}{~\olddd}
+
+%\input{limiting-theorems}
+
+\input{prelim}
+
+\input{trans-and-moment}
+
+\input{other-prob}
+
+\input{CLT}
+
+\input{classical-statistics}
+
+\input{measure}
+
+\input{conditional-prob-revisited}
+
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{ref}
+\end{document}
