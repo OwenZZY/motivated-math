@@ -113,15 +113,13 @@ and is also known as the {\em Radon-Nikodym derivative}.
 
 
 
-\begin{proposition}[Change of Variables]\label{prop:cov-measure}
+\begin{proposition}[Change of Variables]\label{prop:change-of-variable-measure}
 Let $(\Omega, \calF, \mu)$ and $(\Omega, \calF, \nu)$ be measure spaces such that $\nu\ll \mu$. 
 Suppose $f, g:\Omega \to \rr$ are functions where $f$ is non-negative $\calF$-measurable function and $g =\frac{\dd\nu}{\dd\mu}$; we have that 
 \[\int_A f ~\dd \nu = \int_A fg~\dd \mu. \]
 \end{proposition}
 
-This is a core of the Lebesgue integral and, in particular, the nature of it is to decompose a function into its positive and negative parts so each part can be 
-
-In particular, using this notation gives us some syntax sugar in calculus. 
+This is a core of the Lebesgue integral, allowing us to treat a probability measure as ``bending'' the real number line into different densities. We consider the following corollary, which is a notation that gives us some syntactic sugar in calculus, and a remark on its actual translation to the Riemann integral. 
 
 \begin{corollary}\label{cor:change-of-variable}
 Let $\nu, \mu, \xi$ be measures defined on a $\sigma$-algebra $\calF$ such that $\rho \ll \nu \ll \mu$; 
@@ -130,12 +128,13 @@ Let $\nu, \mu, \xi$ be measures defined on a $\sigma$-algebra $\calF$ such that 
 \begin{proof}
 By the definition of a Radon-Nikodym derivative, we have that the unique functions 
 \[ g = \frac{\dd \rho}{\dd \nu}\qquad\text{and}\qquad f= \frac{\dd \nu}{\dd \mu}. \]
-By Proposition~\ref{prop:cov-measure}, for any $A \in \calF$, we have that
+By Proposition~\ref{prop:change-of-variable-measure}, for any $A \in \calF$, we have that
 \[ \rho(A) = \int_A g ~\dd\nu = \int_A g \left(\frac{\dd\nu}{\dd\mu}\right) ~\dd \mu = \int_A gf ~\dd\mu \]
 by substitution. By Theorem~\ref{thm:rn-theorem}, we have that 
 \[ \frac{\dd \rho}{\dd \nu} \frac{\dd \nu}{\dd \mu} =  gf = \frac{\dd\rho}{\dd\mu} \]
 is the unique representation. 
 \end{proof}
+
 
 %\subsection{Riemann integral}
 
@@ -153,9 +152,11 @@ Using this convention, we may then denote the {\em infinitesimal} at $x$ to that
 \[  f(x) = \frac{\dd \mu}{\dd \lambda}(x) = \frac{\mu(\dd x)}{\lambda(\dd x)}\quad \text{and, thus,} \quad f(x)\lambda(\dd x) = \mu(\dd x) \]
 is but a notation that should be understood by substituting the equations back. 
 %\section{Measure-theoretic language in probability}
-\section{Random Variables Revisted}
 
-We now formally state the definition of a random variable, though the previous intuition of a random variable being a notation or an observation remains valid. Given a probability space $S = (\Omega, \calF, \pp)$, a {\em random variable} defined on $S$ is a value-assigning $\calF$-measurable function $X: \Omega \to \rr$ and, when we talking about quantities like the expectation $\ee[X]$ or $\var(X)$, we are considering the probability space 
+
+\section{Random Variables Revisted}\label{sec:rv-revisited}
+
+We now formally state the definition of a random variable, though the previous intuition of a random variable being a notation or an observation remains valid. Given a probability space $S = (\Omega, \calF, \pp)$, a {\em random variable} defined on $S$ is a value-assigning $\calF$-measurable function $X: \Omega \to \rr$. When discussing quantities like $\ee[X]$ or $\var(X)$, we are considering the probability space 
 \[ \left( \rr, \quad \calB(\rr),\quad \pp\circ (X^{-1}) \right). \]
 We usually denote $\pp_X = \pp\circ(X^{-1}):\calB(\rr)\to\rr$. In particular, now, for some collections of intervals $B\in\calB(\rr)$, the notation $X\in B$ should be interpreted as, for $A = X^{-1}(B)$, $\pp(X\in B) = \pp_X(B) = \pp(X^{-1}(B))  = \pp(A)$, and we have this chain of mappings and the corresponding measures so that 
 \[ \begin{array}{ccccc}
@@ -164,13 +165,19 @@ We usually denote $\pp_X = \pp\circ(X^{-1}):\calB(\rr)\to\rr$. In particular, no
 \end{array}
 \]
 
-\begin{example}
+\begin{remark}[Probability is a measure; pdf is its density]
 A common example is when we use $X = \mathrm{id}$ when $\Omega \subset \rr$ already. 
-\end{example}
+
+Let $(\Omega, \calF, \pp)$ be a probability space and $X$ is a continuous random variable defined on it and we have $\pp_X = \pp\circ X^{-1}$. As we have $\pp(X\leq x)  = \pp(X^{-1}((\infty, x])) = F_X(x)$ defines the cumulative distribution function, the density function is precisely the Radon-Nikodym derivative $f=\dd\pp/\dd\lambda$. In particular, let $g$ be another $\rr$-valued function and we evaluate the integral over $A\in\calB(\rr)$ essentially as the Riemann integral 
+\[ \int_A g ~\dd\pp = \int_A g f ~ \dd\lambda = \int_A g(x) f(x) ~\dd x. \]
+For instance, suppose that $X~ U(0, 1)$ and then $f(x) = 1$ for $x\in [0, 1]$ is the density function; we evaluate any integral over $A\subset [0, 1]$ as 
+\[ \pp_X(A) = \int_A g ~\dd\pp = \int_A g(x)~\dd x. \]
+\end{remark}
 
 For a continuous random variable $X$ defined over a probability space $(\Omega, \calF, \pp)$, let $B\in\calB(\rr)$ and $A = X^{-1}(B)$, we have that $\pp_X(B) = \pp\circ(X^{-1})(B) = \pp(A)$ defined by 
 \[ \int_A f_X(x)~\dd x = \int_A f_X~\dd\lambda = \int_A \frac{\dd\pp_X}{\dd\lambda} ~\dd\lambda = \int_A~\dd\pp_X \]
-by, Proposition~\ref{prop:cov-measure}, the change of variables (measure). 
+by, Proposition~\ref{prop:change-of-variable-measure}, the change of variables (measure). 
+
 Similarly, we have $\ee[X]$ being
 \[ \ee[X] = \int_\Omega x f_X(x) ~\dd x = \int_\Omega X \frac{\dd \pp_X}{\dd \lambda} ~\dd \lambda = \int_\Omega X~ \dd \pp_X. \]
 
