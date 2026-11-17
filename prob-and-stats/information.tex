@@ -58,6 +58,12 @@ In the following, we define Shannon's self-information specifically as
 $I(p)=-\ln p$ for $p\in(0,1]$; that is, we choose $c=1$ (nats), with
 normalizing reference $p_0=1/\e$ so that $I(p_0)=1$.
 
+\begin{remark}
+An alternative way of writing Shannon's self-information is to absorb the coefficient $c$ into the base where 
+\[ -c\ln p = -\log_b p \]
+where $b = \e^{1/c}$ or, equivalently, $b = 1/p_0$ where $p_0$ satisfies that $I(p_0) = 1$. 
+\end{remark}
+
 \section{Generating Functions}
 
 Etymologically, the term {\em moment} comes from the Latin word ``momentum'', meaning {\em moving power}; it was a physics term denoting a system's central power. Probabilists and statisticians later adopted this {\em method of moments} for estimating the population center as follows. Let $X\sim f_X$ be a random variable defined on with outcome space ${\cal X}$; the {\em $n$-th (raw) moment} of $X$ is defined as 
@@ -90,9 +96,9 @@ Indeed, as long as we eliminate the term $\ii^n$, which is an element in $\{\ii,
 \[D_X = \left\{t\in\rr: \int_{\rr} \e^{t x} f_X(x) ~\dd x \text{ converges}  \right\};\] 
 the {\em moment generating function} is the function $M_X: D_X \to \rr$ such that  
 \[ M_X(t) = \int_{\rr} \e^{t x} f_X(x) ~\dd x. \]
-An we thus have 
+And we thus have 
 $  \frac{\dd^n M_X}{\dd t^n} (0) = \ee[X^n]. $
-One may think of that $ M_X(t) = \varphi_X(- \ii t) $, however, be careful since $\varphi_X$ is defined on $\rr$, not $\cc$. One may notice that the moment generating function has some symmetry with the Laplace transform $\calL$: indeed, one may consider the bilateral Laplace transform with a negated input such that $\calL\{f_X\}( - t ) = M_X(t)$. We do not delve further into the physical meaning of the Laplace transform but note that many algebraic techniques in the corresponding fields may then be employed in probability theory. In the following, we make an observation the behavior of $D_X$ in general. 
+One may think of that $ M_X(t) = \varphi_X(- \ii t) $, however, be careful since $\varphi_X$ is defined on $\rr$, not $\cc$. One may notice that the moment generating function has some symmetry with the Laplace transform $\calL$: indeed, one may consider the bilateral Laplace transform with a negated input such that $\calL\{f_X\}( - t ) = M_X(t)$. We do not delve further into the physical meaning of the Laplace transform but note that many algebraic techniques in the corresponding fields may then be employed in probability theory. In the following, we make an observation about the behavior of $D_X$ in general. 
 \begin{lemma}
 The domain of a moment generating function is one interval containing $0$. In particular, $D_X$ is never empty.
 \end{lemma}
@@ -113,17 +119,17 @@ Since both $t_1, t_2\in D_X$, the two expectations exist, and thus $M_X(t)$ is d
 
 In Theorem~\ref{thm:multi-convo}, we have showed that, for independent random variables $X_1, X_2, \dots, X_n$ and $S_n = X_1 + X_2 + \dots + X_n$, we have 
 \[ \varphi_{S_n}(t) = \prod_{i=1}^n \varphi_{X_i}(t)\]
-for $t \in \bigcap_{i=1}^n D_{X_i}$; if  the list of random variables are identically distributed, then
+for $t \in \bigcap_{i=1}^n D_{X_i}$; if  the list of random variables is identically distributed, then
 $\varphi_{S_n}(t) = {\varphi_{X_1}(t)}^n.$
 
-Here we make an assertion: $\log$ is good and addition is better than multiplication. 
+Here we make an assertion: $\log$ is good, and addition is better than multiplication. 
 
 \begin{remark}
-In the following, there will be many logorithms appears seemingly from nowhere; however, we will not fully explore their natural emergence as the narrative arc will then detour into information theory, explaining terms that will never appear for twice. Conclusively, there are a few advantages in applying $\log$ in the terms. 
+In the following, many logarithms will appear seemingly from nowhere; however, we will not fully explore their natural emergence, as the narrative arc will then detour into information theory, explaining terms that will never appear twice. Conclusively, there are a few advantages in applying $\log$ in the terms. 
 \begin{itemize}[noitemsep]
 \item In information theoreym they call a function $I$ ``surprise'' if $I(pq) = I(p) + I(q)$, and it unique up to a scalar that $I = \log$. 
 \item The logorithm function is ``order preserving'' such that, $x < y$ implies that $\log(x)<\log(y)$; further, as the derivative of $\log(x)$ is $1/x$, the logorithm ``scales'' down the value so that it ``clusters'' data by their magnitude.
-\item Applying logorithm also has a computational advantage that, by $\log(xy) = \log(x) + \log(y)$, many multiplication can be turned into addition, which is much cheaper in a computational persepctive. 
+\item Applying the logarithm also has a computational advantage that, by $\log(xy) = \log(x) + \log(y)$, many multiplications can be turned into additions, which is much cheaper from a computational perspective. 
 \end{itemize}
 \end{remark}
 

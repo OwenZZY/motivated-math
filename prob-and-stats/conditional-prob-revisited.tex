@@ -94,7 +94,7 @@ The disintegration theorem below is precisely the statement that a coherent choi
 In the following, we state a relatively complete result to connect the dots and build a bridge to the next step. 
 
 \begin{definition}[Markov Kernel, probability theory specified]
-Let $(T, \cal\calF_DF_T)$ and $(\calD, \calF_D)$ be two standard Borel spaces. A {\em Markov kernel} (sometimes said to be {\em from $T$ to $\calF_D$}) is a bivariate mapping  
+Let $(T, \calF_T)$ and $(\calD, \calF_D)$ be two standard Borel spaces. A {\em Markov kernel} (sometimes said to be {\em from $T$ to $\calF_D$}) is a bivariate mapping  
 \[ K: T \times \calF_D \to [0, 1] \] 
 so that, for a dataset $A \in  \calF_D$ and for each parameter $\theta \in T$, we have that $K(\theta, \cdot)$ is a probability measure and $ K(\cdot, A) $ is a measurable function. 
 \end{definition}
@@ -187,7 +187,7 @@ Under the hypotheses of Proposition~\ref{prop:disintegration}, the following are
 
 
 
-As we declared that a Markov kernel essentially acts as a conditional probability measure, we want to verify that it actually aligns with the regular conditional probability. Consider the events $S\times B \in \calF_T\otimes \calF_D$ and $A\in\calF_T$; recall that, if we only consider $(\calD, \calF_D, \pp_\theta)$, then $\pp_\theta(A\mid B) = \pp_\theta(A\cap B) / \pp_\theta(B)$ given $\pp_\theta(B) \neq 0$. We would define conditional probability under regular probability similarly, that is, 
+As we declared that a Markov kernel essentially acts as a conditional probability measure, we want to verify that it actually aligns with the regular conditional probability. Consider the events $S\times B \in \calF_T\otimes \calF_D$ and $A\in\calF_D$; recall that, if we only consider $(\calD, \calF_D, \pp_\theta)$, then $\pp_\theta(A\mid B) = \pp_\theta(A\cap B) / \pp_\theta(B)$ given $\pp_\theta(B) \neq 0$. We would define conditional probability under regular probability similarly, that is, 
 \[ \pp(A\mid B; S) := \pp(S\times A \mid S\times B) = \frac{\pp(S \times (A\cap B))}{\pp(S\times B)}\\  = \frac{Q_{A\cap B}(S)}{Q_B(S)}. \] 
 As posterior measures are measures, we want to find a ``density'' version for the distributions, or otherwise, we would always encounter the divide-by-zero issue for naturally continuous cases (i.e. $Q_B(\{\theta\}) = 0$ for a single parameter $\theta \in T$). Since $Q_{A\cap B}$ and $Q_B$ are both measures and statisfies that 
 \[Q_{A\cap B}(S)\leq \pp(S\times (A\cap B))\leq \pp(S\times B) \leq Q_B(S), \]
@@ -284,7 +284,7 @@ In this section, we consider the application of the disintegration theorem, Prop
 \[ K\rdag(x, S) := \pp(\Theta \in S\mid X = x). \]
 Apply Proposition~\ref{prop:disintegration}, we have that 
 \[ \pp(S\times A) = \int_A K\rdag(x, S) ~m(\dd x) \]
-where we would define $\pp(S\in \Theta\mid X = x) := K\rdag(x, S)$. 
+where we would define $\pp(\Theta\in S\mid X = x) := K\rdag(x, S)$. 
 
 %\begin{corollary}[Bayes' Theorem]
 %Suppose we have a joint probability $\pp$ defined over the product space $(T \times \calD, \calF_T \otimes \calF_D)$; the two Markov kernels by the disintegration theorem $K$ and $K\rdag$ has that 
