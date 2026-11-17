@@ -151,54 +151,62 @@ We may then apply an $\epsilon$-$\delta$ argument on the continuity, and obtain 
 Using this convention, we may then denote the {\em infinitesimal} at $x$ to that $\dd x = [x, x+h)$ for arbitrarily small $h>0$,
 \[  f(x) = \frac{\dd \mu}{\dd \lambda}(x) = \frac{\mu(\dd x)}{\lambda(\dd x)}\quad \text{and, thus,} \quad f(x)\lambda(\dd x) = \mu(\dd x) \]
 is but a notation that should be understood by substituting the equations back. 
-%\section{Measure-theoretic language in probability}
 
 
 \section{Random Variables Revisted}\label{sec:rv-revisited}
 
 We now formally state the definition of a random variable, though the previous intuition of a random variable being a notation or an observation remains valid. Given a probability space $S = (\Omega, \calF, \pp)$, a {\em random variable} defined on $S$ is a value-assigning $\calF$-measurable function $X: \Omega \to \rr$. When discussing quantities like $\ee[X]$ or $\var(X)$, we are considering the probability space 
 \[ \left( \rr, \quad \calB(\rr),\quad \pp\circ (X^{-1}) \right). \]
-We usually denote $\pp_X = \pp\circ(X^{-1}):\calB(\rr)\to\rr$. In particular, now, for some collections of intervals $B\in\calB(\rr)$, the notation $X\in B$ should be interpreted as, for $A = X^{-1}(B)$, $\pp(X\in B) = \pp_X(B) = \pp(X^{-1}(B))  = \pp(A)$, and we have this chain of mappings and the corresponding measures so that 
-\[ \begin{array}{ccccc}
-\calB(\rr) & \to & \calF & \to & \rr. \\
-\pp_X &  & \pp &  & \lambda. \\
-\end{array}
-\]
+We usually denote and call $\pp_X := \pp\circ(X^{-1}):\calB(\rr)\to\rr$ as the {\em pushforward probability measure} and denote the definition by $X\sim S = (\Omega, \calF, \pp)$, or simply $X\sim \pp_X$,. Let $B\in\calB(\rr)$, the notation $X\in B$ should be now interpreted as, for the unique preimage $A = X^{-1}(B)$, 
+\[\pp(X\in B) = \pp_X(B) = \pp(X^{-1}(B))  = \pp(A). \] 
+%and we have this chain of mappings and the corresponding measures so that 
+%\[ \begin{array}{ccccc}
+%\calB(\rr) & \to & \calF & \to & \rr. \\
+%\pp_X &  & \pp &  & \lambda. \\
+%\end{array}
+%\]
+A common example of a random variable is $X = \mathrm{id}$ when $\Omega \subset \rr$ already. 
 
-\begin{remark}[Probability is a measure; pdf is its density]
-A common example is when we use $X = \mathrm{id}$ when $\Omega \subset \rr$ already. 
-
-Let $(\Omega, \calF, \pp)$ be a probability space and $X$ is a continuous random variable defined on it and we have $\pp_X = \pp\circ X^{-1}$. As we have $\pp(X\leq x)  = \pp(X^{-1}((\infty, x])) = F_X(x)$ defines the cumulative distribution function, the density function is precisely the Radon-Nikodym derivative $f=\dd\pp/\dd\lambda$. In particular, let $g$ be another $\rr$-valued function and we evaluate the integral over $A\in\calB(\rr)$ essentially as the Riemann integral 
-\[ \int_A g ~\dd\pp = \int_A g f ~ \dd\lambda = \int_A g(x) f(x) ~\dd x. \]
-For instance, suppose that $X~ U(0, 1)$ and then $f(x) = 1$ for $x\in [0, 1]$ is the density function; we evaluate any integral over $A\subset [0, 1]$ as 
-\[ \pp_X(A) = \int_A g ~\dd\pp = \int_A g(x)~\dd x. \]
-\end{remark}
-
-For a continuous random variable $X$ defined over a probability space $(\Omega, \calF, \pp)$, let $B\in\calB(\rr)$ and $A = X^{-1}(B)$, we have that $\pp_X(B) = \pp\circ(X^{-1})(B) = \pp(A)$ defined by 
-\[ \int_A f_X(x)~\dd x = \int_A f_X~\dd\lambda = \int_A \frac{\dd\pp_X}{\dd\lambda} ~\dd\lambda = \int_A~\dd\pp_X \]
-by, Proposition~\ref{prop:change-of-variable-measure}, the change of variables (measure). 
-
-Similarly, we have $\ee[X]$ being
+\begin{remark}[Probability is a measure; pdf is its density] Let $X\sim (\Omega, \calF, \pp)$ be a continuous random variable, and $\pp_X = \pp\circ X^{-1}$. Since $\pp(X\leq x) = \pp(X^{-1}((-\infty, x])) = F_X(x)$ defines the cumulative distribution function, the density function is precisely the Radon-Nikodym derivative $f_X = \dd\pp_X/\dd\lambda$. In particular, let $g$ be another $\rr$-valued function and we evaluate the integral over $A\in\calB(\rr)$ essentially as the Riemann integral 
+\[ \int_A g ~\dd\pp_X = \int_A g f_X ~ \dd\lambda = \int_A g(x) f_X(x) ~\dd x. \]
+As such, we have $\ee[X]$ being
 \[ \ee[X] = \int_\Omega x f_X(x) ~\dd x = \int_\Omega X \frac{\dd \pp_X}{\dd \lambda} ~\dd \lambda = \int_\Omega X~ \dd \pp_X. \]
-
-It seems there are further connections between density functions and moments, but as far as primitive and general conditions go, there are none; that is, given a sequence of moments $(\ee[X^k])_{k\in\nn}$, we may not recover the density function $f$. 
-
-
-
-\begin{remark} Note that it is generally fine to have some measure $\pp_X \not\ll \lambda$. 
 \end{remark}
-[... talk about that generally $\dd \pp_X /\dd \pp$ is werid to talk about. ]
 
+Let $X_1\sim (\calX_1, \Sigma_1, \pp_1)$ and $X_2\sim (\calX_2, \Sigma_2, \pp_2)$ be independent random variables. We now apply a more measure-theory-friendly notation to the definition of the joint random variable as 
+\[ \left( \calX_1 \times \calX_2,\qquad \Sigma_1 \otimes \Sigma_2, \qquad \pp_1 \otimes \pp_2 \right); \] where $(\pp_1 \otimes \pp_2)(A_1 \times A_2) = \pp_1(A_1) \pp_2(A_2)$. The product measure $\pp_1\otimes \pp_2$ is defined for any pair of measures; the joint distribution $\pp$ of $(X_1,X_2)$ equals $\pp_1\otimes \pp_2$ if and only if $X_1$ and $X_2$ are independent, i.e.\ $\pp(A_1\times A_2)=\pp_1(A_1)\pp_2(A_2)$ for all $A_1\in\Sigma_1, A_2\in\Sigma_2$. Inductively, we may define the joint for a list of independent random variables $X_i \sim (\calX_i, \Sigma_i, \pp_i)$, for $i\in\{1,2,\dots,n\}$ and write the joint probability space by
+\[ \left( \prod_{i = 1}^n \calX_i,\quad \bigotimes_{i = 1}^n \Sigma_i, \quad \bigotimes_{i = 1}^n \pp_i \right). \]
 
-%
-%A measure $\mu$ is a function defined on $\calF$ satisfying that 
-%\begin{itemize}[noitemsep]
-%\item $\mu(\emptyset) = 0$,
-%\item If $(A_i)_{i\in\nn}$ is a sequence of mutually disjoint events, then 
-%\[ \lim_{n\to\infty} \mu\left( \bigcup_{i=1}^n A\right) = \lim_{n\to\infty} \sum_{i=1}^n \mu( A).  \]
-%\end{itemize}
-%The triple $(\Omega, \calF, \mu)$ then is a measure space. 
-%
+Without the hypothesis on independence, we now turn to measurable spaces of infinite spaces. Suppose $\{(\calX_i, \Sigma_i) \}_{i\in \nn}$ be a family of standard Borel spaces who, for any finite set $F \subset \nn$, has a measure $\mu_F$ defined on
+$\left( \prod_{i\in F} \calX_i, \bigotimes_{i \in F} \Sigma_i \right). $
+The family is {\em consistent} if, for all finite $G\subset \nn$, for all $F\subset G$, the marginal of $\mu_G$ on $F$ equals $\mu_F$, where the marginal is abbreviated by the index set instead of the measurable space itself.
 
+\begin{proposition}[Kolmogrov extension theorem (standard Borel version)]\label{prop:kolmogrov-extension}
+Suppose a family $\{(\calX_i, \Sigma_i) \}_{i\in \nn}$ of standard Borel spaces with probability measures $\mu_F$ for every finite $F\subset \nn$ is consistent; there then exists a unique probability measure $\mu$ over $\left( \prod_{i\in \nn} \calX_i, \bigotimes_{i \in \nn} \Sigma_i \right)$ whose marginal on every finite $F$ equals $\mu_F$. 
+\end{proposition}
 
+Suppose we have a sequence of independent and identically distributed random variables $X_i \sim (\calX, \Sigma, \pp)$; equivalently, repeated observation of the same experiment. For any finite $F\subset \nn$, let $A_F = \prod_{i \in F} A_i\in \bigotimes_{i \in F} \Sigma$ be a measurable rectangle. Then 
+\[ \left(\bigotimes_{i \in F} \pp\right)(A_F) = \prod_{i \in F}\pp(A_i) .\] 
 
+\begin{definition}
+Let $X_1, X_2, \dots \sim (\calX, \Sigma, \pp)$ be a list of independent and identically distributed random variables; with $\calX^\infty := \calX^\nn$ as the ordinary cartesian product, we denote by 
+\[  \Sigma^{\otimes\infty} := \bigotimes_{i \in \nn} \Sigma \qquad\text{and}\qquad 
+\pp^{\otimes \infty}:= \bigotimes_{i \in \nn} \pp. \]
+\end{definition}
+
+As data and experiments are modelled with outcome spaces $\calX^n$, the joint
+random variable $(X_1, X_2, \dots, X_n)$ of i.i.d.\ $X_i \sim (\calX, \Sigma, \pp)$
+is defined on
+\[ \left( \calX^n,\ \Sigma^{\otimes n},\ \pp^{\otimes n} \right),
+   \qquad \pp^{\otimes n}(A_1 \times \cdots \times A_n)
+   = \prod_{i=1}^n \pp(A_i). \]
+These finite-block measures are consistent: the marginal of $\pp^{\otimes(n+1)}$
+on the first $n$ coordinates is $\pp^{\otimes n}$. Thus
+Proposition~\ref{prop:kolmogrov-extension} applies, and we denote the infinite
+joint by
+\[ \left( \calX^\infty,\ \Sigma^{\otimes\infty},\ \pp^{\otimes\infty} \right), \]
+the unique measure whose finite-dimensional marginals are the $\pp^{\otimes n}$.
+A {\em cylinder set} in $\calX^\infty$ is a set determined by finitely many
+coordinates, $\{x\in\calX^\infty : (x_i)_{i\in F}\in A_F\}$ for some finite
+$F\subset\nn$ and $A_F\in\bigotimes_{i\in F}\Sigma$; the product $\sigma$-algebra
+$\Sigma^{\otimes\infty}$ is generated by the cylinder sets.

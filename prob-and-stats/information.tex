@@ -1,0 +1,150 @@
+% !TEX root = ./csi-main.tex
+
+\chapter{Entropy and Divergence}\label{chapter:information}
+
+In this chapter, we start introducing practical contexts that are built on probability theory language. The quantities of this chapter, such as entropy, cross-entropy, and relative entropy, were born in communication theory, around Shannon's entropy. We do not follow that historical route of definitions via their coding theory face; instead, we give rational reconstructions: each quantity is introduced from its role in probability and statistics: as a measure of a distribution's uncertainty, of the cost of predicting data with a model, and of the distance between a model and the data it models, and is motivated by the problems of statistical inference and deep learning. 
+%The logarithm is forced by a single requirement, that the surprise of independent events add; no coding theory is needed for this. The deeper communication-theoretic story, in which these quantities earn their operational meaning as code lengths and channel capacities, is real but deferred: the reader whose goal is to parse the language of machine learning may stop here.
+
+[On hold, a paragraph about the chapter, introducing why moment generating function is placed, and what is introduced next]
+
+
+\section{Information Theory}
+
+The term {\em information} is a function that ranks the rareness of an event; defining it requires one axiom. 
+\begin{definition}
+An information is a function $I: D\to[0, \infty)$ satisfies that $D\subset (0, 1]$ and that, for $p, q\in D$ such that $p<q$, we have that $I(p) > I(q)$. 
+\end{definition}
+A function $I(p) = 1-p$ is an entropy as a na\"ive example. One may read this as, for two events under a probability measure $\pp$, if $A$ happens more rarely than $B$, i.e., $\pp(A) < \pp(B)$, then the ``rareness'' of $A$ is higher than $B$, i.e., $I(\pp(A)) > I(\pp(B))$. In the context of coding theory and probability theory, we usually assume that $D = (0, 1]$ and that $I(1) = 0$ in the sense that, for an event that always happens, it is not rare at all. 
+
+By monotonicity, we have that $I$ is an invertible function and, thus, the inverse $I^{-1}$ is a well-defined function. As such, consider its compositional form such that, for $p, q\in (0, 1]$, 
+\[ I(pq) = I\left( I^{-1}(I(p)) \cdot I^{-1}(I(q)) \right)  \] and we tentatively denote $F: [0, \infty)^2 \to [0, \infty)$ satisfies that, for $p, q\in(0, 1]$, 
+\[ F(I(p),I(q)) = I(pq). \]
+
+\begin{lemma}\label{lemma:info-is-com-and-ass}
+The bivariate function for a compositional form $F$ of an information $I$ is commutative and associative, and 0 is the identity. 
+\end{lemma}
+That is, for $p, q, r \in (0, 1]$, we have that $F(I(p),I(q)) = I(pq) =I(qp) =F(I(q),I(p))$ and 
+\[  F(I(p), F(I(q),I(r))) = F(I(p), I(qr)) = I(pqr) =  F(I(pq), I(r)) = F(F(I(p), I(q)), I(r)); \]
+if we further set $p = 1$, then $F(0, I(q)) = F(I(1), I(q)) = F(I(q), I(1)) = F(I(q), 0)$. 
+
+
+In coding theory and all subsequent fields of study, the most famous information perhaps is Shannon's self-information. We put their problem in a joint of coding and probability theory intuition. In a most intuitive setting, we consider a problem of ``guessing'' a number with an upper bound of $2^N$, where $N\in \nn$; you may verify your answer, but the answer you get will only be \texttt{yes} or  \texttt{no}. One may instantly get the hint that this decimal number has a binary representation using $N$ digits and, then, you can ask whether the $i$-th digit of the number is ``\texttt{1} or not'', which determines its $i$-th digit in the binary representation.
+
+This problem translates into a probability model in which, although you determine a digit when you receive an answer of \texttt{yes} or \texttt{no}, you may still query the probability that ``your first guess is correct.'' In such a scenario, note that each guess on a digit has a 50-50 chance of being true and each case is independent of the rest of the guesses: that is, we model such a guessing by a joint random variable $X = (X_1, X_2, \dots, X_N)$ where $X_1, X_2, \dots, X_N\sim \ber(1/2)$ is a list of independent and identically distributed Bernoulli random variables. 
+
+\begin{proposition} (grouping of independent digits). 
+Disjoint partitions of independent digits-guessing are independent between partitions. In particular, given a digit-guessing observation partitioned into $m$ partites each with cardinality $k_1, k_2, \dots, k_n$, so that $N=k_1+k_2\cdots+k_m$, gives joint probability $2^{-N}=\prod_{i=1}^N 2^{-k_j}$.
+\end{proposition}
+
+By the associativity and commutativity of $F$ and the independence of $X=(X_1, X_2\dots, X_N)$, the information $I(\pp(X=\bmx))$ of the full observation is unchanged by the order (or reordering) of guessing the digits; hence, any ``binary tree of merges'' of the disjoint groups evaluates to $I(2^{-N})$. For example, when $N=3$, we write $p_i$ indicating the probability that $X_i$ meets the correct observation, we have 
+\[\begin{split}
+I(p_1p_2p_3) & = F(I(p_1), I(p_2p_3)) = F(I(p_1),\quad F(I(p_2), I(p_3)))\\
+& = F(I(p_2), I(p_1p_3)) = F(I(p_2),\quad F(I(p_1), I(p_3)))\\
+& = F(I(p_3), I(p_1p_2)) = F(I(p_3),\quad F(I(p_1), I(p_2)))\\
+ \end{split}\]
+The motivation is rather clear: each correct guess independently contributes a bit to the rareness and they ``accumulate.'' What operator $F$ should we define that simultaneously satisfies Lemma~\ref{lemma:info-is-com-and-ass} and the accumulation property? 
+\begin{definition}[Shannon's Self-information]
+An information $I$ is called a {\em Shannon's self-information} or {\em surprisal} if  $I$ is continuous over $(0, 1]$ and satisfies that $I(pq) = I(p) + I(q)$ for all $p, q\in(0, 1]$. 
+\end{definition}
+
+An immediate definition of Shannon's self-information is that $I(1^2) = I(1) + I(1)$ implies $I(1) = 0$. This converges to the conventional ``independent events are turned into additivity'' narrative arc. By definition alone, Shannon's self-information seems arbitrary as it defines a function implicitly; the following theorem shows that surprisal is unique up to a scalar. 
+
+\begin{theorem}
+Let $I$ be Shannon's self-information; we have that $I(p) = -c\ln(p)$ for some $c\in\rr_+$. 
+The normalizing term $c$ is the choice of unit such that, if $I(p_0)=1$ for some $p_0\in(0,1]$, then $c=1/\ln(1/p_0)$. 
+\end{theorem}
+
+In the following, we define Shannon's self-information specifically as
+$I(p)=-\ln p$ for $p\in(0,1]$; that is, we choose $c=1$ (nats), with
+normalizing reference $p_0=1/\e$ so that $I(p_0)=1$.
+
+\section{Generating Functions}
+
+Etymologically, the term {\em moment} comes from the Latin word ``momentum'', meaning {\em moving power}; it was a physics term denoting a system's central power. Probabilists and statisticians later adopted this {\em method of moments} for estimating the population center as follows. Let $X\sim f_X$ be a random variable defined on with outcome space ${\cal X}$; the {\em $n$-th (raw) moment} of $X$ is defined as 
+\[ \int_{\cal X} x^n f_X(x)~\dd x. \]
+Notice that the first moment coincides with the expected value of $X$. By LOTUS, Theorem~\ref{lotus}, we may write the $n$-th moment as $\ee[X^n]$. The {\em $n$-th central moment}, or the {\em $n$-th moment about the mean} is then defined as 
+\[ \int_{\cal X} (x - \ee[X])^n f_X(x)~\dd x = \ee[(X - \ee[X])^n],\]
+where the equation holds again by LOTUS. Observe that the {\em second central moment} is also referred to as the {\em variance} of $X$, and we may expand so that 
+\[\begin{split} \var(X) = \ee\left[(X - \ee[X])^2\right] & = \ee[X^2 - 2X\ee[X] + \ee[X]^2]\\
+&  = \ee[X^2] - 2\ee[X]\ee[X] + \ee[X]^2 \\ 
+& = \ee[X^2] - \ee[X]^2. 
+\end{split}\] 
+
+
+\subsection{Moment Generating Functions}
+
+Recall that we introduced the characteristic function of a random variable $X$ as the output of the Fourier transform of the density function $f_X  \mapsto  \varphi_X $ where
+\[ \varphi_X(t) = \ee[\exp(\ii t X)] = \int_{\calX} \exp(\ii t x) f_X(x) ~\dd x. \]
+Observe that 
+\[\begin{split}
+ \frac{\dd \varphi_X}{\dd t} (t) ~ & = \frac{\dd}{\dd t} \int_{\calX} \exp(\ii t x) f_X(x) ~\dd x \\
+&  = \int_{\calX}   \left( \frac{\dd}{\dd t} \exp(\ii t x) \right) f_X(x) ~\dd x \\
+& = \int_{\calX}   \ii x \exp(\ii t x) f_X(x) ~\dd x \\
+& = \ee[\ii X \exp(\ii tX)]. 
+ \end{split} \]
+and, further, one may verify that 
+\[  \frac{\dd^n \varphi_X}{\dd t^n} (t) = \ee[\ii^n X^n \exp(\ii tX)]. \]
+This property, then, gives us its evaluation at $t = 0$, we have $ \frac{\dd^n \varphi_X}{\dd t^n} ( 0 ) = \ii^n \ee[X^n]. $
+
+Indeed, as long as we eliminate the term $\ii^n$, which is an element in $\{\ii, -1, -\ii, 1\}$, we may obtain the moment generating function. Let 
+\[D_X = \left\{t\in\rr: \int_{\rr} \e^{t x} f_X(x) ~\dd x \text{ converges}  \right\};\] 
+the {\em moment generating function} is the function $M_X: D_X \to \rr$ such that  
+\[ M_X(t) = \int_{\rr} \e^{t x} f_X(x) ~\dd x. \]
+An we thus have 
+$  \frac{\dd^n M_X}{\dd t^n} (0) = \ee[X^n]. $
+One may think of that $ M_X(t) = \varphi_X(- \ii t) $, however, be careful since $\varphi_X$ is defined on $\rr$, not $\cc$. One may notice that the moment generating function has some symmetry with the Laplace transform $\calL$: indeed, one may consider the bilateral Laplace transform with a negated input such that $\calL\{f_X\}( - t ) = M_X(t)$. We do not delve further into the physical meaning of the Laplace transform but note that many algebraic techniques in the corresponding fields may then be employed in probability theory. In the following, we make an observation the behavior of $D_X$ in general. 
+\begin{lemma}
+The domain of a moment generating function is one interval containing $0$. In particular, $D_X$ is never empty.
+\end{lemma}
+\begin{proof}
+Let $X$ be a random variable and $M_X: D_X \to \rr$. We first have that $M_X(0) = \ee[\exp(0 X)] = \ee[1] =1$ is defined always; thus, $0\in D_X$. It is left to prove that, for all $t_1, t_2\in D_X$, $t\in [t_1, t_2]$ implies that $t\in D_X$. Since $\exp$ is convex, suppose $t_1, t_2\in D_X$ and $t_1 \leq t \leq t_2$, where $t = \alpha t_1 + (1-\alpha) t_2$ for some $\alpha \in (0, 1)$, we have that 
+\[ \e^{t x} \leq \alpha \e^{t_1 x}  + (1 - \alpha) \e^{t_2 x}. \] 
+We then have an inequality, since $f_X$ is a positive function, that 
+\[ \begin{split}
+M_X(t)~& = \int_{\calX} \e^{t x} f_X(x) ~\dd x \\
+& \leq \int_{\calX} \left( \alpha \e^{t_1 x}  + (1 - \alpha) \e^{t_2 x}\right) f_X(x) ~\dd x \\ 
+& \leq \alpha \int_{\calX} \e^{t_1 x}  f_X(x) ~\dd x + (1 - \alpha) \int_{\calX}  \e^{t_2 x} f_X(x) ~\dd x \\
+& = \alpha\ee[\e^{t_1 X}] +  (1-\alpha)\ee[e^{t_2 X}]. 
+\end{split} \]
+Since both $t_1, t_2\in D_X$, the two expectations exist, and thus $M_X(t)$ is defined and is some real number. 
+\end{proof}
+
+\subsection{Cumulant Generating Functions}
+
+In Theorem~\ref{thm:multi-convo}, we have showed that, for independent random variables $X_1, X_2, \dots, X_n$ and $S_n = X_1 + X_2 + \dots + X_n$, we have 
+\[ \varphi_{S_n}(t) = \prod_{i=1}^n \varphi_{X_i}(t)\]
+for $t \in \bigcap_{i=1}^n D_{X_i}$; if  the list of random variables are identically distributed, then
+$\varphi_{S_n}(t) = {\varphi_{X_1}(t)}^n.$
+
+Here we make an assertion: $\log$ is good and addition is better than multiplication. 
+
+\begin{remark}
+In the following, there will be many logorithms appears seemingly from nowhere; however, we will not fully explore their natural emergence as the narrative arc will then detour into information theory, explaining terms that will never appear for twice. Conclusively, there are a few advantages in applying $\log$ in the terms. 
+\begin{itemize}[noitemsep]
+\item In information theoreym they call a function $I$ ``surprise'' if $I(pq) = I(p) + I(q)$, and it unique up to a scalar that $I = \log$. 
+\item The logorithm function is ``order preserving'' such that, $x < y$ implies that $\log(x)<\log(y)$; further, as the derivative of $\log(x)$ is $1/x$, the logorithm ``scales'' down the value so that it ``clusters'' data by their magnitude.
+\item Applying logorithm also has a computational advantage that, by $\log(xy) = \log(x) + \log(y)$, many multiplication can be turned into addition, which is much cheaper in a computational persepctive. 
+\end{itemize}
+\end{remark}
+
+Given a moment generating function $M_X$, the {\em cumulant generating function} is denoted and defined by 
+\[ \kappa_X(t) := \log M_X(t). \] 
+As we mentioned that, for $S_n = X_1 + X_2 + \dots + X_n$ gives $ M_{S_n}(t) = \prod_{i=1}^n M_{X_i}(t),$ we have that 
+\[ \kappa_{S_n}(t) = \log \left( \prod_{i=1}^n M_{X_i}(t) \right) = \sum_{i=1}^n \log M_{X_i}(t) = \sum_{i=1}^n \kappa_{X_i}(t).  \]
+
+
+\begin{remark}[Why the MGF appears here]
+Write $K_X(t)=\log M_X(t)$ for the {\em cumulant generating function}. The bridge to the rest of this chapter is the following. For a distribution with density $p$, the surprise $S=-\log p(X)$ has entropy as its first cumulant,
+\[ H(p)=\ee[S]=K_S'(0), \]
+and the relative entropy is a cumulant derivative, hence a rate function. This is why the MGF and its logarithm appear here rather than in the earlier chapters: the characteristic function is oscillatory and drives the central limit theorem, while the MGF/CGF is convex and drives exponential rates and entropy.
+\end{remark}
+
+
+
+%\section{Cumulant Genera}
+
+Let $\bpp, \bqq$ be two probability measures over $(\Omega, \calF)$ satisfies that $\bpp\ll\bqq$. The discrimination information is 
+
+Let $X = \{x_1, x_2, \dots, x_n\} \subset \Omega$ is a 
+
+Consider two hypotheses $\hypo_1$ and $\hypo_2$, which conjecture that the data follows the distribution $\bpp$ and $\bqq$, respectively. We set a ``belief'' $\alpha \in [0, 1]$, a probability that we belive $\hypo_1$ is the true distribution and $\hypo_2$

@@ -29,7 +29,7 @@ Let $X$ be a random variable defined on a probability space $S = (\Omega, \mathc
 We may make an additional observation. 
 
 \begin{lemma}
-Let $A$ and $B$ be independent events in an event space of a probability space $(\Omega, \mathcal{F}, \pp)$. Denote by $B^c = \Omega \setminus B$ and suppose that $\pp(B), \pp(B^c)\not\in\{0\}$, we have that
+Let $A$ and $B$ be independent events in an event space of a probability space $(\Omega, \mathcal{F}, \pp)$. Denote by $B^c = \Omega \setminus B$ and suppose that $0\not\in \{\pp(B), \pp(B^c)\}$, we have that
 \[ \pp(A) = \frac{\pp(A\cap B^c)}{\pp(B^c)} . \]
 \end{lemma}
 \begin{proof}
@@ -190,13 +190,13 @@ If we repeat the same experiment and record the final average over $n$ trials, w
 \item As an example, triggering a Russian roulette pistol consecutively is not a list of identical random variables. Modeling the survival rate is not additive. Finally, avoid shooting yourself with a pistol at all. 
 \end{itemize}
 
-Let $X$ be a random variable defined on $(\Omega, {\cal F}, \pp)$; its {\em expected value} is denoted by $\ee[X]$. If $X$ is a discrete random variable and that $\{\omega\} \in \mathcal F$ for all $\omega\in\Omega$, then $\ee[X]$ is defined as 
+Let $X$ be a random variable defined on $(\Omega, {\cal F}, \pp)$; its {\em expected value} or {\em expectation} is denoted by $\ee[X]$ and defined as follows. If $X$ is a discrete random variable and that $\{\omega\} \in \mathcal F$ for all $\omega\in\Omega$, then 
 \[ \ee[X] := \sum_{\omega \in \Omega} \omega \pp(X = \omega).\] 
 If $X$ is continuous and $\pp(A) = \int_A f_X(x)~\dd x$, then
 \[ \ee[X] := \int_{\Omega} x f_X(x)~\dd x. \]
 
 \begin{remark}
-Observe that, by definition and Section~\ref{calculus}, an expected value of a continuous random variable may not exist. For example, the Cauchy distribution has an undefined expectation. Yet, in most cases for learning probability theory and statistical applications, we only consider the case when $\ee[X]$ is defined (i.e., exists, in a calculus point of view). Later, we will consider a device, called the moment generating function, that is defined as the expectation of some transformation of a random variable, for which the expectation is more often undefined. We will discuss the solutions in the corresponding chapters and sections. 
+Observe that, by definition and Section~\ref{calculus}, an expected value of a continuous random variable may not exist. For example, the Cauchy distribution has an undefined expectation. Yet, in most cases for learning probability theory and statistical applications, we only consider the case when $\ee[X]$ is defined (i.e., exists, in a calculus point of view). Later, we will consider a device, called the moment generating function, that is defined as the expectation of some transformation of a random variable, for which the expectation is more often undefined, since the integral $\int_{\rr} \e^{t x} f_X(x)~\dd x$ may diverge for $t\neq 0$ even when $\ee[X]$ is finite. We develop the moment generating function in Chapter~\ref{chapter:information}; the characteristic function, which always exists, is introduced below. 
 \end{remark}
 
 Again, we omit the unified measure-theoretic language for simplicity. Consider $Y = g(X)$ to be a random variable obtained by transformation, where $f_X$ and $f_Y$ are their probability density functions, defined on $\mathcal X$ and $\mathcal Y$. By definition, we have that 
@@ -297,7 +297,7 @@ Recall that $F_Y$ is a cumulative distribution function, thus, $F_X(z-y) \leq 1$
 This completes the proof. 
 \end{proof}
 
-The operation $f_Z(z) = \int_{\rr} f_X(z - y) f_Y(y) ~\dd y$ is known as the convolution of $f_X$ and $f_Y$, denoted by $f_Z = f_X \ast f_Y$. Evaluating this integral analytically is often notoriously difficult. Readers with a background in engineering or signal processing may recognize the standard workaround: using transform methods to convert the convolution into simple algebraic multiplication. In probability theory, we achieve this using the moment generating function and the characteristic function, which are exactly the bilateral Laplace and continuous Fourier transforms under a different notational convention.
+The operation $f_Z(z) = \int_{\rr} f_X(z - y) f_Y(y) ~\dd y$ is known as the convolution of $f_X$ and $f_Y$, denoted by $f_Z = f_X \ast f_Y$. Evaluating this integral analytically is often notoriously difficult. Readers with a background in engineering or signal processing may recognize the standard workaround: using transform methods to convert the convolution into simple algebraic multiplication. In probability theory, we achieve this using the characteristic function, which is the continuous Fourier transform; the moment generating function, its bilateral Laplace counterpart, is developed in Chapter~\ref{chapter:information}.
 
 \section{Characteristic Function and Transformation of Joint Random Variables}
 
@@ -388,7 +388,7 @@ This proves the statement.
 As in Definition~\ref{def:conditional}, we defined conditional probability in terms of some subspace of the original probability space. We may then discuss the expectations that are conditional. Let $S = (\Omega, {\calF}, \pp)$ be a probability space and $B\in \calF$ with $\pp(B) \neq 0$; we then have a conditional probability space $S' = (B, {\calF_B}, \pp(\cdot \mid B))$. We would here assume that $\Omega = \rr$ and $X$ is a continuous random variable defined on $S'$ so that there is a probability density function $f_{X\mid B}$ produced by $\pp(\cdot \mid B)$, but we need to derive it. Let $T_{x} = (-\infty, x]$ be an event so that the cumulative distribution function $F_{X\mid B}(x) = \pp(T_x \mid B)$; we have that 
 \[ F_{X\mid B}(x)  = \pp(X\leq x \mid B)  = \frac{\pp(T_x \cap B)}{\pp(B)}. \] 
 By the definition of density function $f_X$ and distribution function $F_X$, we have 
-\[ \pp(T_x \cap B) = \int_{B\cap ( -\infty, x]} f_X(t) \dd t = \int_{-\infty}^x f_X(t)\bm1_B(t)  \dd t. \] 
+\[ \pp(T_x \cap B) = \int_{B\cap ( -\infty, x]} f_X(t) ~\dd t = \int_{-\infty}^x f_X(t)\bm1_B(t)  ~\dd t. \] 
 We would skip the calculus justification and lay down the result such that
 $ \frac{\dd}{\dd x} \int_{-\infty}^x f_X(t)\bm1_B(t) ~\dd t = f_X(x) \bm1_B(x). $
 We may now observe that 

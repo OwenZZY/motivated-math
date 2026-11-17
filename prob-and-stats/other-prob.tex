@@ -50,86 +50,30 @@ A Pearson correlation coefficient $\rho_{X, Y} = 1$ if and only if $X$ and $Y$ a
 %
 
 
-
-\section{Moments and Central Moments}
-
-Etymologically, the term {\em moment} comes from the Latin word ``momentum'', meaning {\em moving power}; it was a physics term denoting a system's central power. Probabilists and statisticians later adopted this {\em method of moments} for estimating the population center as follows. Let $X\sim f_X$ be a random variable defined on with outcome space ${\cal X}$; the {\em $n$-th (raw) moment} of $X$ is defined as 
-\[ \int_{\cal X} x^n f_X(x)\,\dd x. \]
-Notice that the first moment coincides with the expected value of $X$. By LOTUS, Theorem~\ref{lotus}, we may write the $n$-th moment as $\ee[X^n]$. The {\em $n$-th central moment}, or the {\em $n$-th moment about the mean} is then defined as 
-\[ \int_{\cal X} (x - \ee[X])^n f_X(x)~\dd x = \ee[(X - \ee[X])^n],\]
-where the equation holds again by LOTUS. Observe that the {\em second central moment} is also referred to as the {\em variance} of $X$, and we may expand so that 
-\[\begin{split} \var(X) = \ee\left[(X - \ee[X])^2\right] & = \ee[X^2 - 2X\ee[X] + \ee[X]^2]\\
-&  = \ee[X^2] - 2\ee[X]\ee[X] + \ee[X]^2 \\ 
-& = \ee[X^2] - \ee[X]^2. 
-\end{split}\] 
-
-
-\subsection{Moment Generating Functions}
-
-Recall that we introduced the characteristic function of a random variable $X$ as the output of the Fourier transform of the density function $f_X  \mapsto  \varphi_X $ where
-\[ \varphi_X(t) = \ee[\exp(\ii t X)] = \int_{\calX} \exp(\ii t x) f_X(x) ~\dd x. \]
-Observe that 
-\[\begin{split}
- \frac{\dd \varphi_X}{\dd t} (t) ~ & = \frac{\dd}{\dd t} \int_{\calX} \exp(\ii t x) f_X(x) ~\dd x \\
-&  = \int_{\calX}   \left( \frac{\dd}{\dd t} \exp(\ii t x) \right) f_X(x) ~\dd x \\
-& = \int_{\calX}   \ii x \exp(\ii t x) f_X(x) ~\dd x \\
-& = \ee[\ii X \exp(\ii tX)]. 
- \end{split} \]
-and, further, one may verify that 
-\[  \frac{\dd^n \varphi_X}{\dd t^n} (t) = \ee[\ii^n X^n \exp(\ii tX)]. \]
-This property, then, gives us its evaluation at $t = 0$ 
-\[  \frac{\dd^n \varphi_X}{\dd t^n} ( 0 ) = \ee[\ii^n X^n \exp(\ii tX)]\Big\vert_{t = 0} = \ii^n \ee[X^n]. \]
-This implies some moment-generating property. 
-
-Indeed, as long as we eliminate the term $\ii^n$, which is an element in $\{\ii, -1, -\ii, 1\}$, we may obtain the moment generating function. Let 
-\[D_X = \left\{t\in\rr: \int_{\rr} \exp( t x) f_X(x) ~\dd x \text{ converges}  \right\};\] 
-the {\em moment generating function} is the function $M_X: D_X \to \rr$ such that  
-\[ M_X(t) = \int_{\rr} \exp(t x) f_X(x) ~\dd x. \]
-Thus, we have that 
-\[  \frac{\dd^n M_X}{\dd t^n} (0) = \ee[X^n \exp(tX)]\Big\vert_{t = 0} = \ee[X^n]. \]
-One may think of that $ M_X(t) = \varphi_X(- \ii t) $, however, be careful since $\varphi_X$ is defined on $\rr$, not $\cc$. One may notice that the moment generating function has some symmetry with the Laplace transform $\calL$: indeed, one may consider the bilateral Laplace transform with a negated input such that $\calL\{f_X\}( - t ) = M_X(t)$. We do not delve further into the physical meaning of the Laplace transform but note that many algebraic techniques in the corresponding fields may then be employed in probability theory. 
-
-We may now observe the behavior of $D_X$: in fact, it is a connected interval, which may or may not be bounded. 
-\begin{lemma}
-The domain of a moment generating function is a component of $\rr$ that contains $0$. 
-\end{lemma}
-\begin{proof}
-Let $X$ be a random variable and $M_X: D_X \to \rr$. It is but to verify that $M_X(0) = \ee[\exp(0 X)] = \ee[1] =1$ is defined always; thus, $0\in D_X$. Since $\exp$ is convex, suppose $t_1, t_2\in D_X$ and $t_1 \leq t \leq t_2$, where $t = \alpha t_1 + (1-\alpha) t_2$ for some $\alpha \in (0, 1)$, we have that 
-\[ \e^{t x} \leq \alpha \e^{t_1 x}  + (1 - \alpha) \e^{t_2 x}. \] 
-We then have an inequality, since $f_X$ is a positive function, that 
-\[ \begin{split}
-M_X(t)~& = \int_{\calX} \e^{t x} f_X(x) ~\dd x \\
-& \leq \int_{\calX} \left( \alpha \e^{t_1 x}  + (1 - \alpha) \e^{t_2 x}\right) f_X(x) ~\dd x \\ 
-& \leq \alpha \int_{\calX} \e^{t_1 x}  f_X(x) ~\dd x + (1 - \alpha) \int_{\calX}  \e^{t_2 x} f_X(x) ~\dd x \\
-& = \ee[t_1 X] +  \ee[t_2 X]. 
-\end{split} \]
-Since both $t_1, t_2\in D_X$, the two expectations exist, and thus $M_X(t)$ is defined and is some real number. 
-\end{proof}
-
-
-\section{Random Variable Revisiting}
-
-As we get familiar with random variables, we formally introduce what a random variable is. Given a probability space $(\Omega, \calF, \pp)$; a random variable $X$ is an assignment 
-\[ X: \calF \to \calP(\calX), \]
-where $\calX$ is known as a {\em value space} and $\calP(\calX)$ is the power set of $\calX$; in this booklet, we assume that $\calX = \rr$. 
-
-\begin{example}
-Consider the coin-tossing experiment; we may generally denote $\texttt H$ and $\texttt T$ as the outcomes of a coin landing on its head and tail. Let $\Omega = \{\texttt{H}, \texttt{T}\}$; the general coin-tossing experiment has a probability model $(\Omega, \calP(\Omega), \pp, p)$ where $p\in(0,1)$ and $\pp(\{\texttt{H}\}) = p$. 
-
-Consider two distinct experiments. Assume someone, other than yourself, is tossing a coin. First, if the coin lands on heads, you win the coin, which has value $c$; otherwise, you win nothing: the following defined random variable corresponds to this experiment. We define $\calX_1 = \{0, c\}$ and a random variable $X_1$ such that $X_1(\texttt{H}) = c$ and $X_1(\texttt{T}) = 0$. The random variable $X_1$ corresponds to the experiment where you win some value if the coin lands heads and you never lose. The ``functoin'' $X$ defines a probability space 
-\[ (\{0, c\},\quad \calP(\{0, c\}),\quad \pp\circ {X_1}^{-1} ) \] 
-where $\pp\circ({X_1}^{-1})(\{c\}) = \pp(\{\mathtt{H}\}) = p$ where $\pp\circ({X_1}^{-1})(\{0\}) = \pp(\{\mathtt{T}\}) = 1- p$. 
-
-For the second experiment, if the coin lands heads, you win the coin; otherwise, you owe the tosser the coin's value. Define $\calX_2 = \{-c, c\}$ and a random variable $X_2$ such that $X_2(\texttt{H}) = c$ and $X_2(\texttt{T}) = -c$. It defines 
-\[ (\{-c, c\},\quad \calP(\{0, c\}),\quad \pp\circ {X_2}^{-1}) \]
-where $\pp\circ({X_2}^{-1})(\{c\}) = \pp(\{\mathtt{H}\}) = p$ where $\pp\circ({X_2}^{-1})(\{-c\}) = \pp(\{\mathtt{T}\}) = 1- p$.
-
-Notice that the two experiments are distinct and 
-\[\ee[X_1] = p \quad\text{and}\quad \ee[X_2] = c (2p - 1).  \]
-\end{example}
-
-We may understand a random variable $X: \calP(\rr) \to \calP(\Omega)$ as a transformation of probability spaces that assigns a value to each event such that some equivalence remains valid: 
-\[ (\Omega, \bm2^{\Omega}, \pp) \mapsto (\calX, \bm2^{\calX}, \pp\circ X^{-1}). \]
-Now, the notation $X\in B$ indicates some existing $T \subset \rr$ so that $X^{-1}(T) = B$ 
+%
+%\section{Random Variable Revisiting}
+%
+%As we get familiar with random variables, we formally introduce what a random variable is. Given a probability space $(\Omega, \calF, \pp)$; a random variable $X$ is an assignment 
+%\[ X: \calF \to \calP(\calX), \]
+%where $\calX$ is known as a {\em value space} and $\calP(\calX)$ is the power set of $\calX$; in this booklet, we assume that $\calX = \rr$. 
+%
+%\begin{example}
+%Consider the coin-tossing experiment; we may generally denote $\texttt H$ and $\texttt T$ as the outcomes of a coin landing on its head and tail. Let $\Omega = \{\texttt{H}, \texttt{T}\}$; the general coin-tossing experiment has a probability model $(\Omega, \calP(\Omega), \pp, p)$ where $p\in(0,1)$ and $\pp(\{\texttt{H}\}) = p$. 
+%
+%Consider two distinct experiments. Assume someone, other than yourself, is tossing a coin. First, if the coin lands on heads, you win the coin, which has value $c$; otherwise, you win nothing: the following defined random variable corresponds to this experiment. We define $\calX_1 = \{0, c\}$ and a random variable $X_1$ such that $X_1(\texttt{H}) = c$ and $X_1(\texttt{T}) = 0$. The random variable $X_1$ corresponds to the experiment where you win some value if the coin lands heads and you never lose. The ``functoin'' $X$ defines a probability space 
+%\[ (\{0, c\},\quad \calP(\{0, c\}),\quad \pp\circ {X_1}^{-1} ) \] 
+%where $\pp\circ({X_1}^{-1})(\{c\}) = \pp(\{\mathtt{H}\}) = p$ where $\pp\circ({X_1}^{-1})(\{0\}) = \pp(\{\mathtt{T}\}) = 1- p$. 
+%
+%For the second experiment, if the coin lands heads, you win the coin; otherwise, you owe the tosser the coin's value. Define $\calX_2 = \{-c, c\}$ and a random variable $X_2$ such that $X_2(\texttt{H}) = c$ and $X_2(\texttt{T}) = -c$. It defines 
+%\[ (\{-c, c\},\quad \calP(\{0, c\}),\quad \pp\circ {X_2}^{-1}) \]
+%where $\pp\circ({X_2}^{-1})(\{c\}) = \pp(\{\mathtt{H}\}) = p$ where $\pp\circ({X_2}^{-1})(\{-c\}) = \pp(\{\mathtt{T}\}) = 1- p$.
+%
+%Notice that the two experiments are distinct and 
+%\[\ee[X_1] = p \quad\text{and}\quad \ee[X_2] = c (2p - 1).  \]
+%\end{example}
+%
+%We may understand a random variable $X: \calP(\rr) \to \calP(\Omega)$ as a transformation of probability spaces that assigns a value to each event such that some equivalence remains valid: 
+%\[ (\Omega, \bm2^{\Omega}, \pp) \mapsto (\calX, \bm2^{\calX}, \pp\circ X^{-1}). \]
+%Now, the notation $X\in B$ indicates some existing $T \subset \rr$ so that $X^{-1}(T) = B$ 
 
 

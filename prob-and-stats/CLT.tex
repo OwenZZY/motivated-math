@@ -3,7 +3,7 @@
 
 \chapter{Limiting Theorems for Averages and Fluctuations}
 
-We discuss two classes of limiting theorems in this chapter: Weak Laws of Large Numbers (WLLN) and the Central Limit Theorem (CLT). They are central links between probability theory and practical statistical theory, describing natural phenomena in which repeating the same experiment independently will result in not just a good estimator for its mean and variance, but in the certain property that it converges regardless. Their proofs are usually omitted from many textbooks; however, in this booklet, we have equipped ourselves with preliminary knowledge; moreover, we have well motivated those terms. It is also worth noting that each of WLLN and CLT is not a single theorem but rather a family of laws for sample means under various hypotheses; in this booklet, we list a few of them that are general and iconic. 
+We discuss two classes of limiting theorems in this chapter: Weak Laws of Large Numbers (WLLN) and Central Limit Theorems (CLT). They are central links between probability theory and practical statistical theory, describing natural phenomena in which repeating the same experiment independently will result in not just a good estimator for its mean and variance, but in the certain property that it converges regardless. Their proofs are usually omitted from many textbooks; however, in this booklet, we have equipped ourselves with preliminary knowledge; moreover, we have well motivated those terms. It is also worth noting that each of WLLN and CLT is not a single theorem but rather a family of laws for sample means under various hypotheses; in this booklet, we list a few of them that are general and iconic. 
 
 We first contextualize Equation~\ref{eqn:e-z-expansion} and draw connections between the Taylor expansion and the characteristic function; this will be a bound used by the proofs of WLLN and CLT. 
 
@@ -55,7 +55,7 @@ Let $f, f_n: \rr\to\rr$ for $n\in\nn$. A sequence of functions $(f_n)$ {\em conv
 The sequence $(f_n)$ {\em converges uniformly} to $f$ if, for all $\epsilon \in \rr_{++}$, there is some $N = N(\epsilon)\in\nn$ so that $| f_n(x) - f(x) | < \epsilon$ for every $x\in\rr$ and $n > N$; in its symbolic form, 
 \[ \forall \epsilon\in\rr_{++},  ~\exists N\in\nn,~\forall x\in\rr, ~\forall n>N,~\left|f_n(x) - f(x)\right|<\epsilon. \]
 
-The above are two common notions of convergence of functions; however, pointwise convergence is too weak, and the additional uniformity is too strong for what we need later. We consider some intermediate uniformality for what follows. The sequence $(f_n)$ is {\em locally uniformly convergent} if, for all bounded interval $T$, the sequence of restricted functions $({f_n}|_{T})_{n\in\nn}$ is uniformly convergent. An example of a sequence of functions that is pointwise convergent but not locally uniform is the sequence of functions $(nx(1-x)^n)_{n\in\nn}$ defined on $[0, 1]$; it is pointwise convergent so that $f\equiv 0$, while, for any interval $[0, \delta)$ for $\delta\in(0,1)$, the restricted function does not converge uniformly. For a function $f$ defined on $\cal X$, we denote by $\calC(f)\subset \cal X$ the set of continuous points of $f$. We say a sequence of function $(f_n)_{n\in\nn}$ {\em converges to $f$ at continuous points} if, for all $x\in \calC(f)$, $(f_n(x))_{n\in\nn} \to f(x)$.   
+The above are two common notions of convergence of functions; however, pointwise convergence is too weak, and the additional uniformity is too strong for what we need later. We consider some intermediate uniformality for what follows. The sequence $(f_n)$ is {\em locally uniformly convergent} if, for all bounded interval $T$, the sequence of restricted functions $({f_n}\vert_{T})_{n\in\nn}$ is uniformly convergent. An example of a sequence of functions that is pointwise convergent but not locally uniform is the sequence of functions $(nx(1-x)^n)_{n\in\nn}$ defined on $[0, 1]$; it is pointwise convergent so that $f\equiv 0$, while, for any interval $[0, \delta)$ for $\delta\in(0,1)$, the restricted function does not converge uniformly. For a function $f$ defined on $\cal X$, we denote by $\calC(f)\subset \cal X$ the set of continuous points of $f$. We say a sequence of function $(f_n)_{n\in\nn}$ {\em converges to $f$ at continuous points} if, for all $x\in \calC(f)$, $(f_n(x))_{n\in\nn} \to f(x)$.   
 %]
 \begin{proposition}[L\'evy's Continuity Theorem]
 Let $X_1, X_2, \dots$ be a sequence of random variables; we denote by $F_1, F_2, \dots$  the sequence of cumulative distribution functions and $\varphi_1, \varphi_2, \dots $ the sequence of characteristic functions; the following are equivalent. 
@@ -85,7 +85,7 @@ The last integral evaluates to $\sqrt{2\pi}$, and the statement holds.
 We may also consider the expression $e^{\ii t} = \cos(t) + \ii \cdot \sin(t)$; the coefficients of the complex terms in the expansion are controlled by the expansion of $\sin$. 
 
 \begin{theorem}[Lindeberg-L\'evy CLT]
-Given a list of independent and identically distributed random variables $X_1, X_2, \dots$ with outcome space $\rr$, mean $\mu$, and variance $\sigma^2$. Define the random variable $S_n :=X_1 + X_2 + \dots X_n$ and we have \[ \frac{S_n- n\mu}{\sqrt{\sigma^2 n}}\] converges in distribution to the standard normal distribution $N(0, 1)$. 
+Given a list of independent and identically distributed random variables $X_1, X_2, \dots$ with outcome space $\rr$, mean $\mu$, and variance $\sigma^2$. Define the random variable $S_n :=X_1 + X_2 + \dots + X_n$ and we have \[ \frac{S_n- n\mu}{\sqrt{\sigma^2 n}}\] converges in distribution to the standard normal distribution $N(0, 1)$. 
 \end{theorem}
 \begin{proof}
 For $n\in\nn$, define the random variable $Y_n = (X_n - \mu)/\sigma$. Observe that 
@@ -93,12 +93,12 @@ For $n\in\nn$, define the random variable $Y_n = (X_n - \mu)/\sigma$. Observe th
  \[U_n := \frac{S_n- n\mu}{\sqrt{\sigma^2 n}} = \frac{1}{\sqrt n} \sum_{j=1}^n Y_j, \] we have that
 \[ \varphi_{U_n}(t) = \ee\left[ \exp\left( \ii t \frac{1}{\sqrt n}\sum_{j=1}^n Y_j \right) \right] 
 = \ee\left[ \prod_{j=1}^n\exp\left( \ii \frac{t}{\sqrt n}  Y_j \right) \right] = \prod_{j=1}^n \ee\left[ \exp\left( \ii \frac{t}{\sqrt n}  Y_j \right) \right], \]
-where the last equality holds by a corollary of independence. Since the list of $Y_j$ are identical, we have 
+where the last equality holds by the independence of $Y_1, Y_2,\dots, Y_n$. Since the list of $Y_j$ are identical, we have 
 \[ \varphi_{U_n}(t) = \left(\varphi_{Y_1}\left(\frac{t}{\sqrt n}\right)\right)^n.\]
 
 Since $Y_1, Y_2, \dots, Y_n$ remains independent, we write $Y = Y_1$ without loss of generality. By applying Lemma~\ref{lemma:te-expansion-3rd-moment}, we have that 
 \[ \varphi_Y\left(\frac{t}{\sqrt n}\right) = 1 - \frac{t^2}{2n} + R_{2, 0}(\varphi)\left(\frac{t}{\sqrt n}\right) = 1 - \frac{\frac{t^2}{2} -  n\cdot R_{2, 0}(\varphi)\left(\frac{t}{\sqrt n}\right)}{n} \]
-With this evaluation, we would show that $t^2/2 + n \cdot R(t/\sqrt n) \to t^2/2$ as $n\to \infty$ to conclude that $\phi_Y(t/\sqrt n) \to \exp(-t^2/2)$ as $n\to\infty$. As we showed, 
+With this evaluation, we would show that $t^2/2 + n \cdot R(t/\sqrt n) \to t^2/2$ as $n\to \infty$ to conclude that $\phi_Y(t/\sqrt n) \to \exp(-t^2/2)$ as $n\to\infty$. Again by Lemma~\ref{lemma:te-expansion-3rd-moment}, 
 \[ \begin{split} 
 \frac{t^2}{2} -  n\cdot R\left(\frac{t}{\sqrt n}\right) ~ & 
 = \frac{t^2}{2} -  n\cdot \frac{\ee| Y^3| (t/\sqrt n)^3}6\\

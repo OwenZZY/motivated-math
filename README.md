@@ -1,15 +1,27 @@
-# 优化与概率：一套重推导的讲义
+# Motivated Math
 
-> 两份正在写的讲义：**线性规划/多面体几何**（从 Farkas 引理推对偶，直到单纯形法）与**概率论**（从 Markov kernel 讲条件概率）。目标不是列定义，而是把"为什么非得这么造"讲清楚。
+> 一套重推导的讲义。共通的规矩只有一条：**先问"为什么非得这么造"，再写定义。**
 
-## 从哪开始
+## 书目
 
-| 讲义 | 入口 | 状态 |
+| 书 | 入口 | 状态 |
 |---|---|---|
-| 线性优化与多面体几何 | [`LP/LP-main.pdf`](LP/LP-main.pdf) | 第一章可读，后续在写 |
-| 概率与统计 | [`prob-and-stats/csi-main.pdf`](prob-and-stats/csi-main.pdf) | 前几章可读，条件概率一章正在重写 |
+| **From Convex Cones to the Simplex Method** | [`LP/LP-main.pdf`](LP/LP-main.pdf) | 第一章可读，后续在写 |
+| **Conditional Probability and Kernels** | [`prob-and-stats/csi-main.pdf`](prob-and-stats/csi-main.pdf) | 前几章可读，条件概率一章正在重写 |
 
 源码分别是 `LP/LP-main.tex` 与 `prob-and-stats/csi-main.tex`；共享宏包在 `preamble/`。
+
+**引用格式**：`Motivated Math — From Convex Cones to the Simplex Method, commit <hash>, LP/LP-main.pdf`
+
+## 宗旨
+
+1. **补断层，不补全。** 主流教材写"显然""易证""留给读者"的地方，如果这条主线非过不可，就补出来；非过不可之外的，明确写"这里跳过，因为……"。**跳过可以，但要标出来。**
+2. **先几何，后代数。** 能画出形状就先画，画完再写式子。指标追着矩阵跑（index chasing）能不用就不用——它每一步都对，但没人看得见形状。
+3. **不靠比喻。** 比喻只在双方已有共同参照时才算解释，否则只是把不懂的东西换了个名字。宁可慢，也不拿类比替定义。
+4. **定义按需出现。** 每本书只服务一个目标；用不到的概念不提前介绍，用到的那次再正式定义。
+5. **"显然"要能当场补三行。** 补不出来，它就不是显然，是没写。
+
+> 这套宗旨是给读者用的，不是给作者立的：**读者可以拿它反过来追问**——哪一步被跳过了、哪一步是比喻、哪一步的"显然"补不出三行。
 
 ## 预备知识
 
@@ -34,15 +46,11 @@ cd prob-and-stats && latexmk -pdf -synctex=1 -interaction=nonstopmode csi-main.t
 
 根目录的 `Makefile` 目前只覆盖 LP 一份，且 `MAIN_DIR` 仍写着旧目录名（`LinearProgrammings`），直接 `make` 会找不到源文件——按上面的命令手动编译更稳。
 
-## 编写初衷
+## 为什么写
 
 现代框架和求解器让算法变成了"黑盒调用"。但不少经典教材讲单纯形法时，直接给主元消去的步骤，跳过对偶变量**为什么长那样**、几何**为什么是这套**。
 
-这套讲义走的是"补断层"的路线：
-
-- **完整推导**：把主流教材里"显然""易证"的地方补出来；
-- **几何直观**：多面体、凸锥、极点刻画，先把形状看清，再写算法；
-- **不靠比喻**：定义只在"不得不用"时出现，宁可慢一点，也不拿类比糊过去。
+这套讲义走的是"补断层"的路线——具体规矩见上文的[宗旨](#宗旨)。
 
 ## 大纲
 
@@ -90,14 +98,18 @@ Notes/
 
 ---
 
-# Selected Notes on Optimization and Probability
+# Motivated Math
 
-> Two sets of lecture notes in progress: **linear programming / polyhedral geometry** (duality from Farkas' lemma up to the simplex method) and **probability** (conditional probability through Markov kernels).
+> A series of lecture notes rebuilt from "why it has to be this way" rather than from definitions.
 
-## Start here
+## Books
 
-- Linear optimization: [`LP/LP-main.pdf`](LP/LP-main.pdf)
-- Probability: [`prob-and-stats/csi-main.pdf`](prob-and-stats/csi-main.pdf)
+| Book | Entry | Status |
+|---|---|---|
+| **From Convex Cones to the Simplex Method** | [`LP/LP-main.pdf`](LP/LP-main.pdf) | Chapter 1 readable; more in progress |
+| **Conditional Probability and Kernels** | [`prob-and-stats/csi-main.pdf`](prob-and-stats/csi-main.pdf) | Early chapters readable; conditional probability being rewritten |
+
+**Cite as**: `Motivated Math — From Convex Cones to the Simplex Method, commit <hash>, LP/LP-main.pdf`
 
 ## Prerequisites
 

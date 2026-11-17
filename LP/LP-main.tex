@@ -42,7 +42,7 @@ Most linear programming lectures take the following introduction and definition 
 \end{equation*}
 This compact form expands component-wise to the familiar system of $m$ linear inequalities 
 \[ m_{i, 1} x_1 + m_{i, 2} x_2 + \dots + m_{i, n} x_n \leq b_i, \] 
-where $m_{i, j}$ is the $(i, j)$-th entry of $M$, and $b_j$ and $x_j$ are the entry on the $i$-th coordinate of $\bmb$ and $\bmx$, respectively, for $i \in \{1, 2, \dots, m\}$ and $j \in \{1, 2, \dots, n\}$. Many textbooks further assume $\bmx\geq\bm0$ and, by a seemingly symmetrical rule, introduce a vector $\bmy\in \rr^m$ of dual variables to define the dual problem as 
+where $m_{i, j}$ is the $(i, j)$-th entry of $M$, and $b_i$ and $x_i$ are the entry on the $i$-th coordinate of $\bmb$ and $\bmx$, respectively, for $i \in \{1, 2, \dots, m\}$ and $j \in \{1, 2, \dots, n\}$. Many textbooks further assume $\bmx\geq\bm0$ and, by a seemingly symmetrical rule, introduce a vector $\bmy\in \rr^m$ of dual variables to define the dual problem as 
 \begin{equation*}
 \begin{array}{rrl}
 \mathrm{min}  \quad & \inner{\bm y, \bm b}\\
@@ -54,7 +54,7 @@ The connection between these two problems is often justified {\em a posteriori} 
 \[ \inner{\bmc, \bmx} \leq \inner{M^\top\bmy, \bmx} = \inner{\bmy, M\bmx}\leq \inner{\bmy, \bmb}.\]
 This chain proves weak duality, and therefore every feasible dual solution gives an upper bound for the primal.
 
-However, there is a logic gap: the system of inequalities $M^\top\bmy \geq \bmc$ in the dual problem is introduced because the chain of inequalities holds. While this verifies the duality relationship, it does not explain where the dual variables come from, why the signs are what they are, or how to generalize the construction of other constraints. 
+However, there is a logical gap: the system of inequalities $M^\top\bmy \geq \bmc$ in the dual problem is introduced because the chain of inequalities holds. While this verifies the duality relationship, it does not explain where the dual variables come from, why the signs are what they are, or how to generalize the construction of other constraints. 
 
 In this booklet, we take a pedagogical route. With only a primal problem in linear optimization, we first aim to derive its dual from Farkas' Lemma. On this path, we discover geometric views of optimization from different angles, which leads to the Minkowski-Weyl Theorem and, then, the characterizations for ``vertices'' for linear optimization problems and feasible solutions from implied linear algebra from the constraint system. We set our first milestone as George Dantzig's simplex method, a staple of undergraduate courses that is frequently taught as a mere mechanical pivoting procedure, masking the rich geometric and theoretical machinery that actually powers it. 
 
