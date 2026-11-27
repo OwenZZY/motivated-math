@@ -21,8 +21,10 @@
 *.ilg
 build/
 
-# Compiled PDFs: build products. Remove this line if you want to track them.
+# Compiled PDFs: only the book PDFs are tracked.
 *.pdf
+!LP/LP-main.pdf
+!prob-and-stats/csi-main.pdf
 
 # macOS
 .DS_Store
