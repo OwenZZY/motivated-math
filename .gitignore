@@ -1,0 +1,29 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.fls
+*.fdb_latexmk
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.lof
+*.lot
+*.idx
+*.ind
+*.ilg
+build/
+
+# Compiled PDFs: build products. Remove this line if you want to track them.
+*.pdf
+
+# macOS
+.DS_Store
+._*
