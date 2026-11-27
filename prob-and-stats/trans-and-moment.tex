@@ -90,7 +90,7 @@ which gives that
 %We now consider the marginal cases of $F_{X, Y}$ given either of its inputs is taken to $\infty$. Consider the case that $(X, Y) \in (-\infty, x] \times \calY$ where $\calY = \rr$ is the outcome space of $Y$. We have that 
 %\[ \int_c^d\!\!\int_a^b  f_{X,Y} = \int_a^b\!\!\int_c^d f_{X,Y} = F_{X,Y}(b,d)-F_{X,Y}(a,d)-F_{X,Y}(b,c)+F_{X,Y}(a,c). \]
 
-\begin{corollary}
+\begin{corollary}\label{cor:density-multiplicity}
 Let $X$ and $Y$ be independent continuous random variables and $f_X$ and $f_Y$ be their probability density functions defined on $\rr$. The probability density function of the joint random variable over ${\cal X}\times {\cal Y}$ has that $f_{X, Y}(x, y) = f_X(x) f_Y(y)$. 
 \end{corollary}
 \begin{proof}
@@ -191,9 +191,10 @@ If we repeat the same experiment and record the final average over $n$ trials, w
 \end{itemize}
 
 Let $X$ be a random variable defined on $(\Omega, {\cal F}, \pp)$; its {\em expected value} or {\em expectation} is denoted by $\ee[X]$ and defined as follows. If $X$ is a discrete random variable and that $\{\omega\} \in \mathcal F$ for all $\omega\in\Omega$, then 
-\[ \ee[X] := \sum_{\omega \in \Omega} \omega \pp(X = \omega).\] 
+\[ \ee_\pp[X] := \sum_{\omega \in \Omega} \omega \pp(X = \omega).\] 
 If $X$ is continuous and $\pp(A) = \int_A f_X(x)~\dd x$, then
-\[ \ee[X] := \int_{\Omega} x f_X(x)~\dd x. \]
+\[ \ee_\pp[X] := \int_{\Omega} x f_X(x)~\dd x. \]
+If the context is clear, we will simply denote by $\ee = \ee_\pp$; i.e., in most cases, we will focus on one probability distribution for a random variable under a specific scope. 
 
 \begin{remark}
 Observe that, by definition and Section~\ref{calculus}, an expected value of a continuous random variable may not exist. For example, the Cauchy distribution has an undefined expectation. Yet, in most cases for learning probability theory and statistical applications, we only consider the case when $\ee[X]$ is defined (i.e., exists, in a calculus point of view). Later, we will consider a device, called the moment generating function, that is defined as the expectation of some transformation of a random variable, for which the expectation is more often undefined, since the integral $\int_{\rr} \e^{t x} f_X(x)~\dd x$ may diverge for $t\neq 0$ even when $\ee[X]$ is finite. We develop the moment generating function in Chapter~\ref{chapter:information}; the characteristic function, which always exists, is introduced below. 

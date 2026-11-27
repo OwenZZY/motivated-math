@@ -10,11 +10,12 @@ In this chapter, we start introducing practical contexts that are built on proba
 
 \section{Information Theory}
 
-The term {\em information} is a function that ranks the rareness of an event; defining it requires one axiom. 
+We consider a function that ranks the rareness of an event; defining it requires one axiom in the context of probability theory such that, for two events under a probability measure $\pp$, if $A$ happens more rarely than $B$ (i.e., $\pp(A) < \pp(B)$), then the ranking of $A$ is higher than the ranking of $B$.
+
 \begin{definition}
-An information is a function $I: D\to[0, \infty)$ satisfies that $D\subset (0, 1]$ and that, for $p, q\in D$ such that $p<q$, we have that $I(p) > I(q)$. 
+A function $I: D\to[0, \infty)$ is so-called a {\em rareness function} if it satisfies that $D\subset (0, 1]$ and that, for $p, q\in D$ such that $p<q$, we have that $I(p) > I(q)$. 
 \end{definition}
-A function $I(p) = 1-p$ is an entropy as a na\"ive example. One may read this as, for two events under a probability measure $\pp$, if $A$ happens more rarely than $B$, i.e., $\pp(A) < \pp(B)$, then the ``rareness'' of $A$ is higher than $B$, i.e., $I(\pp(A)) > I(\pp(B))$. In the context of coding theory and probability theory, we usually assume that $D = (0, 1]$ and that $I(1) = 0$ in the sense that, for an event that always happens, it is not rare at all. 
+A function $I(p) = 1-p$ is a rareness function as a na\"ive example. In the context of coding theory and probability theory, we usually assume that $D = (0, 1]$ and that $I(1) = 0$ in the sense that, for an event that always happens, it is not rare at all. 
 
 By monotonicity, we have that $I$ is an invertible function and, thus, the inverse $I^{-1}$ is a well-defined function. As such, consider its compositional form such that, for $p, q\in (0, 1]$, 
 \[ I(pq) = I\left( I^{-1}(I(p)) \cdot I^{-1}(I(q)) \right)  \] and we tentatively denote $F: [0, \infty)^2 \to [0, \infty)$ satisfies that, for $p, q\in(0, 1]$, 
@@ -24,44 +25,139 @@ By monotonicity, we have that $I$ is an invertible function and, thus, the inver
 The bivariate function for a compositional form $F$ of an information $I$ is commutative and associative, and 0 is the identity. 
 \end{lemma}
 That is, for $p, q, r \in (0, 1]$, we have that $F(I(p),I(q)) = I(pq) =I(qp) =F(I(q),I(p))$ and 
-\[  F(I(p), F(I(q),I(r))) = F(I(p), I(qr)) = I(pqr) =  F(I(pq), I(r)) = F(F(I(p), I(q)), I(r)); \]
+\[  F(I(p),~~ F(I(q),I(r))) = F(I(p), I(qr)) = I(pqr) =  F(I(pq), I(r)) = F(F(I(p), I(q)), ~~I(r)); \]
 if we further set $p = 1$, then $F(0, I(q)) = F(I(1), I(q)) = F(I(q), I(1)) = F(I(q), 0)$. 
 
 
-In coding theory and all subsequent fields of study, the most famous information perhaps is Shannon's self-information. We put their problem in a joint of coding and probability theory intuition. In a most intuitive setting, we consider a problem of ``guessing'' a number with an upper bound of $2^N$, where $N\in \nn$; you may verify your answer, but the answer you get will only be \texttt{yes} or  \texttt{no}. One may instantly get the hint that this decimal number has a binary representation using $N$ digits and, then, you can ask whether the $i$-th digit of the number is ``\texttt{1} or not'', which determines its $i$-th digit in the binary representation.
+In coding theory and all subsequent fields of study, the most famous rareness function perhaps is Shannon's self-information. We put their problem in a joint of coding and probability theory intuition. Consider a problem of ``guessing'' an integer number ranging from 1 to $2^N$, where $N\in \nn$; you may verify your answer, but the answer you get will only be \texttt{yes} or  \texttt{no}. One may instantly get the hint that this decimal number has a binary representation using $N$ digits and, then, you can ask whether ``the $i$-th digit of the number is \texttt{1}'' or not, which determines its $i$-th digit in the binary representation.
 
 This problem translates into a probability model in which, although you determine a digit when you receive an answer of \texttt{yes} or \texttt{no}, you may still query the probability that ``your first guess is correct.'' In such a scenario, note that each guess on a digit has a 50-50 chance of being true and each case is independent of the rest of the guesses: that is, we model such a guessing by a joint random variable $X = (X_1, X_2, \dots, X_N)$ where $X_1, X_2, \dots, X_N\sim \ber(1/2)$ is a list of independent and identically distributed Bernoulli random variables. 
 
-\begin{proposition} (grouping of independent digits). 
-Disjoint partitions of independent digits-guessing are independent between partitions. In particular, given a digit-guessing observation partitioned into $m$ partites each with cardinality $k_1, k_2, \dots, k_n$, so that $N=k_1+k_2\cdots+k_m$, gives joint probability $2^{-N}=\prod_{i=1}^N 2^{-k_j}$.
+\begin{proposition}[Grouping of independent digits]
+Disjoint blocks of independent digit-guessing outcomes are mutually independent. In particular, partitioning $N$ digit-guessing observations into $m$ disjoint blocks of cardinalities $k_1, k_2, \dots, k_m$ with $N = k_1 + k_2 + \dots + k_m$ yields the joint probability
+\[
+2^{-N} = \prod_{j=1}^m 2^{-k_j}.
+\]
 \end{proposition}
 
-By the associativity and commutativity of $F$ and the independence of $X=(X_1, X_2\dots, X_N)$, the information $I(\pp(X=\bmx))$ of the full observation is unchanged by the order (or reordering) of guessing the digits; hence, any ``binary tree of merges'' of the disjoint groups evaluates to $I(2^{-N})$. For example, when $N=3$, we write $p_i$ indicating the probability that $X_i$ meets the correct observation, we have 
+By the associativity and commutativity of $F$ and the independence of $X=(X_1, X_2\dots, X_N)$, the rareness $I(\pp(X=\bmx))$ of the full observation is unchanged by the order (or reordering) of guessing the digits; hence, any ``binary tree of merges'' of the disjoint groups evaluates to $I(2^{-N})$. For example, when $N=3$, we write $p_i$ indicating the probability that $X_i$ meets the correct observation, we have 
 \[\begin{split}
-I(p_1p_2p_3) & = F(I(p_1), I(p_2p_3)) = F(I(p_1),\quad F(I(p_2), I(p_3)))\\
-& = F(I(p_2), I(p_1p_3)) = F(I(p_2),\quad F(I(p_1), I(p_3)))\\
-& = F(I(p_3), I(p_1p_2)) = F(I(p_3),\quad F(I(p_1), I(p_2)))\\
+I(p_1p_2p_3) & = F(I(p_1), I(p_2p_3)) \qquad = F(I(p_1),\quad F(I(p_2), I(p_3)))\\
+& = F(I(p_2), I(p_1p_3))  \qquad = F(I(p_2),\quad F(I(p_1), I(p_3)))\\
+& = F(I(p_3), I(p_1p_2))  \qquad = F(I(p_3),\quad F(I(p_1), I(p_2)))\\
  \end{split}\]
-The motivation is rather clear: each correct guess independently contributes a bit to the rareness and they ``accumulate.'' What operator $F$ should we define that simultaneously satisfies Lemma~\ref{lemma:info-is-com-and-ass} and the accumulation property? 
-\begin{definition}[Shannon's Self-information]
-An information $I$ is called a {\em Shannon's self-information} or {\em surprisal} if  $I$ is continuous over $(0, 1]$ and satisfies that $I(pq) = I(p) + I(q)$ for all $p, q\in(0, 1]$. 
+Shannon's principle is to consider an ``additive property'' to the rareness, so that correct guess independently contributes a bit to the rareness and they ``accumulate.'' Naturanlly, setting $F$ to be simply as the real number addition defines a rareness function and simultaneously satisfies Lemma~\ref{lemma:info-is-com-and-ass} and the accumulation property. 
+
+\begin{definition}[Surprisal, Shannon1948]
+An rareness function $I$ is called a {\em Shannon's self-information} or {\em surprisal} if  $I$ is continuous over $(0, 1]$ and satisfies that $I(pq) = I(p) + I(q)$ for all $p, q\in(0, 1]$. 
 \end{definition}
 
-An immediate definition of Shannon's self-information is that $I(1^2) = I(1) + I(1)$ implies $I(1) = 0$. This converges to the conventional ``independent events are turned into additivity'' narrative arc. By definition alone, Shannon's self-information seems arbitrary as it defines a function implicitly; the following theorem shows that surprisal is unique up to a scalar. 
+Indeed, a surprisal immediately satifies that $I(1^2) = I(1) + I(1)$ implies $I(1) = 0$. This converges to the conventional ``independent events are turned into additivity'' narrative arc. By definition alone, Shannon's self-information seems arbitrary as it defines a function implicitly; the following theorem shows that surprisal is unique up to a scalar. 
 
-\begin{theorem}
-Let $I$ be Shannon's self-information; we have that $I(p) = -c\ln(p)$ for some $c\in\rr_+$. 
-The normalizing term $c$ is the choice of unit such that, if $I(p_0)=1$ for some $p_0\in(0,1]$, then $c=1/\ln(1/p_0)$. 
+\begin{proposition}
+If $I$ is a surprisal, then there is a constant $c \in \rr_+$ so that $I$ is in the form of 
+\[ I(p) = -c \ln(p) \]
+for $p \in (0, 1].$ The scale factor $c$ fixes the unit of measurement such that, if $I(p_0) = 1$ for a reference probability $p_0 \in (0, 1)$, then $c = 1 / \ln(1/p_0)$.  \hfill\qedsymbol 
+\end{proposition}
+
+We remark that an alternative way of writing Shannon's surprisal is to absorb the coefficient $c$ into the base, where \[ -c\ln p = -\log_b p \] where $b = \e^{1/c}$ or, equivalently, $b = 1/p_0$ where $p_0$ satisfies that $I(p_0) = 1$. For the rest of the context, we mean a surprisal specifically as $I(p)=-\ln p$ for $p\in(0,1]$; that is, we choose $c=1$, with normalizing reference $p_0=1/\e$ so that $I(p_0)=1$.
+
+Let $X\sim (\Omega, \calF, \pp)$ be a random variable defined over a probability space and $\nu$ be its reference measure. Shannon's surprisal applies to discrete random variables immediately, as $I(\pp(X\in\{x\}))$ has a clear definition for every element $x\in \Omega$ and {\em Shannon's entropy} is naturally defined as, write $p_X(x) = \pp(X\in\{x\})$ for the probability mass function, 
+\[H(\pp) = \sum_{x\in \Omega} -  p_X(x)\ln(p_X(x)  = \ee_\pp[I(X)]. \] 
+
+In contrast, it would be awkward to apply Shannon's entropy to a continuous random variable, as $\pp(X\in\{x\}) = 0$ for every singleton event. In the same vein as extending conditional probability by Markov kernels, consider the pointwise surprisal ${I}_{\pp,\nu}:= -\ln\circ f:\Omega\to \rr$ where $f = \dd\pp/\dd\nu$ is the density with respect to the reference measure so the entropy has a unified definition. 
+
+\begin{definition}[$\nu$-Entropy]
+Let $X\sim (\Omega, \calF, \pp)$ be a random variable with a reference measure $\nu$, the {\em $\nu$-entropy} of the measure $\pp$ is 
+\[ H_{\nu}(\pp) := \ee_\pp[I_{\pp,\nu}(X)] 
+= \int_\Omega -\ln\left(\frac{\dd\pp}{\dd\nu}\right)~\dd\pp 
+= - \int_\Omega f_X(x)\ln\left( f_X(x) \right) ~\nu(\dd x) \]
+where $f_X = \dd\pp/\dd\nu$. 
+\end{definition}
+
+Note that a $\nu$-entropy aligns with Shannon's entropy as, if $\nu$ is the counting measure, then $\pp(X\in\{x\}) = (\dd\pp/ \dd\nu)(x)$. Usually, we omit the ``$\nu$-'' suffix if it is irrelevant or is clear from the context. In the same vein as ``measuring the rareness'', Kullback and Leibler (1951) introduced an entropy under the following assumption: suppose outcomes are generated by an unknown true distribution $\pp$ representing \emph{reality} (with density $f = \dd\pp/\dd\nu$), while an observer, such as a neural network, approximates reality with a learned model distribution $\bqq$ (with density $g = \dd\bqq/\dd\nu$), assuming $\pp \ll \bqq$.
+
+At any realized outcome $x \in \Omega$, we now have two competing measurements of rareness with their conventional notation: 
+\begin{itemize}
+    \item $I_{\pp,\nu}(x) = (-\ln \circ f)(x)$, the \emph{true surprisal} dictated by reality;
+    \item $I_{\bqq,\nu}(x) = (-\ln \circ g)(x)$, the \emph{predicted surprisal} assigned by the neural network.
+\end{itemize}
+Whenever the neural network underestimates the likelihood of an event that reality actually produces ($g(x) < f(x)$), the network experiences more shock than reality warrants. Subtracting the true rareness from the network's perceived (currently learned) rareness isolates this \emph{excess surprisal} at $x$:
+\[  I_{\bqq,\nu}(x) - I_{\pp,\nu}(x) = (-\ln \circ g)(x) - (-\ln \circ f)(x) = \ln\left(\frac{f(x)}{g(x)}\right).  \]
+Averaging this pointwise discrepancy with respect to reality $\pp$ defines the \emph{relative entropy}, or \emph{Kullback--Leibler (KL) divergence}, from $\bqq$ to $\pp$ is denoted and defined as
+\[ \kl \bpp\bqq :=\ee_\pp\!\left[ \ln\left(\frac{\dd\pp}{\dd\bqq}\right) \right]=  \int_\Omega f(x)\ln\left(\frac{f(x)}{g(x)}\right)~\nu(\dd x). \]
+In machine learning, this explains why neural networks are trained via cross-entropy minimization: reality's entropy $H_\nu(\pp) = \ee_\pp[(-\ln \circ f)(X)]$ does not depend on the parameters in a neural network. Minimizing the expected excess surprise $\kl\bpp\bqq$ is equivalent to minimizing the {\em cross-entropy} of $\bqq$ from $\bpp$, $H_\nu(\pp, \bqq) = \ee_\pp[(-\ln \circ g)(X)]$, defined as in the following, which literally describes the goal of training the network so that it is no longer surprised by reality.
+
+\begin{theorem}[Cross-Entropy]
+Given a random variable $X$ sampling from $(\Omega, \calF)$ with two hypothesis $X\sim \pp$ and $X\sim \bqq$, where we assume $\pp \ll \bqq$; we have that 
+\[ \kl\bpp\bqq = \ee_\pp[I_{\bqq,\nu}(X) - I_{\pp,\nu}(X)].  \] 
+The expectation is also denoted by $H_\nu(\pp, \bqq) := \ee_\pp[I_{\bqq,\nu}(X)]$. 
 \end{theorem}
 
-In the following, we define Shannon's self-information specifically as
-$I(p)=-\ln p$ for $p\in(0,1]$; that is, we choose $c=1$ (nats), with
-normalizing reference $p_0=1/\e$ so that $I(p_0)=1$.
 
-\begin{remark}
-An alternative way of writing Shannon's self-information is to absorb the coefficient $c$ into the base where 
-\[ -c\ln p = -\log_b p \]
-where $b = \e^{1/c}$ or, equivalently, $b = 1/p_0$ where $p_0$ satisfies that $I(p_0) = 1$. 
+
+%\[ H_{\nu}(\pp, \bqq) := \ee_\pp[ I_{\bqq,\nu}(X)] = \int_\Omega -\ln\left(\frac{\dd\bqq}{\dd\nu}\right)~\dd\pp = - \int_\Omega f_X(x)\ln\left( g_X(x) \right) ~\nu(\dd x) \] 
+% Let $f_X = \dd\pp/\dd\nu$ and $g_X = \dd\bqq/\dd\nu$; 
+
+%
+%\begin{definition}[Relative Entropy, Kullback–Leibler 1951]
+%Given two probability measures $\pp$ and $\bqq$ over the same measurable spaces $(\Omega, \calF)$ with the reference measure $\nu$; the {\em relative entropy} or, also known as, the {\em Kullback-Leibler (KL) divergence} is denoted and defined by 
+%\[ \kl \bpp\bqq := H_\nu(\bpp, \bqq) - H_\nu(\pp) = \ee_\pp\left[\ln\left( \frac{\dd\pp}{\dd\bqq} \right) \right] \]
+%
+%\end{definition}
+%
+%\begin{remark}[surprise, excess surprise, and the reference measure]
+%Fix the reference measure $\nu$ and write $f = \dd\pp/\dd\nu$, $g = \dd\bqq/\dd\nu$. The two informations in play answer two different questions about the same outcome $x$: $I_{\pp,\nu}(x) = -\ln f(x)$ is how rare $x$ is \emph{under the truth}, whereas $I_{\bqq,\nu}(x) = -\ln g(x)$ is how rare $x$ is \emph{under the model}. Their difference
+%\[ I_{\bqq,\nu}(x) - I_{\pp,\nu}(x) = -\ln\left(g(x)\right) + \ln\left(f(x)\right)= \ln\frac{\dd\pp}{\dd\bqq}(x) \]
+%is therefore the surprise that the model reports but the truth does not, i.e.\ the
+%\emph{excess surprise} of the model at $x$. Taking its expectation under $\pp$ recovers
+%relative entropy,
+%\[
+%\kl \bpp\bqq
+%= \ee_\pp\!\left[ I_{\bqq,\nu}(X) - I_{\pp,\nu}(X) \right]
+%= \ee_\pp\!\left[ \ln \frac{\dd\pp}{\dd\bqq}(X) \right],
+%\]
+%so the three quantities of this chapter are one object read at three scales:
+%$I_{\cdot,\nu}$ is the atom, its excess $I_{\bqq,\nu}-I_{\pp,\nu}$ integrated under $\pp$ is
+%the divergence, and its expectation under $\pp$ alone,
+%$H_\nu(\pp) = \ee_\pp[I_{\pp,\nu}(X)]$, is the entropy. In the same reading, the
+%cross-entropy is the expectation of the \emph{model's} information under the truth,
+%$H_\nu(\pp,\bqq) = \ee_\pp[I_{\bqq,\nu}(X)]$, and the identity
+%$H_\nu(\pp,\bqq) = H_\nu(\pp) + \kl\bpp\bqq$ is nothing but the linearity of expectation
+%applied to $I_{\bqq,\nu} = I_{\pp,\nu} + (I_{\bqq,\nu} - I_{\pp,\nu})$.
+%Finally, the entropy is the degenerate case in which the model is the reference measure
+%itself: with $\bqq = \nu$ (formally, $g\equiv 1$ on $\operatorname{supp}\pp$) the excess
+%vanishes and $\kl \bpp\nu = H_\nu(\pp)$; this is why $H_\nu$ carries the subscript $\nu$
+%and why it is \emph{not} invariant under a change of reference, unlike $\kl\bpp\bqq$.
+%\end{remark} 
+
+\subsection{Jensen's Inequality}
+
+Through out the section, we say $\varphi:(a,b)\to \rr$ is a convex function over the interval $(a, b)$, meaning that $\varphi( (1-t) x + ty) \leq (1-t) \varphi(x) + t \varphi(y)$. 
+
+%\begin{lemma}
+%Every convex function $\varphi$ is continuous. \hfill \qedsymbol
+%\end{lemma}
+
+\begin{proposition}
+Let $(\Omega, \calF, \pp)$ be a probability space and $\mu$ be the reference measure. Let $\varphi$ be a convex function; we have that  
+\end{proposition}
+
+
+\begin{remark}[A single object at three scales and reference invariance]
+The three functionals above are one quantity read at three levels of aggregation: $I_{\cdot, \nu}$ is the pointwise atom, the expected excess surprise $\ee_\pp[I_{\bqq, \nu}(X) - I_{\pp, \nu}(X)]$ is the KL divergence $\kl\bpp\bqq$, and the expected true surprise $\ee_\pp[I_{\pp, \nu}(X)]$ is the $\nu$-entropy $H_\nu(\pp)$. By linearity of expectation applied to $I_{\bqq, \nu} = I_{\pp, \nu} + (I_{\bqq, \nu} - I_{\pp, \nu})$, we immediately obtain the fundamental decomposition
+\[
+H_\nu(\pp, \bqq) = H_\nu(\pp) + \kl\bpp\bqq.
+\]
+Notice also how the two terms behave under a change of reference measure from $\nu$ to $\tilde{\nu}$:
+\begin{enumerate}
+    \item Because the Radon--Nikodym derivative $\dd\pp/\dd\bqq = (\dd\pp/\dd\nu)/(\dd\bqq/\dd\nu)$ cancels the reference measure, $\kl\bpp\bqq$ is completely independent of $\nu$ (and invariant under smooth coordinate transformations).
+    \item By contrast, $H_\nu(\pp)$ carries the subscript $\nu$ because it implicitly benchmarks $\pp$ against $\nu$ itself: setting $\bqq = \nu$ formally (so that $g \equiv 1$ on $\operatorname{supp}\pp$) makes the model surprise $I_{\nu, \nu} = -\ln 1 = 0$ vanish, leaving an excess surprise of $-I_{\pp, \nu}$ and yielding
+    \[
+    \kl\bpp\nu = -H_\nu(\pp).
+    \]
+    Thus, $\nu$-entropy is simply the negative KL divergence of $\pp$ relative to the background measure $\nu$.
+\end{enumerate}
 \end{remark}
 
 \section{Generating Functions}
@@ -122,25 +218,25 @@ In Theorem~\ref{thm:multi-convo}, we have showed that, for independent random va
 for $t \in \bigcap_{i=1}^n D_{X_i}$; if  the list of random variables is identically distributed, then
 $\varphi_{S_n}(t) = {\varphi_{X_1}(t)}^n.$
 
-Here we make an assertion: $\log$ is good, and addition is better than multiplication. 
+Here we make an assertion: $\ln$ is good, and addition is better than multiplication. 
 
 \begin{remark}
-In the following, many logarithms will appear seemingly from nowhere; however, we will not fully explore their natural emergence, as the narrative arc will then detour into information theory, explaining terms that will never appear twice. Conclusively, there are a few advantages in applying $\log$ in the terms. 
+In the following, many logarithms will appear seemingly from nowhere; however, we will not fully explore their natural emergence, as the narrative arc will then detour into information theory, explaining terms that will never appear twice. Conclusively, there are a few advantages in applying $\ln$ in the terms. 
 \begin{itemize}[noitemsep]
-\item In information theoreym they call a function $I$ ``surprise'' if $I(pq) = I(p) + I(q)$, and it unique up to a scalar that $I = \log$. 
-\item The logorithm function is ``order preserving'' such that, $x < y$ implies that $\log(x)<\log(y)$; further, as the derivative of $\log(x)$ is $1/x$, the logorithm ``scales'' down the value so that it ``clusters'' data by their magnitude.
-\item Applying the logarithm also has a computational advantage that, by $\log(xy) = \log(x) + \log(y)$, many multiplications can be turned into additions, which is much cheaper from a computational perspective. 
+\item In information theoreym they call a function $I$ ``surprise'' if $I(pq) = I(p) + I(q)$, and it unique up to a scalar that $I = \ln$. 
+\item The logorithm function is ``order preserving'' such that, $x < y$ implies that $\ln(x)<\ln(y)$; further, as the derivative of $\ln(x)$ is $1/x$, the logorithm ``scales'' down the value so that it ``clusters'' data by their magnitude.
+\item Applying the logarithm also has a computational advantage that, by $\ln(xy) = \ln(x) + \ln(y)$, many multiplications can be turned into additions, which is much cheaper from a computational perspective. 
 \end{itemize}
 \end{remark}
 
 Given a moment generating function $M_X$, the {\em cumulant generating function} is denoted and defined by 
-\[ \kappa_X(t) := \log M_X(t). \] 
+\[ \kappa_X(t) := \ln M_X(t). \] 
 As we mentioned that, for $S_n = X_1 + X_2 + \dots + X_n$ gives $ M_{S_n}(t) = \prod_{i=1}^n M_{X_i}(t),$ we have that 
-\[ \kappa_{S_n}(t) = \log \left( \prod_{i=1}^n M_{X_i}(t) \right) = \sum_{i=1}^n \log M_{X_i}(t) = \sum_{i=1}^n \kappa_{X_i}(t).  \]
+\[ \kappa_{S_n}(t) = \ln \left( \prod_{i=1}^n M_{X_i}(t) \right) = \sum_{i=1}^n \ln M_{X_i}(t) = \sum_{i=1}^n \kappa_{X_i}(t).  \]
 
 
 \begin{remark}[Why the MGF appears here]
-Write $K_X(t)=\log M_X(t)$ for the {\em cumulant generating function}. The bridge to the rest of this chapter is the following. For a distribution with density $p$, the surprise $S=-\log p(X)$ has entropy as its first cumulant,
+Write $K_X(t)=\ln M_X(t)$ for the {\em cumulant generating function}. The bridge to the rest of this chapter is the following. For a distribution with density $p$, the surprise $S=-\ln p(X)$ has entropy as its first cumulant,
 \[ H(p)=\ee[S]=K_S'(0), \]
 and the relative entropy is a cumulant derivative, hence a rate function. This is why the MGF and its logarithm appear here rather than in the earlier chapters: the characteristic function is oscillatory and drives the central limit theorem, while the MGF/CGF is convex and drives exponential rates and entropy.
 \end{remark}
