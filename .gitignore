@@ -26,6 +26,9 @@ build/
 !LP/LP-main.pdf
 !prob-and-stats/csi-main.pdf
 
+# Working backups of retired chapters, not part of the book.
+backups/
+
 # macOS
 .DS_Store
 ._*

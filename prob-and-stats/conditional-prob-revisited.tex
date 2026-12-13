@@ -1,12 +1,12 @@
 % !TEX root = ./csi-main.tex
 
-\chapter{Conditional Probability Revisited}
+\chapter{Conditional Probability Revisited}\label{chapter:markov-kernel}
 
 In this chapter, we consider a scenario where we have sampled a lot of data from some machine with a probability distribution whose controlling parameter we are unable to extract. Under this scenario, we may continue to extract information that is useful for us. 
 
 In this section, we proceed to tackle this idea. The probability space directly modeling the observations may not be directly available. A workaround is to consider whether we may predict an output given a set of observed data points without knowing or computing the distribution of the data or distributions of parameters. 
 
-Suppose that we do not yet know astronomy, and whether the sun rises tomorrow in the east remains random to us. We are given the record of the sunrise over the past $n$ days, where 1 indicates the sun rises from the east and 0 otherwise. Our task is to predict tomorrow's, day $(n+1)$-th day's sunrise with the assumption that every day's sunrise following an independent and identical distribution; we assume $n$ under this problem. 
+Suppose that we do not yet know astronomy, and whether the sun rises tomorrow in the east remains random to us. We are given the record of the sunrise over the past $n$ days, where 1 indicates the sun rises from the east and 0 otherwise. Our task is to predict tomorrow's (the $(n+1)$-th day's) sunrise, assuming that each day's sunrise follows an independent and identically distributed distribution; we assume $n$ under this problem. 
 
 We consider the overall model where, for $m\in\nn$, 
 \[ \Big(\{ 0, 1 \}^{m}, \qquad  \calP\left(\{ 0, 1 \}^{m}\right), \qquad \pp_{\theta}\Big), \]
@@ -28,11 +28,7 @@ equivalently, we denote the pushforward measure $\pp_\theta\circ X_i^{-1} = \pp_
 Since $X_i$ are identically distributed, we write with only $\pp_{\theta, 1}$. 
 For $k\in \{1,2,\dots, m\}$, we define the joint random variable $X_{1: k} := (X_1, X_2, \dots, X_i)$ and, for any $\bmx = (x_1, x_2, \dots, x_{k}) \in \{0, 1\}^{k}$, the definition 
 \[ \pp_\theta(X_{1:k} = \bmx) = \prod_{i = 1}^{k} \pp_{\theta}\left(X_{i} = x_i\right) = \prod_{i = 1}^{k} \pp_{\theta, 1}(\{x_i\}) \]  
-follows by the independence. Meanwhile, we may define  and by independence, the measure $\pp_\theta\circ {X_{1: k}}^{-1}$ is precisely the marginal of $\pp_{\theta}$ over $(\{0,1\}^k, \calP(\{0,1\}^k))$. 
-
-%As a side note, Proposition~\ref{prop:kolmogrov-extension} (the Kolmogrov extension theorem) so that the more general case, with an outcome space $\{0, 1\}^\infty$, consists of all infinite binary sequences, has an unique measure so that coinicde their measure when restricting to every finite number of observations. 
-
-%Since we assume the independence of $X_{i}$, the extension theorem applies. The joint random variable $X = (X_{1}, X_{2}, \dots)$ essentially the identity map over $\{0, 1\}^\infty$ and, we may define $X_{1:n} := (X_{1}, X_{2}, \dots, X_n)$ for any $n$. By the extension theorem then, $\bmx = (x_i)_{i \in \{1, 2, \dots, n\}} \in \{0, 1\}^n$ we have that 
+follows by the independence. By independence, the measure $\pp_\theta\circ {X_{1: k}}^{-1}$ is precisely the marginal of $\pp_{\theta}$ over $(\{0,1\}^k, \calP(\{0,1\}^k))$. 
 
 
 Now, a subtle assumption here is that we assumed $\theta$ is fixed; from a Bayesian statistics perspective, or, say, with inductive reasoning, $\theta$ rather varies according to some probability space. In particular, we extend the problem so that $\theta$ is some outcome from a random variable $\Theta$ with its probability distribution $\pi$, so that $\pp_\theta = \pp(\cdot \mid \Theta = \theta)$. It is a quite natural formulation; however, we would instantly encounter a tricky scenario: given the definition that we have now for conditional probability,  
@@ -42,7 +38,7 @@ is undefined if $\Theta$ is a continuous random variable; that is, the probabili
 %\paragraph{What we have established so far.}
 %\begin{enumerate}
 %\item the observation model: i.i.d.\ Bernoulli coordinates $X_i$ on
-%      $(\{0,1\}^\infty,\calF_D,\pp_\theta)$;
+%      $(\{0,1\}^\infty,\calF_{\calD},\pp_\theta)$;
 %\item the joint law on a finite block $\bmx$:
 %      $\pp_\theta(\{\bmx\})=\prod_{i}\pp_\theta(X_i=x_i)$;
 %\item the obstruction: when $\Theta$ is continuous the ratio defining
@@ -51,11 +47,11 @@ is undefined if $\Theta$ is a continuous random variable; that is, the probabili
 
 \section{Markov Kernels}
 
-In order to tackle the sunrise problem, we need to take a step back and reconsider the definition of joint probability spaces; consider the joint probability space $(T\times \calD, \calF_T\otimes \calF_D, \pp)$ {\bf defined} by a ``prior space'' and a family of probability spaces
- \[ (T,  \calF_T,  \pi) \qquad\text{and}\qquad \Big\{(\calD, \calF_D, \pp_\theta): \quad \theta\in T\Big\} \]
+In order to tackle the sunrise problem, we need to take a step back and reconsider the definition of joint probability spaces; consider the joint probability space $(T\times \calD, \calF_T\otimes \calF_{\calD}, \pp)$ {\bf defined} by a ``prior space'' and a family of probability spaces
+ \[ (T,  \calF_T,  \pi) \qquad\text{and}\qquad \Big\{(\calD, \calF_{\calD}, \pp_\theta): \quad \theta\in T\Big\} \]
 satisfying $\pp(\cdot \times \calD) = \pi$. With the setting in the sunrise problem, we usually refer to $(T, \calF_T)$ as the parameter space, with $\pi$ as the {\em prior measure} and $\calD$ as the data space. 
 
-In this setting, we need a few more terms to describe the probabilistic universe. First, fix an event (dataset) $A \in \calF_D$ and define the {\em unnormalized posterior measure} $Q_A$, which a is measure for $(T, \calF_T)$ such that, for each $S\in \calF_T$, 
+In this setting, we need a few more terms to describe the probabilistic universe. First, fix an event (dataset) $A \in \calF_{\calD}$ and define the {\em unnormalized posterior measure} $Q_A$, which is a measure for $(T, \calF_T)$ such that, for each $S\in \calF_T$, 
  \[ Q_A(S) := \pp(S \times A). \]
  Consider the marginal case that, if  $\pp( S \times \calD) = 0$ for some $S\subset T$, then $Q_A(S) = \pp(S\times A) = 0$, which gives the absolute continuity $Q_A \ll \pi$; the unique (up to $\pi$-null sets) RN-derivative produces a density function such that 
 \[  Q_A(S) = \int_S L_A ~\dd\pi = \int_S L_A(\theta) ~\pi (\dd \theta); \quad\text{ or say, } L_A = \frac{\dd Q_A}{\dd\pi}, \]
@@ -63,10 +59,10 @@ which is usually referred to as the {\em likelihood} $L_A(\theta)$ of a $\theta$
 
 
 \begin{lemma}
-The likelihood is countably additive; that is, given disjoint $A, B\in\calF_D$, we have $L_{A\cup B} = L_A + L_B$~$\pi$-almost everywhere. 
+The likelihood is countably additive; that is, given disjoint $A, B\in\calF_{\calD}$, we have $L_{A\cup B} = L_A + L_B$~$\pi$-almost everywhere. 
 \end{lemma}
 \begin{proof}
-This follows from the definition that $Q_A$ and $Q_B$ are measures such that, given $S\in\calF_T$ and disjoint $A, B\in\calF_D$, we have 
+This follows from the definition that $Q_A$ and $Q_B$ are measures such that, given $S\in\calF_T$ and disjoint $A, B\in\calF_{\calD}$, we have 
 \[ Q_A(S) + Q_B(S) = \pp(S\times A ) + \pp(S\times B) = \pp(S\times(A\cup B)) = Q_{A\cup B}(S); \]
 This equality gives the following equalities 
 \[ \int_S L_{A\cup B}~\dd\pi = \int_S L_A~\dd\pi + \int_S L_B~\dd\pi = \int_S L_A + L_B~\dd\pi. \]
@@ -74,44 +70,42 @@ By the uniqueness of the RN-derivative up to uniqueness, we have $L_{A\cup B} = 
 \end{proof}
 
 A highly associated measure is the {\em normalized posterior measure}; as we fixed an event $A$ as our universe, it is then natural to consider only the universe associated with $A$, and normalize $Q_A$ by $\pp(T \times A)$: 
-\[ \pi_A(S) :=  \frac{Q_A(S)}{Q_A(T)}  \qquad \text{and, consequentlty}\qquad \frac{\dd\pi_A}{\dd\pi}(\theta) = \frac{L_A(\theta)}{Q_A(T)}\] 
-since $Q_A(T)$ is independent of $S$ and can be treated as a constant. 
+\[ \pi_A(S) :=  \frac{Q_A(S)}{Q_A(T)}  \qquad \text{and, consequently}\qquad \frac{\dd\pi_A}{\dd\pi}(\theta) = \frac{L_A(\theta)}{Q_A(T)}\] 
+since $Q_A(T)$ is independent of $S$ and can be treated as a constant. In the following, we state a relatively complete result to connect the dots and build a bridge to the next step. 
 
 
 
-\begin{remark}[Why a kernel is not a likelihood] Fix an event $A$. The
-Radon--Nikodym derivative $L_A$ is determined only up to a $\pi$-null set: any two versions agree $\pi$-almost everywhere, and nothing in the construction selects one of them. We write $L_A$ for a chosen version, and every statement about it is understood $\pi$-almost everywhere. 
+%\begin{remark}[A likelihood is not a kernel]
+%Note that the existence of a likelihood $L_A$ is given by the RN-derivative and, in particular, the RN-Theorem gives a class of equivalent functions up to a $\pi$-null set. The theorem does not specify any function, therefore, by specifying $K(\theta, S)$, 
+%\end{remark}
 
-For a fixed event $A$, choosing a version of $L_A$ is harmless since every integral that uses $L_A$ gives the same answer. It becomes a problem once $A$ varies. The additivity lemma gives, for disjoint events $A$ and $B$, $L_{A\cup B}=L_A+L_B$ only off a null set, and that null set may depend on the pair $(A, B)$; choosing a version of $L_A$ separately for each $A$ therefore need not produce a family that is countably additive in $A$ at a fixed $\theta$. In particular, writing $K(\theta, A):=L_A(\theta)$ amounts to choosing a version independently for each $A$, and nothing forces the resulting bivariate map to be a kernel. 
+% Fix an event $A$. The
+%Radon--Nikodym derivative $L_A$ is determined only up to a $\pi$-null set: any two versions agree $\pi$-almost everywhere, and nothing in the construction selects one of them. We write $L_A$ for a chosen version, and every statement about it is understood $\pi$-almost everywhere. 
+%
+%For a fixed event $A$, choosing a version of $L_A$ is harmless since every integral that uses $L_A$ gives the same answer. It becomes a problem once $A$ varies. The additivity lemma gives, for disjoint events $A$ and $B$, $L_{A\cup B}=L_A+L_B$ only off a null set, and that null set may depend on the pair $(A, B)$; choosing a version of $L_A$ separately for each $A$ therefore need not produce a family that is countably additive in $A$ at a fixed $\theta$. In particular, writing $K(\theta, A):=L_A(\theta)$ amounts to choosing a version independently for each $A$, and nothing forces the resulting bivariate map to be a kernel. 
+%
+%The disintegration theorem below is precisely the statement that a coherent choice exists: a kernel $K$ whose sections $K(\theta,\cdot)$ are probability measures for every $\theta$, and which agrees with $L_A$ $\pi$-almost everywhere for each $A$. The two conditions in the definition are what such a choice must deliver: a probability measure as a function of $A$, so that $K(\theta,\cdot)$ can serve as a conditional distribution; and measurability in $\theta$, so that the integral over $S$ is defined. Uniqueness holds only up to a $\pi$-null set, which is the best possible, since $L_A$ itself is determined only up to such a set.
 
-The disintegration theorem below is precisely the statement that a coherent choice exists: a kernel $K$ whose sections $K(\theta,\cdot)$ are probability measures for every $\theta$, and which agrees with $L_A$ $\pi$-almost everywhere for each $A$. The two conditions in the definition are what such a choice must deliver: a probability measure as a function of $A$, so that $K(\theta,\cdot)$ can serve as a conditional distribution; and measurability in $\theta$, so that the integral over $S$ is defined. Uniqueness holds only up to a $\pi$-null set, which is the best possible, since $L_A$ itself is determined only up to such a set.
-\end{remark}
-%Especially, the absolute continuity is 
-%Note that the existence of the Markov kernel here relies on the absolute continuity of the joint measure with respect to the prior. In the most general case (where densities may not exist), the Disintegration Theorem still guarantees the existence of a regular conditional probability, provided the spaces are standard Borel.
 
-%Meanwhile, since $L_A = \dd Q_A /\dd\pi $ is unique, we may then extend it to a bivariate function $K$ over $T \times \calF_D$ so that $K(\theta, A):= L_A(\theta)$. 
-
-In the following, we state a relatively complete result to connect the dots and build a bridge to the next step. 
 
 \begin{definition}[Markov Kernel, probability theory specified]
-Let $(T, \calF_T)$ and $(\calD, \calF_D)$ be two standard Borel spaces. A {\em Markov kernel} (sometimes said to be {\em from $T$ to $\calF_D$}) is a bivariate mapping  
-\[ K: T \times \calF_D \to [0, 1] \] 
-so that, for a dataset $A \in  \calF_D$ and for each parameter $\theta \in T$, we have that $K(\theta, \cdot)$ is a probability measure and $ K(\cdot, A) $ is a measurable function. 
+Let $(T, \calF_T)$ and $(\calD, \calF_{\calD})$ be two standard Borel spaces. A {\em Markov kernel} (sometimes said to be {\em from $T$ to $\calF_{\calD}$}) is a bivariate mapping  
+\[ K: T \times \calF_{\calD} \to [0, 1] \] 
+so that, for a dataset $A \in  \calF_{\calD}$ and for each parameter $\theta \in T$, we have that $K(\theta, \cdot)$ is a probability measure and $ K(\cdot, A) $ is a $\calF_T$-measurable function. 
 \end{definition}
 
-A {\em standard Borel space} is a measurable space that is ``nice'': we do not define this term since it is very distracting from our context; in our context, think of nice measurable spaces as power sets of countable sets, or Borel $\sigma$-algebras of $\rr$ (or any of its Borel subsets, such as \(\mathbb{R}_+\), intervals, and countable collections of intervals). Yet, briefly remark: all the measure-theoretic hypotheses in the following theorems, such as Borel or measurable, are stated merely for mathematical rigor and rarely are violated when we practically apply data and observation to models; the only violation is when we apply deliberately pathological $\sigma$-algebras. 
+A {\em standard Borel space} is a measurable space that is ``nice'': we do not define this term since it is very distracting from our context; in our context, think of nice measurable spaces as power sets of countable sets, or Borel $\sigma$-algebras of $\rr$ (or any of its Borel subsets, such as \(\mathbb{R}_+\), intervals, and countable collections of intervals). Yet, briefly: all the measure-theoretic hypotheses in the following theorems, such as Borel or measurable, are stated merely for mathematical rigor and are rarely violated when we apply data and observations to models; the only violation occurs when we deliberately use pathological $\sigma$-algebras. 
 
 \begin{proposition}[Disintegration]\label{prop:disintegration}
-Let $(T,\mathcal F_T, \pi)$ be a probability space and $(\mathcal D, \calF_D)$ be a standard Borel space. Let $\pp$ a probability measure on $(T \times \calD, \calF_T \otimes \calF_D)$ with $T$-marginal $\pi$. There then is a Markov kernel $K:T\times\calF_D\to[0,1]$ such that, for all $A\in\calF_D$ and $S\in \calF_T$, 
+Let $(T,\mathcal F_T, \pi)$ be a probability space and $(\mathcal D, \calF_{\calD})$ be a standard Borel space. Let $\pp$ a probability measure on $(T \times \calD, \calF_T \otimes \calF_{\calD})$ with $T$-marginal $\pi$. There then is a Markov kernel $K:T\times\calF_{\calD}\to[0,1]$ such that, for all $A\in\calF_{\calD}$ and $S\in \calF_T$, 
 \[\tag{$\ast$}
   \pp(S\times A)=\int_S K(\theta,A)\,\pi(\mathrm d\theta). 
 \]
-In particular, with respect to any $A\in \calF_D$, $K$ is unique upto $\pi$-null sets. 
-%In particular, if there is another kernel $K'$ that satisfies ($\ast$) as well, then they are identical up to a $\pi$-null set $N$; that is, $K(\theta, A) = K'(\theta, A)$ for all $\theta \in T\setminus N$ and $A\in\calF_D$. 
+In particular, with respect to any $A\in \calF_{\calD}$, $K$ is unique up to $\pi$-null sets. 
 \end{proposition}
 
 \begin{lemma}[Kernel sections are likelihoods]\label{prop:kernel-is-likelihood}
-Fix $A\in\calF_D$ and let $K$ be a kernel representing $\pp$ as in
+Fix $A\in\calF_{\calD}$ and let $K$ be a kernel representing $\pp$ as in
 Proposition~\ref{prop:disintegration}. Then $K(\cdot,A)=L_A$
 $\pi$-almost everywhere.
 \end{lemma}
@@ -125,21 +119,9 @@ $\calF_T$; on $S_+$ we have $D>0$ while $\int_{S_+}D\,\dd\pi=0$, so
 $\pi(S_+)=0$, and likewise $\pi(S_-)=0$. Hence $D=0$ $\pi$-a.e.
 \end{proof}
 
-%Since an RN-derivative is unique up to $\pi$-almost everywhere, we may conclude that $K(\cdot, A) = L_A$~$\pi$-almost everywhere (this argument is actually a short theorem, but we take it as a given fact). 
-%\begin{proof}[why $K(\cdot,A)=L_A$ $\pi$-a.e.]
-%Fix $A\in\calF_D$. By definition $K(\theta,A)\in[0,1]$, so
-%$K(\cdot,A)\in L^1(\pi)$; and $L_A\in L^1(\pi)$ since
-%$\int_T L_A\,\dd\pi = Q_A(T)=\pp(T\times A)\le 1$.
-%Put $D:=K(\cdot,A)-L_A$. For every $S\in\calF_T$, the disintegration
-%identity and the definition of $L_A$ give
-%\[ \int_S D~\dd\pi = \int_S K(\theta,A)~\pi(\dd\theta)-\int_S L_A~\dd\pi = \pp(S\times A)-\pp(S\times A) = 0 . \]
-%Both $S_+:=\{D>0\}$ and $S_-:=\{D<0\}$ lie in $\calF_T$. Since $D>0$
-%on $S_+$ and $\int_{S_+}D\,\dd\pi=0$, we get $\pi(S_+)=0$; likewise
-%$\pi(S_-)=0$. Hence $D=0$ $\pi$-a.e.
-%\end{proof}
 In particular, it establishes a measure-theoretic unification of conditional probability, and we may naturally define the {\em regular conditional measure} in which
 \[ \begin{array}{rlll}
- \pp(\cdot \mid \theta) := K(\theta, \cdot): & \calF_D & \to & [0, 1] \\
+ \pp(\cdot \mid \theta) := K(\theta, \cdot): & \calF_{\calD} & \to & [0, 1] \\
 & A & \mapsto & K(\theta, A).\
 \end{array} \] 
 which aligns with the ordinary definition of conditional probability for discrete cases. Note that here the integration is not of the likelihood but rather a dual of $L_A$. For instance, consider a discrete probability space and $\pi$ is defined over a discrete set (for example, a discrete uniform distribution over $\{0, 1/4, 1/2, 3/4, 1\}$ with $\pi(\{i\}) = 1/5$); we have that 
@@ -149,7 +131,7 @@ which aligns with the ordinary definition of conditional probability for discret
 As we may derive the joint probability measure from the conditional probability, we can similarly construct the joint measure from a kernel. 
 
 \begin{proposition}[Kernels generate joint measures]\label{prop:kernel-to-joint}
-Let $(T,\mathcal F_T,\pi)$ be a probability space and $(\mathcal D,\calF_D)$ an arbitrary measurable space. For every Markov kernel $K:T\times\calF_D\to[0,1]$, there is a unique probability measure $\pp$ on $(T\times\mathcal D,\ \mathcal F_T\otimes\calF_D)$ such that, for $S\times A\in\mathcal F_T\otimes\calF_D$, 
+Let $(T,\mathcal F_T,\pi)$ be a probability space and $(\mathcal D,\calF_{\calD})$ an arbitrary measurable space. For every Markov kernel $K:T\times\calF_{\calD}\to[0,1]$, there is a unique probability measure $\pp$ on $(T\times\mathcal D,\ \mathcal F_T\otimes\calF_{\calD})$ such that, for $S\times A\in\mathcal F_T\otimes\calF_{\calD}$, 
 \[  \pp(S\times A)=\int_S K(\theta,A)\,\pi(\mathrm d\theta).  \]
 Moreover the $T$-marginal of $\pp$ has that $\pp(\cdot \times \calD) = \pi$.
 \end{proposition}
@@ -182,13 +164,14 @@ Under the hypotheses of Proposition~\ref{prop:disintegration}, the following are
 %Given two probability spaces $(\calX, \Simga_X, \pp_X)$ and $(\calY, \Sigma_Y, \pp_Y)$ and let $\pp$ be the joint measure; recall that, for any $A\in \Sigma_X$ and $U\in \Sigma_Y$, we have that 
 %$ \pp(A\mid U) = \pp(A\times U)/\pp_B(U)$. We come back to our parameter and observation example. 
 
-%We start with some fundamental observations. Given $A\in \calF_D$ and $S\in \calF_T$; by the definition of $\pi_A$, we have that 
+%We start with some fundamental observations. Given $A\in \calF_{\calD}$ and $S\in \calF_T$; by the definition of $\pi_A$, we have that 
 %\[ \pp(A\mid S) = \frac{\pp(S\times A)}{\pp(S\times \calD)} = \frac{\pi_A(S)\pp(T\times A)}{\pi(S)}\]
 
 
 
-As we declared that a Markov kernel essentially acts as a conditional probability measure, we want to verify that it actually aligns with the regular conditional probability. Consider the events $S\times B \in \calF_T\otimes \calF_D$ and $A\in\calF_D$; recall that, if we only consider $(\calD, \calF_D, \pp_\theta)$, then $\pp_\theta(A\mid B) = \pp_\theta(A\cap B) / \pp_\theta(B)$ given $\pp_\theta(B) \neq 0$. We would define conditional probability under regular probability similarly, that is, 
-\[ \pp(A\mid B; S) := \pp(S\times A \mid S\times B) = \frac{\pp(S \times (A\cap B))}{\pp(S\times B)}\\  = \frac{Q_{A\cap B}(S)}{Q_B(S)}. \] 
+As we declared that a Markov kernel essentially acts as a conditional probability measure, we want to verify that it actually aligns with the regular conditional probability. Consider the events $S\times B \in \calF_T\otimes \calF_{\calD}$ and $A\in\calF_{\calD}$; recall that, if we only consider $(\calD, \calF_{\calD}, \pp_\theta)$, then $\pp_\theta(A\mid B) = \pp_\theta(A\cap B) / \pp_\theta(B)$ given $\pp_\theta(B) \neq 0$. We would define conditional probability under regular probability similarly, that is, 
+\[ \pp(A\mid B; S) := \pp(S\times A \mid S\times B) = \frac{\pp(S \times (A\cap B))}{\pp(S\times B)}\\  = \frac{Q_{A\cap B}(S)}{Q_B(S)} \]
+where $ \pp(A\mid B; S) = 0$ when $Q_{A\cap B}(S) = 0$. 
 As posterior measures are measures, we want to find a ``density'' version for the distributions, or otherwise, we would always encounter the divide-by-zero issue for naturally continuous cases (i.e. $Q_B(\{\theta\}) = 0$ for a single parameter $\theta \in T$). Since $Q_{A\cap B}$ and $Q_B$ are both measures and statisfies that 
 \[Q_{A\cap B}(S)\leq \pp(S\times (A\cap B))\leq \pp(S\times B) \leq Q_B(S), \]
 we have that $Q_{A\cap B} \ll Q_B$; thus, the RN-derivative $\dd Q_{A\cap B}/\dd Q_B$ exists. Since we have $Q_{A\cap B}\ll Q_B \ll \pi$, we may invoke Corollary~\ref{cor:change-of-variable} so that
@@ -198,7 +181,7 @@ Given how we defined the likelihood, we have that $\dd Q_{A\cap B}/\dd \pi = L_{
 \[ \frac{\dd Q_{A\cap B}}{\dd Q_B}(\theta) = \frac{L_{A\cap B}(\theta) }{L_{B}(\theta) }= \frac{K(\theta, A\cap B)}{K(\theta, B)}. \]
 In the following lemma, we will show that we may define $\pp(A\mid B; \theta) := (\dd Q_{A\cap B}/ \dd Q_B)(\theta)$ since it satisfies the ordinary conditional probability properties.  
 \begin{lemma}\label{lemma:regular-condition}
-For every $A, B\in \calF_D$ and $\pi_B(S)\neq 0$, we have that 
+For every $A, B\in \calF_{\calD}$ and $\pi_B(S)\neq 0$, we have that 
 \[ \pp( A\mid B;  S) = \frac{1}{\pi_B(S)}\int_S \frac{\dd Q_{A\cap B}}{\dd Q_B}~ \dd\pi_B. \] 
 \end{lemma}
 \begin{proof}
@@ -265,7 +248,7 @@ We then substitute back into the formula, whence
 Alternatively, suppose we replace $C_n$ by any singleton event recording $k$ sunrises out of $n$ days, then the probability of the $(n+1)$-th observation being a success is $(k+1)/(n+2)$. 
 This is Laplace's rule of succession: for $n = 0$ it reads $1/2$, and it tends to $1$ as $n \to \infty$. 
 
-\begin{proposition}[Laplace, Rule of Succession]
+\begin{proposition}[Laplace, Rule of Succession]\label{prop:rule-of-succession}
 Consider a random variable $\Theta\sim U(0, 1)$ and a list of independent and identically distributed random variables $X_i \mid \Theta = \theta$ that it defines such that $ (X_i \mid \Theta = \theta) \sim \ber(\theta). $ Let $X_{1:n} = (X_1, X_2, \dots, X_{n})$ and $\bmx_{1:n} \in \{0, 1\}^n$; we have that 
 \[ \pp(X_{n+1} = 1 \mid  X_{1:n} = \bmx_{1:n}) =  \frac{k+1}{n+2}\] 
 where $k$ is the number of 1s in $\bmx$. 
@@ -277,85 +260,73 @@ We have $K(\theta, C_{m}) = \pp(X_{1:m} = \bm1 \mid \Theta = \theta) =  \theta^m
 \[ \pp(C_{n+1}\mid C_n) = \frac{1}{\pi_B([0,1])} \int_0^1 \theta   ~\dd \pi_{C_n}.\] 
 One may verify that the integral gives the same result. 
 
+\section{Inversed Probability}\label{sec:inversed-prob}
 
-\section{Inversed Probability}
-
-In this section, we consider the application of the disintegration theorem, Proposition~\ref{prop:disintegration}, by swapping the role of the parameter space $(T, \calF_T)$ and the data space $(\calD, \calF_D, m)$, where we assume $m$ is the probability measure over the dataset. Recall that the sunrise problem started by naturally extending $\pp(X\in A \mid \Theta = \theta)$ for data event $A$ and parameter choice $\theta$, we may alternatively consider the markove kernel 
+In this section, we consider the application of the disintegration theorem, Proposition~\ref{prop:disintegration}, by swapping the role of the parameter space $(T, \calF_T)$ and the data space $(\calD, \calF_{\calD}, m)$, where we assume $m$ is the probability measure over the dataset. Recall that the sunrise problem started by naturally extending $\pp(X\in A \mid \Theta = \theta)$ for data event $A$ and parameter choice $\theta$, we may alternatively consider the markove kernel 
 \[ K\rdag(x, S) := \pp(\Theta \in S\mid X = x). \]
 Apply Proposition~\ref{prop:disintegration}, we have that 
 \[ \pp(S\times A) = \int_A K\rdag(x, S) ~m(\dd x) \]
 where we would define $\pp(\Theta\in S\mid X = x) := K\rdag(x, S)$. 
 
 %\begin{corollary}[Bayes' Theorem]
-%Suppose we have a joint probability $\pp$ defined over the product space $(T \times \calD, \calF_T \otimes \calF_D)$; the two Markov kernels by the disintegration theorem $K$ and $K\rdag$ has that 
+%Suppose we have a joint probability $\pp$ defined over the product space $(T \times \calD, \calF_T \otimes \calF_{\calD})$; the two Markov kernels by the disintegration theorem $K$ and $K\rdag$ has that 
 %\[ \pp(S\times A) = \int_S K(\theta, A)~\pi(\dd\theta) = \int_A K\rdag(x, S) ~m(\dd x). \]
 %Conversely, given two kernals that defines both 
-%\end{corollary}\calF_D
+%\end{corollary}\calF_{\calD}
 
 \begin{theorem}[Bayes, kernel form]
-Let $\pp$ be a probability measure on $(T\times\calD,\ \calF_T\otimes\calF_D)$ with marginals $\pi$ and $m$, and suppose $(\calD,\calF_D)$ and $(T,\calF_T)$ are standard Borel. There exist Markov kernels $K:T\times\calF_D\to[0,1]$ and $K\rdag:\calD\times\calF_T\to[0,1]$ such that, for every $S\in\calF_T$ and $A\in\calF_D$,
+Let $\pp$ be a probability measure on $(T\times\calD,\ \calF_T\otimes\calF_{\calD})$ with marginals $\pi$ and $m$, and suppose $(\calD,\calF_{\calD})$ and $(T,\calF_T)$ are standard Borel. There exist Markov kernels $K:T\times\calF_{\calD}\to[0,1]$ and $K\rdag:\calD\times\calF_T\to[0,1]$ such that, for every $S\in\calF_T$ and $A\in\calF_{\calD}$,
 \[ \pp(S\times A) = \int_S K(\theta, A)~\pi(\dd\theta) = \int_A K\rdag(x, S)~m(\dd x). \]
 Moreover $K(\cdot, A)$ is unique up to $\pi$-null sets and $K\rdag(\cdot, S)$ up to $m$-null sets. Conversely, any pair $(\pi, K)$ generates such a joint probability measure $\pp$ by Proposition~\ref{prop:kernel-to-joint}, whose $\calD$-marginal is forced to be $m(A)=\int_T K(\theta,A)~\pi(\dd\theta)$; if $(T,\calF_T)$ is standard Borel, the dual kernel $K\rdag$ then exists for it.
 \end{theorem}
 
-\subsection{}
-%
-From a more practical point of view, other than the probability measures $\pi$ and $m$ defined over $(T, \calF_T)$ and $(\calD, \calF_D)$, respectively, if we assume that $T$ and $\calD$ are some Euclidean spaces (i.e., $\rr^n$ for some dimension), which means that they come with the Lebesgue measure $\lambda$ over some domain. 
-%to distinguish, we say $\rho$ and $\nu$, statisfies $\pi\ll\rho$ and $m\ll\nu$, are the measures of the parameter- and data spaces, respectively. We then may obtain two density functions 
-%\[ \frac{\dd\pi}{\dd\rho}(\theta) = r(\theta)\quad\text{and}\quad\frac{\dd m}{\dd\nu}(x) = q(x). \]
-%Thus, the restricted mapping $K(\theta, \cdot)$ then represents some probability measure, and we then have that $K(\theta, \cdot)\ll \nu$ and consider the RN-derivative $p(\cdot \mid \theta)$ such that
-%\[ \pp(A\mid \theta) = K(\theta, A) = \int_{A} p(x\mid\theta) ~\nu(\dd x)\quad\text{or, equivalently, }\quad p(x\mid\theta) := \frac{\dd K(\theta, \cdot) }{\dd\nu}(x). \]
-%We may further expand so that 
-%\[ \pp(S\times A) = \int_S K(\theta, A) ~\pi(\dd \theta) = \int_S \left(\int_A p(x\mid \theta)~\nu(\dd x)\right) r(\theta)~\rho(\dd \theta) = \int_S \int_A p(x\mid \theta) r(\theta) ~\nu(\dd x)\rho(\dd \theta).  \]
-%Consider the inverse probability such that $K\rdag(x, \cdot)$ is also a measure, we may similarly define marginal density
-%\[ p(\theta\mid x) := \frac{\dd K\rdag(x,\cdot )}{\dd\rho}(\theta) \]
-%and, following a symmetric deduction, we have that 
-%\[ \pp(S\times A) = \int_A\int_S p(\theta\mid x) q(x) ~\nu(\dd x) \rho(\dd \theta). \]
-%
-%
-%
-%\begin{corollary}[Bayes, density form]
-%Let $\pp$ be a probability measure on $(T\times\calD, \calF_T\otimes\calF_D)$ with marginals $\pi$ over $(T, \calF_T)$ and $m$ over $(\calD, \calF_D)$, and suppose $(\calD, \calF_D)$ and $(T, \calF_T)$ are standard Borel. There exist Markov kernels $K$ from $T$ to $\calF_D$ and $K\rdag$ from $ \calD$ to $\calF_T$ such that, for every $S\in\calF_T$,
-%\[ K\rdag(x,S) = \frac{1}{q(x)}\int_S p(x\mid\theta)~\pi(\dd\theta). \]
-%
-%\end{corollary}
-%
-To distinguish the two sides, let $\rho$ and $\nu$ be $\sigma$-finite reference
-measures on $(T, \calF_T)$ and on $(\calD, \calF_D)$ such that $\pi \ll \rho$
-and $m \ll \nu$; the RN-derivatives give the two marginal densities
-\[ \frac{\dd\pi}{\dd\rho}(\theta) = r(\theta)\quad\text{and}\quad
-   \frac{\dd m}{\dd\nu}(x) = q(x). \]
-The restricted mapping $K(\theta, \cdot)$ represents a probability measure on
-$(\calD, \calF_D)$; we further suppose the domination $K(\theta, \cdot) \ll \nu$
+\section{Bayes' Theorem in Density Form}
+
+Consider the two probability spaces $(T, \calF_T, \pi)$ and $(\calD, \calF_{\calD}, m)$ with $\rho$ and $\nu$ be their reference measures. The RN-derivatives give the two marginal densities
+\[ p_\pi(\theta) := \frac{\dd\pi}{\dd\rho}(\theta) 
+\qquad\text{and}\qquad 
+p_m(x) := \frac{\dd m}{\dd\nu}(x) . \]
+The restricted mapping $K(\theta, \cdot)$ represents a probability measure on $(\calD, \calF_{\calD})$; we further suppose the domination $K(\theta, \cdot) \ll \nu$
 for $\pi$-almost every $\theta$, and consider the RN-derivative
-$p(\cdot \mid \theta)$ such that
-\[ \pp(A \mid \theta) = K(\theta, A) = \int_A p(x \mid \theta)~\nu(\dd x)
-   \quad\text{or, equivalently,}\quad
-   p(x \mid \theta) := \frac{\dd K(\theta, \cdot)}{\dd\nu}(x) . \]
+\[  p_K(x \mid \theta) := \frac{\dd K(\theta, \cdot)}{\dd\nu}(x), \]
+which gives equivalently that $\pp(A \mid \theta) = K(\theta, A) = \int_A p_K(x \mid \theta)~\nu(\dd x)$.
 Fixing a jointly measurable version of $(x, \theta) \mapsto p(x \mid \theta)$,
 Tonelli gives the expansion
-\[ \pp(S \times A) = \int_S K(\theta, A)~\pi(\dd\theta)
-   = \int_S \left( \int_A p(x \mid \theta)~\nu(\dd x) \right) r(\theta)~\rho(\dd\theta)
-   = \int_S \int_A p(x \mid \theta)\, r(\theta)~\nu(\dd x)\,\rho(\dd\theta). \]
+\[ \begin{split}
+ \pp(S \times A) & = \int_S K(\theta, A)~\pi(\dd\theta)  \\
+& = \int_S \left( \int_A p_K(x \mid \theta)~\nu(\dd x) \right) p_\pi(\theta)~\rho(\dd\theta)  \\
+& = \int_S \int_A p_K(x \mid \theta) p_\pi(\theta)~\nu(\dd x)\,\rho(\dd\theta). 
+\end{split} \]
 Consider the inverse probability. When $(T, \calF_T)$ is standard Borel, the dual
 disintegration of Proposition~\ref{prop:disintegration} applied to the flipped
 product gives a kernel $K\rdag$, and we suppose likewise that
 $K\rdag(x, \cdot) \ll \rho$ for $m$-almost every $x$, defining
-\[ p(\theta \mid x) := \frac{\dd K\rdag(x, \cdot)}{\dd\rho}(\theta). \]
+\[ p_{K\rdag}(\theta \mid x) := \frac{\dd K\rdag(x, \cdot)}{\dd\rho}(\theta). \]
 Following a symmetric deduction, we have
-\[ \pp(S \times A) = \int_A \int_S p(\theta \mid x)\, q(x)~\rho(\dd\theta)\,\nu(\dd x). \]
+\[ \pp(S \times A) = \int_A \int_S p_{K\rdag}(\theta \mid x)\, p_m(x)~\rho(\dd\theta)\,\nu(\dd x). \]
 Both expansions hold for every rectangle $S \times A$, so the integrands are two
 versions of one density:
 
-\begin{proposition}[Bayes, density form]\label{thm:bayes-density}
+
+\begin{proposition}[Bayes, density form]\label{prop:bayes-density}
 Under the domination hypotheses above,
-\[ p(x \mid \theta)\, r(\theta) = q(x)\, p(\theta \mid x)
+\[ p_K(x \mid \theta)\, p_\pi(\theta) = p_m(x)\, p_{K^\dagger}(\theta \mid x)
    \qquad (\rho \otimes \nu)\text{-almost everywhere}; \]
-equivalently,\[ K\rdag(x,S) = \frac{1}{q(x)}\int_S p(x\mid\theta)~\pi(\dd\theta) = \frac{1}{q(x)}\int_S p(x \mid \theta) r(\theta)~\rho(\dd\theta) \] and 
-\[ K(\theta, A) = \frac{1}{r(\theta)}\int_A p(\theta\mid x)~ m(\dd x) = \frac{1}{r(x)}\int_A p(\theta \mid x) q(x)~\nu(\dd x). \]
+equivalently,
+\[ K^\dagger(x, S) = \frac{1}{p_m(x)}\int_S p_K(x \mid \theta)\,\pi(\dd\theta)
+   = \frac{1}{p_m(x)}\int_S p_K(x \mid \theta)\, p_\pi(\theta)\,\rho(\dd\theta) \]
+and
+\[ K(\theta, A) = \frac{1}{p_\pi(\theta)}\int_A p_{K^\dagger}(\theta \mid x)\, m(\dd x)
+   = \frac{1}{p_\pi(\theta)}\int_A p_{K^\dagger}(\theta \mid x)\, p_m(x)\,\nu(\dd x). \]
 \end{proposition}
+
+\begin{convention}[Random-variable density subscripts]
+When the coordinate projections $\Theta(\theta, x) = \theta$ and $X(\theta, x) = x$ are viewed as random variables on $(T \times \mathcal{D}, \calF_T \otimes \calF_{\calD}, \pp)$ with laws $\Theta \sim \pi$ and $X \sim m$, we interchangeably write
+\[ p_\Theta := p_\pi, \qquad p_X := p_m, \qquad p_{X \mid \Theta} := p_K, \qquad p_{\Theta \mid X} := p_{K^\dagger}, \]
+so that Bayes' identity takes its familiar statistical form $p_{X \mid \Theta}(x \mid \theta)\, p_\Theta(\theta) = p_X(x)\, p_{\Theta \mid X}(\theta \mid x)$.
+\end{convention}
 %\begin{proof}
-%Each side defines a finite measure on $(T \times \calD, \calF_T \otimes \calF_D)$
+%Each side defines a finite measure on $(T \times \calD, \calF_T \otimes \calF_{\calD})$
 %whose value on any rectangle is $\pp(S \times A)$; rectangles form a
 %$\pi$-system generating the product $\sigma$-algebra, so the two measures
 %coincide, and the $S_+ / S_-$ argument of Lemma~\ref{prop:kernel-is-likelihood}

@@ -1,0 +1,14 @@
+% !TEX root = ./csi-main.tex
+
+\chapter{Variational Auto-Encoders}
+
+In Section~\ref{section:mle}, we discussed a simple assumption and solution to fit real-world data: the world follows one clear distribution, such as a uniform or normal distribution, and we optimize over a simple family $\calQ = \{\bqq_\theta: \theta\in T\}$ over some parameter family $T$. Yet, with a slightly more complicated case, the one-model assumption fails to fit: consider $\pp$ over the data space $(D, \calF_D)$ where
+\[ \pp = \frac 12 \phi_{3,1} + \frac12 \phi_{-3, 1} \]
+where $\phi_{\mu, \sigma^2} = N(\mu, \sigma)$ is the normal distribution; one may verify that $\pp$ is indeed a probability measure. 
+If $\{\bqq_\theta = \phi_{\theta, 1}: \theta\in\rr \}$, then there will be some numerically optimal maximizer, but all fitting will not be fitting $\pp$ near-close. 
+
+A solution to it is to, instead of assigning a family $\calQ$ for optimization, assume the family is generated from a broader, general, versatile family. Recall the criteria, or the definition, of a probability density function: over a measurable space $(\Omega, \calF)$, a function $g:$
+
+\section{Latent Space Model}
+
+We add a ``third dimension'' to the model. The latent space $(Z, \calF_Z)$ 

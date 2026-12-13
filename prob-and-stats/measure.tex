@@ -1,13 +1,12 @@
 % !TEX root = ./csi-main.tex
 \chapter{Advancing from Calculus}
 
-As we have proceeded with a rich amount of knowledge in probability theory, we are geniously equipped with enough intuition on the notations. In this chapter, we advance to unify random variables and introduce more notions in 
+As we have proceeded with a rich amount of knowledge in probability theory, we are generously equipped with enough intuition on the notations. In this chapter, we advance to unify random variables and introduce more notions in 
 
 
 A probability space $(\Omega, \calF, \pp)$ is also known as a {\em measure space} with an extra condition such that $\pp(\Omega) = 1$. 
 
 
-Consid
 
 \section{A brief introduction to measure}
 
@@ -107,7 +106,7 @@ Let $(\Omega, \calF, \nu)$ and $(\Omega, \calF, \mu)$ be measure spaces such tha
 Further, if any other $g$ satisfies $\nu(A) = \int_A g ~\dd \mu$, then $f = g$. 
 \end{theorem}
 The real-valued function $f:\Omega \to [0, \infty)$ that satisfies the Radon-Nikodym Theorem for $\nu \ll \mu$ is denoted by 
-\[ f = \frac{\dd \nu}{\dd \mu} \]
+\[ \frac{\dd \nu}{\dd \mu} := f \]
 and is also known as the {\em Radon-Nikodym derivative}. 
 
 
@@ -138,9 +137,7 @@ is the unique representation.
 
 %\subsection{Riemann integral}
 
-We study the Riemann integral in measure theory language to clarify some notions in order to, again, avoid using tricks like $\dd y/\dd x = y/x$. 
-
-By Radon-Nikodym Theorem, Reimann integral of a continuous function $f$ over $\rr$, in fact, defines another measure $\mu$ that is unique, and $\mu$ ``induces'' the antiderivative of $f$, denoted by $F$ so that every component $I$ of $\rr$ with endpoints $a, b\in\rr$, with $a<b$, has that 
+We study the Riemann integral in measure theory language to clarify some notions in order to, again, avoid using tricks like $\dd y/\dd x = y/x$. By Radon-Nikodym Theorem, Reimann integral of a continuous function $f$ over $\rr$, in fact, defines another measure $\mu$ that is unique, and $\mu$ ``induces'' the antiderivative of $f$, denoted by $F$ so that every component $I$ of $\rr$ with endpoints $a, b\in\rr$, with $a<b$, has that 
 \[ \mu(I) = \int_{I} f ~\dd\lambda = \int_a^b f(x) ~\dd x = F(b) - F(a). \]
 In particular, suppose $f$ is continuous at $x\in\rr$, we have $h$ sufficiently small so that 
 \[ \mu([x, x+h)) = \int_{x}^{x+h} f(t) ~\dd t \quad\text{and} \quad \lambda([x, x+h)) =  h; \]
@@ -155,19 +152,13 @@ is but a notation that should be understood by substituting the equations back.
 
 \section{Random Variables Revisted}\label{sec:rv-revisited}
 
-We now formally state the definition of a random variable, though the previous intuition of a random variable being a notation or an observation remains valid. Given a probability space $S = (\Omega, \calF, \pp)$, a {\em random variable} defined on $S$ is a value-assigning $\calF$-measurable function $X: \Omega \to \rr$. When discussing quantities like $\ee[X]$ or $\var(X)$, we are considering the probability space 
+In this section, we formalize the definition of a random variable, while the previous intuition of a random variable being a notation or an observation remains valid. 
+Given a probability space $S = (\Omega, \calF, \pp)$; recall that a function $f:\Omega\to\rr$ is $\calF$-measurable if for every $x\in\rr$, the preimage $f^{-1}\in\calF$. A {\em random variable} defined on $S$ is a value-assigning $\calF$-measurable function $X: \Omega \to \rr$; that is, its only task is to assign a value to every element of $\Omega$. For example, if $\Omega = \rr$, then $X=\mathrm{id}$ is an example of a random variable. When discussing quantities like $\ee[X]$ or $\var(X)$, we essentially are considering the probability space 
 \[ \left( \rr, \quad \calB(\rr),\quad \pp\circ (X^{-1}) \right). \]
-We usually denote and call $\pp_X := \pp\circ(X^{-1}):\calB(\rr)\to\rr$ as the {\em pushforward probability measure} and denote the definition by $X\sim S = (\Omega, \calF, \pp)$, or simply $X\sim \pp_X$,. Let $B\in\calB(\rr)$, the notation $X\in B$ should be now interpreted as, for the unique preimage $A = X^{-1}(B)$, 
+We usually denote and call $\pp_X := \pp\circ(X^{-1}):\calB(\rr)\to\rr$ as the {\em pushforward probability measure} and denote the definition by $X\sim S = (\Omega, \calF, \pp)$, or simply $X\sim \pp_X$. Let $B\in\calB(\rr)$, the notation $X\in B$ should be now interpreted as, for the unique preimage $A = X^{-1}(B)$, 
 \[\pp(X\in B) = \pp_X(B) = \pp(X^{-1}(B))  = \pp(A). \] 
-%and we have this chain of mappings and the corresponding measures so that 
-%\[ \begin{array}{ccccc}
-%\calB(\rr) & \to & \calF & \to & \rr. \\
-%\pp_X &  & \pp &  & \lambda. \\
-%\end{array}
-%\]
-A common example of a random variable is $X = \mathrm{id}$ when $\Omega \subset \rr$ already. 
 
-\begin{remark}[Probability is a measure; pdf is its density] Let $X\sim (\Omega, \calF, \pp)$ be a continuous random variable, and $\pp_X = \pp\circ X^{-1}$. Since $\pp(X\leq x) = \pp(X^{-1}((-\infty, x])) = F_X(x)$ defines the cumulative distribution function, the density function is precisely the Radon-Nikodym derivative $f = \dd\pp_X/\dd\lambda$. In particular, let $g$ be another $\rr$-valued function and we evaluate the integral over $A\in\calB(\rr)$ essentially as the Riemann integral 
+\begin{remark} Let $X\sim (\Omega, \calF, \pp)$ be a continuous random variable, and $\pp_X = \pp\circ X^{-1}$. Since $\pp(X\leq x) = \pp\left(X^{-1}((-\infty, x]))\right) = F_X(x)$ defines the cumulative distribution function, the density function is precisely the Radon-Nikodym derivative $f = \dd\pp_X/\dd\lambda$ with respect to the Lebesgue measure. In particular, let $g$ be another $\rr$-valued function and we evaluate the integral over $A\in\calB(\rr)$ essentially as the Riemann integral 
 \[ \int_A g ~\dd\pp = \int_A g f ~ \dd\lambda = \int_A g(x) f(x) ~\dd x. \]
 As such, we have $X(\Omega) \subset \rr$ and $\ee[X]$ being
 \[ \ee_\pp[X] = \int_{X(\Omega)} x f(x) ~\dd x 
@@ -175,23 +166,33 @@ As such, we have $X(\Omega) \subset \rr$ and $\ee[X]$ being
 = \int_\Omega X~ \dd \pp. \]
 \end{remark}
 
-Note that we have re-adopted the $\ee_\pp$ notation for the expectation since, in the following chapters, we will involve the same random variable sampling data from the same outcome space but with different hypotheses on their probability measures. 
+Note that we have re-adopted the $\ee_\pp$ notation for the expectation since, in the following chapters, we will involve the same random variable sampling data from the same outcome space but with different hypotheses on their probability measures. In particular, an expectation now does not depend on any random variable but only on some function defined on $\Omega$; for instance, suppose $\Omega\subset \rr$ and $g:\Omega\to\rr$; we then have 
+\[\ee_\pp[g] =  \int_{\rr} g(x) ~\pp(\dd x)  =  \int_{\rr} g(x) f(x) ~\lambda(\dd x) \]
+where $f = \dd\pp/\dd\lambda$.  
 
 
-Let $X_1\sim (\calX_1, \Sigma_1, \pp_1)$ and $X_2\sim (\calX_2, \Sigma_2, \pp_2)$ be independent random variables. We now apply a more measure-theory-friendly notation to the definition of the joint random variable as 
-\[ \left( \calX_1 \times \calX_2,\qquad \Sigma_1 \otimes \Sigma_2, \qquad \pp_1 \otimes \pp_2 \right); \] where $(\pp_1 \otimes \pp_2)(A_1 \times A_2) = \pp_1(A_1) \pp_2(A_2)$. The product measure $\pp_1\otimes \pp_2$ is defined for any pair of measures; the joint distribution $\pp$ of $(X_1,X_2)$ equals $\pp_1\otimes \pp_2$ if and only if $X_1$ and $X_2$ are independent, i.e.\ $\pp(A_1\times A_2)=\pp_1(A_1)\pp_2(A_2)$ for all $A_1\in\Sigma_1, A_2\in\Sigma_2$. Inductively, we may define the joint for a list of independent random variables $X_i \sim (\calX_i, \Sigma_i, \pp_i)$, for $i\in\{1,2,\dots,n\}$ and write the joint probability space by
-\[ \left( \prod_{i = 1}^n \calX_i,\quad \bigotimes_{i = 1}^n \Sigma_i, \quad \bigotimes_{i = 1}^n \pp_i \right). \]
+Let $(\calX, \Sigma_X, \pp)$ and $(\calY, \Sigma_Y, \bqq)$ be probability spaces. We now define the ``independence''-analogy for their underlying probability spaces. Consider the Cartesian product $\calX \times \calY$; we denote the minimal $\sigma$-algebra that contains the subset-products 
+\[ \Sigma_X \otimes \Sigma_Y \superset \{ A \times B : A \in \Sigma_X, B\in \Sigma_Y\}\] and we denote by 
+We then denote by $(\calX, \Sigma_X)\otimes (\calY, \Sigma_Y):= (\calX \times \calY, \Sigma_X \otimes \Sigma_Y)$ the product measure space and 
+\[ (\pp\otimes \bqq)(A\times B) :=  \bpp(A)\bqq( B); \] 
+one may verify that $\pp\otimes\bqq$ always exists as a probability measure over $(\calX, \Sigma_X)\otimes (\calY, \Sigma_Y)$. Suppose there is a joint probability measure $\mu$ over $ (\calX \times \calY, \Sigma_X \otimes \Sigma_Y) $ and $\mu = \pp\otimes\bqq$, we then denote by 
+\[(\calX, \Sigma_X, \pp)\otimes (\calY, \Sigma_Y, \bqq) := (\calX \times \calY, \quad \Sigma_X \otimes \Sigma_Y, \quad \pp\otimes\bqq). \] 
 
-Without the hypothesis on independence, we now turn to measurable spaces of infinite spaces. Suppose $\{(\calX_i, \Sigma_i) \}_{i\in \nn}$ be a family of standard Borel spaces which, for any finite set $F \subset \nn$, has a measure $\mu_F$ defined on
-$\left( \prod_{i\in F} \calX_i, \bigotimes_{i \in F} \Sigma_i \right). $
-The family is {\em consistent} if, for all finite $G\subset \nn$, for all $F\subset G$, the marginal of $\mu_G$ on $F$ equals $\mu_F$, where the marginal is abbreviated by the index set instead of the measurable space itself.
+We continue with the same setting as above and let $X\sim\pp$ and $Y\sim\bqq$ be two independent random variables; by formally introducing random variables, we may also formalize the corresponding joint random variables. As each $X$ and $Y$ is a $\rr$-valued function, the joint may be understood as a function$(X, Y): \calX\times \calY\to\rr$; meanwhile, we may without loss of generality extend $X$ with underlying context hidden and define so that, for $x\in\calX$ and $y\in\calY$, we have
+\[ X(x, y) := X(x) \qquad\text{and}\qquad Y(x, y) := Y(y) \] being projects to appropriate cooredinators. 
+
+
+This family of product notation then extends inductively so that, given a list of independent random variables $X_i \sim (\calX_i, \Sigma_i, \pp_i)$ for $i\in\{1,2,\dots, n\}$, they form a product probability space 
+\[ \left( \prod_{i = 1}^n \calX_i,\quad \bigotimes_{i = 1}^n \Sigma_i, \quad \bigotimes_{i = 1}^n \pp_i \right), \text{ where } \left(\bigotimes_{i = 1}^n \pp_i\right)\left(\prod_{i=1}^n A_i\right) = \prod_{i=1}^n \pp_i(A_i) \] 
+In particular, in the following chapters, we may discuss the ``independent'' without random variables but by a product probability space. 
+
+We further turn to measurable spaces of infinite dimension. Suppose $\{(\calX_i, \Sigma_i) \}_{i\in \nn}$ is a family of standard Borel spaces which, for any finite set $F \subset \nn$, has a measure $\mu_F$ defined on $\left( \prod_{i\in F} \calX_i, \bigotimes_{i \in F} \Sigma_i \right). $ The family is said to be {\em consistent} if, for all finite $G\subset \nn$, for all $F\subset G$, the marginal of $\mu_G$ on $F$ equals $\mu_F$, where the marginal is abbreviated by the index set instead of the measurable space itself.
 
 \begin{proposition}[Kolmogrov extension theorem (standard Borel version)]\label{prop:kolmogrov-extension}
 Suppose a family $\{(\calX_i, \Sigma_i) \}_{i\in \nn}$ of standard Borel spaces with probability measures $\mu_F$ for every finite $F\subset \nn$ is consistent; there then exists a unique probability measure $\mu$ over $\left( \prod_{i\in \nn} \calX_i, \bigotimes_{i \in \nn} \Sigma_i \right)$ whose marginal on every finite $F$ equals $\mu_F$. 
 \end{proposition}
 
-Suppose we have a sequence of independent and identically distributed random variables $X_i \sim (\calX, \Sigma, \pp)$; equivalently, repeated observation of the same experiment. For any finite $F\subset \nn$, let $A_F = \prod_{i \in F} A_i\in \bigotimes_{i \in F} \Sigma$ be a measurable rectangle. Then 
-\[ \left(\bigotimes_{i \in F} \pp\right)(A_F) = \prod_{i \in F}\pp(A_i) .\] 
+Kolmogorov's theorem essentially is the ground of ``arbitrary observation on the same experiment.'' Let $X_i \sim (\calX, \Sigma, \pp)$ be a sequence of independent and identically distributed random variables.
 
 \begin{definition}
 Let $X_1, X_2, \dots \sim (\calX, \Sigma, \pp)$ be a list of independent and identically distributed random variables; with $\calX^\infty := \calX^\nn$ as the ordinary cartesian product, we denote by 
@@ -199,26 +200,29 @@ Let $X_1, X_2, \dots \sim (\calX, \Sigma, \pp)$ be a list of independent and ide
 \pp^{\otimes \infty}:= \bigotimes_{i \in \nn} \pp. \]
 \end{definition}
 
-As data and experiments are model ed with outcome spaces $\calX^n$, the joint
-random variable $(X_1, X_2, \dots, X_n)$ of i.i.d.\ $X_i \sim (\calX, \Sigma, \pp)$
-is defined on
-\[ \left( \calX^n,\ \Sigma^{\otimes n},\ \pp^{\otimes n} \right),
-   \qquad \pp^{\otimes n}(A_1 \times \cdots \times A_n)
-   = \prod_{i=1}^n \pp(A_i). \]
-These finite-block measures are consistent: the marginal of $\pp^{\otimes(n+1)}$
-on the first $n$ coordinates is $\pp^{\otimes n}$. Thus
-Proposition~\ref{prop:kolmogrov-extension} applies, and we denote the infinite
-joint by
-\[ \left( \calX^\infty,\ \Sigma^{\otimes\infty},\ \pp^{\otimes\infty} \right), \]
-the unique measure whose finite-dimensional marginals are the $\pp^{\otimes n}$.
-A {\em cylinder set} in $\calX^\infty$ is a set determined by finitely many
-coordinates, $\{x\in\calX^\infty : (x_i)_{i\in F}\in A_F\}$ for some finite
-$F\subset\nn$ and $A_F\in\bigotimes_{i\in F}\Sigma$; the product $\sigma$-algebra
-$\Sigma^{\otimes\infty}$ is generated by the cylinder sets.
+Yet, though we have the extension theorem, the most common case we consider remains to be a finite-dimensional product set, where we consider only $ n$ independent and identically distributed trials 
+\[ \left( \calX^n,\quad \Sigma^{\otimes n},\quad \pp^{\otimes n } \right). \]
+
+Consider an outcome $\bmy_n = (y_1, y_2, \dots, y_n) \in \calX^n$; the {\em cylinder set of $\bmy_n$} in $\calX^\infty$ is the set determined by finitely many
+coordinates, 
+\[\{\bmx = (x_1, x_2, \dots) \in\calX^\infty : \forall i\in\{1,2,\dots,n\}, x_i = y_i   \}. \] 
+We omit the further generalization of the definition to an arbitrary index subset $F\subset \nn$ or to the cylinder set of a subset $A \subset \calX^n$, in which both definitions follow intuitively. 
 
 Recall, in Corollary~\ref{cor:density-multiplicity}, we stated a result that, for density functions $f_X$ and $f_Y$ of independent and continuous random variables, the density function of their joint has the form $f_X(x)f_Y(y) = f_{X, Y}(x,y)$. It has in fact a stronger form in the measure sense. 
-\begin{proposition}\label{prop:density-multiplicity}
-Let $(\calX, \calF_X, \bpp)$ and $(\calY, \calF_Y, \bqq)$ be two probability spaces and $\mu$ and $\nu$ be their reference measures; we have that 
-\[ \frac{\dd(\bpp\times \bqq)}{\dd(\mu\otimes \nu)} = \frac{\dd\bpp}{\dd\mu}\frac{\dd\bqq}{\dd \nu}.\]
-In particular, for any list of independent random variables, the joint density of the list can be treated as the multiplication of each of their density functions. 
-\end{proposition}
+
+\begin{corollary}\label{cor:density-multiplicity}
+Suppose $\bpp$ and $\mu$ are measures over a standard Borel spaces such that $\bpp \ll \mu$, and $\bqq$ and $\nu$ are measures over another standard Borel spaces such that $\bqq \ll \nu$; we have that 
+\[ \frac{\dd(\bpp\otimes \bqq)}{\dd(\mu\otimes \nu)} = \frac{\dd\bpp}{\dd\mu}\frac{\dd\bqq}{\dd \nu}.\]
+In particular, suppose that $\bpp_i$ and $\mu_i$ are measures over a standard Borel space $(\calX_i, \Sigma_i)$ such that $\bpp_i \ll \mu_i$; we have that 
+\[ \frac{\dd\left(\bigotimes_{i=1}^n \pp_i \right) }{\dd \left(\bigotimes_{i=1}^n \mu_i \right)} = 
+\prod_{i=1}^n\frac{\dd \pp_i }{\dd \mu_i} \]
+\end{corollary}
+\begin{proof}
+Let $\bpp$ and $\bqq$ be as in the statement, and we want to show, in density form, that $f_{X, Y} = f_X f_Y$. We have that $(\pp\otimes\bqq)(A\times B) = \pp(A)\pp(B)$ and thus 
+\[ (\bpp\otimes \bqq)(A\times B) = \int_{A\times B} f_{X,Y}(x,y) ~{(\mu\otimes \nu)(\dd x, \dd y)} \] 
+and taking the derivative to the product 
+\[ \pp(A) = \int_A f_X(x) ~\mu(\dd x) \quad\text{and}\quad \bqq(B) = \int_B f_Y(y) ~\nu(\dd y). \] 
+Take the multiplication, and apply Tonelli's and Fubini's Theorems; we have that 
+\[ \pp(A)\bqq(B) = \int_{A\times B} f_X(x)f_Y(y)~ (\mu\otimes \nu)(\dd x, \dd y). \]
+We then have, $(\mu\otimes\nu)$-almost everywhere, that $f_{X,Y}(x, y) = f_X(x)f_Y(y)$. 
+\end{proof}

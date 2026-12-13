@@ -1,10 +1,12 @@
-
-
-%\documentclass[12pt]{report}
-
 \documentclass[10pt,twoside]{book}
-% big calculus
-\usepackage[
+
+% Shared package set and notation macros.
+\input{../preamble/packages}
+\input{../preamble/alias}
+
+% Page layout.  The geometry package is loaded in packages.tex; only the
+% document-specific dimensions are set here.
+\geometry{
   letterpaper,
   twoside,
   textwidth=6.5in,
@@ -15,42 +17,33 @@
   bottom=1.0in,
   bindingoffset=0.25in,
   headheight=14pt
-]{geometry}
-% decent 
-%\usepackage[
-%  paperwidth=8.5in,
-%  paperheight=10.875in,
-%  twoside,
-%  textwidth=6.5in,
-%  textheight=9.0in,
-%  inner=1.0in,
-%  outer=0.75in,
-%  top=0.875in,
-%  bottom=1.0in,
-%  bindingoffset=0.25in,
-%  headheight=14pt
-%]{geometry}
-%
-% fancy cut
-%\usepackage[
-%  paperwidth=8in,
-%  paperheight=9in,
-%  inner=1.75in,
-%  outer=0.90in,
-%  top=0.55in,
-%  bottom=0.70in,
-%  headheight=12pt,
-%  headsep=10pt
-%]{geometry}
+}
+% Alternative page layouts:
+% \geometry{
+%   paperwidth=8.5in,
+%   paperheight=10.875in,
+%   twoside,
+%   textwidth=6.5in,
+%   textheight=9.0in,
+%   inner=1.0in,
+%   outer=0.75in,
+%   top=0.875in,
+%   bottom=1.0in,
+%   bindingoffset=0.25in,
+%   headheight=14pt
+% }
+% \geometry{
+%   paperwidth=8in,
+%   paperheight=9in,
+%   inner=1.75in,
+%   outer=0.90in,
+%   top=0.55in,
+%   bottom=0.70in,
+%   headheight=12pt,
+%   headsep=10pt
+% }
 
-\input{../preamble/packages}
-\input{../preamble/alias}
-
-\usepackage{microtype}
-\usepackage{setspace}
-\setstretch{1.0}
-
-\usepackage{fancyhdr}
+% Headers and footers; fancyhdr is loaded in packages.tex.
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
@@ -60,7 +53,7 @@
 \fancyhead[LO]{\itshape\footnotesize\rightmark}
 \renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
 
-\usepackage{titlesec}
+% Section-title formatting; titlesec is loaded in packages.tex.
 \titleformat{\section}
   {\normalfont\large\bfseries}
   {\makebox[1.6em][l]{\thesection}}
@@ -80,23 +73,16 @@
 \titlespacing*{\subsection}{-2.2em}{1.4ex plus .2ex}{0.7ex}
 \titlespacing*{\subsubsection}{-2.8em}{1.3ex plus .2ex}{0.6ex}
 
-\usepackage[font=small,labelfont=bf,justification=justified]{caption}
-\usepackage{amsmath,bm}
+% Caption style specific to this document; caption is loaded in packages.tex.
+\captionsetup{font=small,labelfont=bf,justification=justified}
 
-\usepackage{epstopdf}
-\usepackage{hyperref}
-%\usepackage[pagewise]{lineno}
-%\linenumbers
-%\usepackage{refcheck}
-
-\usepackage{setspace}
-\usepackage{array}
+% Document-specific spacing and notation.
 \setstretch{1.1}
-
 \DeclareMathOperator*{\argmax}{\arg\,\max}
-%\usepackage{comment}
-%\excludecomment{proof} 
-%
+
+% Optional draft tools; enable the corresponding package in packages.tex first.
+% \linenumbers
+% \excludecomment{proof}
 
 \begin{document}
 \title{Bayesian and Classical Statistics with Pedagogical Motivations}
@@ -114,7 +100,7 @@
 
 \input{trans-and-moment}
 
-\input{other-prob}
+%\input{other-prob}
 
 \input{CLT}
 
@@ -122,11 +108,15 @@
 
 \input{conditional-prob-revisited}
 
-\input{roadmap}
-
-\input{classical-statistics}
-
 \input{information}
+
+\input{elbo}
+
+%\input{roadmap}
+
+%\input{classical-statistics}
+
+
 
 \bibliographystyle{unsrtnat}
 \bibliography{ref}

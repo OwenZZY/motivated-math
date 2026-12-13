@@ -1,5 +1,32 @@
+% ======================================================================
+% alias.tex
 % ----------------------------------------------------------------------
-% common text abbreviations
+% Central collection of notation and layout shortcuts.
+%
+% Editing guide
+%   01. Text abbreviations
+%   02. Number sets
+%   03. Calligraphic and script letters
+%   04. Bold symbols
+%   05. Upright/roman symbols and distributions
+%   06. Operator names
+%   07. Relations, arrows, and convergence
+%   08. Probability, statistics, and information theory
+%   09. Delimiters, matrices, and norms
+%   10. Spacing and shorthand helpers
+%   11. Equation and theorem numbering
+%   12. Theorem environments
+%   13. Proof environments
+%   14. Case and list environments
+%
+% To add a command, put it in the matching section.  Keep all commands
+% with the same visual style together (mathbb, mathbf, mathcal, etc.).
+% ======================================================================
+
+
+% ======================================================================
+% 01 | Text abbreviations
+% ======================================================================
 \newcommand{\eg}{\mbox{\it e.g.}}
 \newcommand{\ie}{\mbox{\it i.e.}}
 \newcommand{\etal}{\mbox{\it et al.}}
@@ -8,95 +35,104 @@
 \newcommand{\wloss}{without loss of generality}
 \newcommand{\Wloss}{Without loss of generality}
 
-
+% Document-specific abbreviation
 \newcommand{\LPSA}{Linear Program (\ref{lps}) in Assumption~\ref{assumption: lps}}
-% ----------------------------------------------------------------------
-% common symbols
 
-% implication
-\newcommand{\imp}{\Rightarrow}                  
-\newcommand{\iimp}{\Longrightarrow}       
-\renewcommand{\implies}{$\imp\ $}		
-\newcommand{\pmi}{\Leftarrow}		
 
-% spacing
-\newcommand{\sep}{\hspace{2em}} 
-\newcommand{\ssep}{\hspace{1em}}
-\newcommand{\void}[1]{}				% comment out the argument
-%\newcommand{\todo}[1]{[#1]\marginpar{\mbox{\Huge !}}}
-
-%Here are some user-defined notations
-
-\newcommand{\RR}{\mathbf R}
-\newcommand{\CC}{\mathbf C}
-\newcommand{\ZZ}{\mathbf Z}
-\newcommand{\ZZn}[1]{\ZZ/{#1}\ZZ}
-\newcommand{\QQ}{\mathbf Q}
-\newcommand{\bqq}{\mathbf Q}
-\newcommand{\bpp}{\mathbf P}
+% ======================================================================
+% 02 | Number sets
+% ======================================================================
+% Blackboard-bold sets
 \newcommand{\rr}{\mathbb R}
 \newcommand{\cc}{\mathbb C}
 \newcommand{\zz}{\mathbb Z}
-\newcommand{\ff}{\mathbb{F}}
-\newcommand{\kk}{\mathbf k}
-\newcommand{\zzn}[1]{\zz/{#1}\zz}
+\newcommand{\ff}{\mathbb F}
 \newcommand{\qq}{\mathbb Q}
 \newcommand{\nn}{\mathbb N}
-\newcommand{\dd}{{\rm d}}
+
+% Bold sets and bold Latin symbols
+\newcommand{\RR}{\mathbf R}
+\newcommand{\CC}{\mathbf C}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\bpp}{\mathbf P}
+
+% Quotient-set shorthand
+\newcommand{\ZZn}[1]{\ZZ/{#1}\ZZ}
+\newcommand{\zzn}[1]{\zz/{#1}\zz}
+
+% Compatibility alias
+\newcommand{\bqq}{\mathbf Q}
+
+
+% ======================================================================
+% 03 | Calligraphic and script letters
+% ======================================================================
+% Generic wrappers: \set{A} and \scr{A}
 \newcommand{\set}[1]{\mathcal{#1}}
 \newcommand{\scr}[1]{\mathscr{#1}}
 
+% Frequently used calligraphic letters
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calK}{\mathcal{K}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\calY}{\mathcal{Y}}
+\newcommand{\calZ}{\mathcal{Z}}
 
-\newcommand{\Simga}{\Sigma}
 
-\renewcommand{\leq}{\leqslant}		
-\renewcommand{\geq}{\geqslant}	
-\renewcommand{\preceq}{\preccurlyeq}
-\renewcommand{\succeq}{\succcurlyeq}
-
-%\let\oldtheta\theta
-%\let\oldTheta\Theta
-%\newcommand{\bmtheta}{{\bm\theta}}
-%\newcommand{\bmTheta}{{\bm\Theta}}
-\newcommand{\esttheta}{{\hat{\Theta}}}
-\newcommand{\esterrortheta}{{\tilde{\Theta}}}
-
-% fonts
-\newcommand{\bm}{\boldsymbol}
+% ======================================================================
+% 04 | Bold symbols
+% ======================================================================
+% Font and accent helpers.  The bm package is loaded in packages.tex;
+% \providecommand keeps this file usable on its own as a fallback.
+\providecommand{\bm}{\boldsymbol}
 \newcommand{\wt}{\widetilde}
 
+% Bold lowercase Latin letters
 \newcommand{\bma}{{\bm a}}
 \newcommand{\bmb}{{\bm b}}
 \newcommand{\bmc}{{\bm c}}
 \newcommand{\bmd}{{\bm d}}
 \newcommand{\bme}{{\bm e}}
 \newcommand{\bmf}{{\bm f}}
-\newcommand{\bmx}{{\bm x}}
-\newcommand{\bmy}{{\bm y}}
-\newcommand{\bmz}{{\bm z}}
+\newcommand{\bms}{{\bm s}}
+\newcommand{\bmt}{{\bm t}}
 \newcommand{\bmu}{{\bm u}}
 \newcommand{\bmv}{{\bm v}}
 \newcommand{\bmw}{{\bm w}}
-\newcommand{\bms}{{\bm s}}
-\newcommand{\bmt}{{\bm t}}
-%\DeclareMathOperator*{\plim}{\operatorname{p\lim}}
-\DeclareMathOperator*{\convergeInProb}{\overset{\tiny{p}}{\rightarrow}}
-\DeclareMathOperator*{\convergeInDist}{\overset{\tiny{d}}{\rightarrow}}
-\DeclareMathOperator*{\convergeas}{\overset{\tiny{a.s.}}{\rightarrow}}
-\newcommand\convergeinprob\convergeInProb
-\newcommand\convergeindist\convergeInDist 
+\newcommand{\bmx}{{\bm x}}
+\newcommand{\bmy}{{\bm y}}
+\newcommand{\bmz}{{\bm z}}
 
-\DeclareMathOperator*{\cov}{\mathrm{cov}}
-\DeclareMathOperator*{\IO}{\mathrm{IO}}
-
+% Bold Greek letters and other bold symbols
 \newcommand{\bmmu}{{\bm\mu}}
 \newcommand{\bmlambda}{{\bm\lambda}}
 \newcommand{\bmtheta}{{\bm\theta}}
 \newcommand{\bmTheta}{{\bm\Theta}}
 \newcommand{\bmchi}{{\bm\chi}}
+\newcommand{\bjj}{{\mathbf{J}}}
 
-\newcommand{\rmb}{{\mathrm{b}}}
+% Old theta aliases, kept for reference
+%\let\oldtheta\theta
+%\let\oldTheta\Theta
+%\newcommand{\bmtheta}{{\bm\theta}}
+%\newcommand{\bmTheta}{{\bm\Theta}}
 
+% Legacy bold-vector aliases (kept for compatibility with old notes)
 \newcommand{\bb}{{\bm b}}
 \newcommand{\bbb}{{\bm b}}
 \newcommand{\bbx}{{\bm x}}
@@ -106,103 +142,163 @@
 \newcommand{\uu}{{\bm u}}
 \newcommand{\vv}{{\bm v}}
 \newcommand{\ww}{{\bm w}}
+
+
+% ======================================================================
+% 05 | Upright/roman symbols and distributions
+% ======================================================================
+% Upright constants and names
+\newcommand{\rmb}{{\mathrm{b}}}
+\newcommand{\dd}{{\rm d}}
+\newcommand{\var}{\mathrm{var}}
+\newcommand{\e}{\operatorname{e}}
+\newcommand{\iu}{\operatorname{i}}
 \newcommand{\ii}{{\mathrm{i}}}
+\newcommand{\esttheta}{{\hat{\Theta}}}
+\newcommand{\esterrortheta}{{\tilde{\Theta}}}
+\newcommand{\hypo}{\texttt{h}}
+\newcommand{\vol}{\textsc{Vol}}
 
-\newcommand{\calA}{\mathcal{A}}
-\newcommand{\calB}{\mathcal{B}}
-\newcommand{\calC}{\mathcal{C}}
-\newcommand{\calD}{\mathcal{D}}
-\newcommand{\calE}{\mathcal{E}}
-\newcommand{\calF}{\mathcal{F}}
-\newcommand{\calK}{\mathcal{K}}
-\newcommand{\calH}{\mathcal{H}}
-\newcommand{\calL}{\mathcal{L}}
-\newcommand{\calM}{\mathcal{M}}
-\newcommand{\calP}{\mathcal{P}}
-\newcommand{\calS}{\mathcal{S}}
-\newcommand{\calT}{\mathcal{T}}
-\newcommand{\calX}{\mathcal{X}}
-\newcommand{\calY}{\mathcal{Y}}
-\newcommand{\calZ}{\mathcal{Z}}
-
+% Distribution shorthand
 \newcommand{\discU}{\mathrm{Unif}}
 \newcommand{\Exp}{\mathrm{Exp}}
 \newcommand{\pois}{\mathrm{Pois}}
 \newcommand{\ber}{\mathrm{Ber}}
 
-% operatornames
 
-\newcommand{\inner}[1]{\left\langle#1\right\rangle}
+% ======================================================================
+% 06 | Operator names
+% ======================================================================
+\DeclareMathOperator*{\argmin}{arg\,min}
 \newcommand{\aff}{\operatorname{aff}}
-\newcommand{\ri}{\operatorname{ri}}
-\newcommand{\cl}{\operatorname{cl}}
 \newcommand{\bd}{\operatorname{bd}}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\Spec}{\operatorname{Spec}}
-\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\cl}{\operatorname{cl}}
 \newcommand{\cone}{\operatorname{cone}}
 \newcommand{\conv}{\operatorname{conv}}
-\newcommand{\im}{\operatorname{im}}
+\newcommand{\corank}{\operatorname{corank}}
+\DeclareMathOperator*{\cov}{\mathrm{cov}}
 \newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\im}{\operatorname{im}}
+\DeclareMathOperator*{\IO}{\mathrm{IO}}
+\newcommand{\mr}{\operatorname{mr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\supp}{\operatorname{supp}}
 
+
+% ======================================================================
+% 07 | Relations, arrows, and convergence
+% ======================================================================
+% Implication
+\newcommand{\imp}{\Rightarrow}
+\newcommand{\iimp}{\Longrightarrow}
+\renewcommand{\implies}{$\imp\ $}
+\newcommand{\pmi}{\Leftarrow}
+
+% Order relations
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\preceq}{\preccurlyeq}
+\renewcommand{\succeq}{\succcurlyeq}
+
+% Set relations
 \renewcommand{\subset}{\subseteq}
 \newcommand{\superset}{\supseteq}
 \newcommand{\supersetneq}{\supsetneq}
 
-% shortcuts 
-\newcommand{\bmat}[1]{\begin{bmatrix} #1 \end{bmatrix}}
-\newcommand{\rast}{^\ast}
-\newcommand{\rdag}{^{\dagger}}
-\newcommand{\e}{\operatorname{e}}
-\newcommand{\iu}{\operatorname{i}}
+% Arrow shorthand
+\newcommand{\paints}[2]{#1\to #2}
+
+% Convergence symbols; lower-case names are compatibility aliases
+\DeclareMathOperator*{\convergeInProb}{\overset{\tiny{p}}{\longrightarrow}}
+\DeclareMathOperator*{\convergeInDist}{\overset{\tiny{d}}{\longrightarrow}}
+\DeclareMathOperator*{\convergeas}{\overset{\tiny{a.s.}}{\longrightarrow}}
+\newcommand{\convergeinprob}{\convergeInProb}
+\newcommand{\convergeindist}{\convergeInDist}
+%\DeclareMathOperator*{\plim}{\operatorname{p\lim}}
+
+
+% ======================================================================
+% 08 | Probability, statistics, and information theory
+% ======================================================================
+% Probability and expectation
 \newcommand{\pp}{\mathbf{P}}
 \newcommand{\ppn}{\pp^{n}}
 \newcommand{\prob}{\mathbb{P}}
 \newcommand{\ee}{\mathbb{E}}
-\newcommand{\var}{\mathrm{var}}
-\newcommand{\rise}[1]{^{(#1)}}
-\newcommand{\mr}{\operatorname{mr}}
-\newcommand{\paints}[2]{#1\to #2}
-\newcommand{\rank}{\operatorname{rank}}
-\newcommand{\kl}[2]{\mathrm{KL}(#1\| #2)}
-\newcommand{\corank}{\operatorname{corank}}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\vol}{\textsc{Vol}}
-\newcommand{\Span}{\operatorname{span}}
 
-\newcommand{\hypo}{\texttt{h}}
+% Information-theoretic quantities
+\newcommand{\kl}[2]{\mathrm{KL}\!\left( {#1} \middle \| {#2}  \right)}
+\newcommand{\ckl}[3]{\mathrm{KL}\!\left( {#1} \middle\| {#2}  \,\middle\vert\, {#3} \right)}
 
-\newcommand{\spectralnorm}[1]{{\left\vert\kern-0.25ex\left\vert\kern-0.25ex\left\vert #1 
+
+% ======================================================================
+% 09 | Delimiters, matrices, and norms
+% ======================================================================
+\newcommand{\inner}[1]{\left\langle#1\right\rangle}
+\newcommand{\bmat}[1]{\begin{bmatrix} #1 \end{bmatrix}}
+
+\newcommand{\spectralnorm}[1]{{\left\vert\kern-0.25ex\left\vert\kern-0.25ex\left\vert #1
     \right\vert\kern-0.25ex\right\vert\kern-0.25ex\right\vert}}
-    
 
+
+% ======================================================================
+% 10 | Spacing and shorthand helpers
+% ======================================================================
+\newcommand{\sep}{\hspace{2em}}
+\newcommand{\ssep}{\hspace{1em}}
+\newcommand{\void}[1]{}                     % comment out the argument
+
+% Line-spacing shortcuts (mainly for drafts)
+\newcommand{\doublespaced}{\renewcommand{\baselinestretch}{2}\normalsize}
+\newcommand{\singlespaced}{\renewcommand{\baselinestretch}{1}\normalsize}
+\newcommand{\draftspaced}{\renewcommand{\baselinestretch}{1.5}\normalsize}
+%\newcommand{\todo}[1]{[#1]\marginpar{\mbox{\Huge !}}}
+
+% Superscript shortcuts
+\newcommand{\rast}{^\ast}
+\newcommand{\rdag}{^{\dagger}}
+\newcommand{\rise}[1]{^{(#1)}}
+
+% Typo alias kept for compatibility
+\newcommand{\Simga}{\Sigma}
+
+
+% ======================================================================
+% 11 | Equation and theorem numbering
+% ======================================================================
 %\setcounter{chapter}{-1}
-
 \numberwithin{equation}{chapter}
-% ----------------------------------------------------------------------
-% theorem definitions
-% numbered by default: 
-% 	theorem, lemma, proposition, corollary, example, principle
-% unnumbered by default: 
-%	definition, openproblem, remark, remarks, convention
+
+
+% ======================================================================
+% 12 | Theorem environments
+% ======================================================================
+% Numbered by default:
+%   theorem, lemma, proposition, corollary, example, principle
+% Unnumbered by default:
+%   definition, openproblem, remark, remarks, convention
 %
-% get unnumbered versions by un-lemma etc., numbered by n-definition etc. 
-
-
+% Use the un- prefix for unnumbered versions and the n- prefix for
+% numbered versions.  The b prefix means bold.
 
 \theoremstyle{plain}
-\newtheorem{n-lemma}[equation]{Lemma}
 \newtheorem{n-theorem}[equation]{Theorem}
+\newtheorem{n-lemma}[equation]{Lemma}
 \newtheorem{n-proposition}[equation]{Proposition}
-\newtheorem{n-corollary}[equation]{Corollary} 
+\newtheorem{n-corollary}[equation]{Corollary}
 \newtheorem{n-principle}[equation]{Principle}
 \newtheorem{n-claim}[equation]{Claim}
 \newtheorem{n-assumption}[equation]{Assumption}
 
-\newtheorem*{un-lemma}{Lemma}
 \newtheorem*{un-theorem}{Theorem}
+\newtheorem*{un-lemma}{Lemma}
 \newtheorem*{un-proposition}{Proposition}
-\newtheorem*{un-corollary}{Corollary} 
+\newtheorem*{un-corollary}{Corollary}
 \newtheorem*{un-principle}{Principle}
 \newtheorem*{un-claim}{Claim}
 
@@ -210,13 +306,13 @@
 \newtheorem{n-definition}[equation]{Definition}
 \newtheorem{n-condition}[equation]{Condition}
 \newtheorem{n-openproblem}[equation]{Open Problem}
-\newtheorem{bn-remark}[equation]{Remark}		% bold remark
+\newtheorem{n-problem}[equation]{Problem}
+\newtheorem{bn-remark}[equation]{Remark}     % bold remark
 
 \newtheorem*{un-definition}{Definition}
 \newtheorem*{un-openproblem}{Open Problem}
-\newtheorem*{bun-remark}{Remark}		% bold unnumbered remark
 \newtheorem*{un-problem}{Problem}
-\newtheorem{n-problem}[equation]{Problem}
+\newtheorem*{bun-remark}{Remark}             % bold unnumbered remark
 
 \theoremstyle{remark}
 \newtheorem{n-example}[equation]{Example}
@@ -228,122 +324,150 @@
 \newtheorem*{un-remarks}{Remarks}
 \newtheorem*{un-convention}{Convention}
 
-% defaults numbered/unnumbered
-\newenvironment{theorem}{\begin{mdframed}[linewidth=1pt,            
-        innerleftmargin=10pt,
-        innertopmargin=8pt,
-        skipabove=10pt] 
-\vspace{-\topsep}\begin{n-theorem}}{\end{n-theorem}\end{mdframed}}
-\newenvironment{lemma}{\begin{mdframed}[linewidth=1pt,            
-        innerleftmargin=10pt,
-        innertopmargin=8pt,
-        skipabove=10pt] 
-\vspace{-\topsep}\begin{n-lemma}}{\end{n-lemma}\end{mdframed}}
-\newenvironment{proposition}{\begin{mdframed}[linewidth=1pt,           
-        innerleftmargin=10pt,
-        innertopmargin=8pt,
-        skipabove=10pt] 
-\vspace{-\topsep}\begin{n-proposition}}{\end{n-proposition}\end{mdframed}}
-\newenvironment{corollary}{\begin{mdframed}[linewidth=1pt,            
-        innerleftmargin=10pt,
-        innertopmargin=8pt,
-        skipabove=10pt] 
-\vspace{-\topsep}\begin{n-corollary}}{\end{n-corollary}\end{mdframed}}
-\newenvironment{definition}{\begin{mdframed}[linewidth=1pt,            
-        innerleftmargin=10pt,
-        innertopmargin=8pt,
-        skipabove=10pt] 
-\vspace{-\topsep}\begin{n-definition}}{\end{n-definition}\end{mdframed}}
-\newenvironment{condition}{\begin{n-condition}}{\end{n-condition}}
-\newenvironment{assumption}{\begin{mdframed}[linewidth=1pt,            
-        innerleftmargin=10pt,
-        innertopmargin=8pt,
-        skipabove=10pt] 
-\vspace{-\topsep}\begin{n-assumption}}{\end{n-assumption}\end{mdframed}}
-\newenvironment{example}{\begin{mdframed}[linewidth=1pt,            
-        innerleftmargin=10pt,
-        innertopmargin=8pt,
-        skipabove=10pt] 
-\begin{n-example}}{\end{n-example}\end{mdframed}}
-\newenvironment{openproblem}{\begin{un-openproblem}}{\end{un-openproblem}}
-\newenvironment{principle}{\begin{n-principle}}{\end{n-principle}}
-\newenvironment{remark}{\begin{mdframed}[linewidth=1pt,            
-        innerleftmargin=10pt,
-        innertopmargin=12pt,
-        skipabove=10pt] 
-\vspace{-\topsep}\begin{n-remark}}{\end{n-remark}\end{mdframed}}
-\newenvironment{remarks}{\begin{un-remarks}}{\end{un-remarks}}
-\newenvironment{convention}{\begin{un-convention}}{\end{un-convention}}
-\newenvironment{claim}{\begin{un-claim}}{\end{un-claim}}
-\newenvironment{problem}{\begin{n-problem}}{\end{n-problem}}
+% Framed wrappers for commonly used environments
+\newenvironment{theorem}
+  {\begin{mdframed}[linewidth=1pt,
+                    innerleftmargin=10pt,
+                    innertopmargin=8pt,
+                    skipabove=10pt]
+   \vspace{-\topsep}\begin{n-theorem}}
+  {\end{n-theorem}\end{mdframed}}
 
+\newenvironment{lemma}
+  {\begin{mdframed}[linewidth=1pt,
+                    innerleftmargin=10pt,
+                    innertopmargin=8pt,
+                    skipabove=10pt]
+   \vspace{-\topsep}\begin{n-lemma}}
+  {\end{n-lemma}\end{mdframed}}
+
+\newenvironment{proposition}
+  {\begin{mdframed}[linewidth=1pt,
+                    innerleftmargin=10pt,
+                    innertopmargin=8pt,
+                    skipabove=10pt]
+   \vspace{-\topsep}\begin{n-proposition}}
+  {\end{n-proposition}\end{mdframed}}
+
+\newenvironment{corollary}
+  {\begin{mdframed}[linewidth=1pt,
+                    innerleftmargin=10pt,
+                    innertopmargin=8pt,
+                    skipabove=10pt]
+   \vspace{-\topsep}\begin{n-corollary}}
+  {\end{n-corollary}\end{mdframed}}
+
+\newenvironment{definition}
+  {\begin{mdframed}[linewidth=1pt,
+                    innerleftmargin=10pt,
+                    innertopmargin=8pt,
+                    skipabove=10pt]
+   \vspace{-\topsep}\begin{n-definition}}
+  {\end{n-definition}\end{mdframed}}
+
+\newenvironment{condition}
+  {\begin{n-condition}}
+  {\end{n-condition}}
+
+\newenvironment{assumption}
+  {\begin{mdframed}[linewidth=1pt,
+                    innerleftmargin=10pt,
+                    innertopmargin=8pt,
+                    skipabove=10pt]
+   \vspace{-\topsep}\begin{n-assumption}}
+  {\end{n-assumption}\end{mdframed}}
+
+\newenvironment{example}
+  {\begin{mdframed}[linewidth=1pt,
+                    innerleftmargin=10pt,
+                    innertopmargin=8pt,
+                    skipabove=10pt]
+   \begin{n-example}}
+  {\end{n-example}\end{mdframed}}
+
+\newenvironment{openproblem}
+  {\begin{un-openproblem}}
+  {\end{un-openproblem}}
+
+\newenvironment{principle}
+  {\begin{n-principle}}
+  {\end{n-principle}}
+
+\newenvironment{remark}
+  {\begin{mdframed}[linewidth=1pt,
+                    innerleftmargin=10pt,
+                    innertopmargin=12pt,
+                    skipabove=10pt]
+   \vspace{-\topsep}\begin{n-remark}}
+  {\end{n-remark}\end{mdframed}}
+
+\newenvironment{remarks}
+  {\begin{un-remarks}}
+  {\end{un-remarks}}
+
+\newenvironment{convention}
+  {\begin{un-convention}}
+  {\end{un-convention}}
+
+\newenvironment{claim}
+  {\begin{un-claim}}
+  {\end{un-claim}}
+
+\newenvironment{problem}
+  {\begin{n-problem}}
+  {\end{n-problem}}
 
 %\newaliascnt{equation}{n-lemma}
 %\aliascntresetthe{equation}
 
-% proofs
+
+% ======================================================================
+% 13 | Proof environments
+% ======================================================================
 \renewenvironment{proof}
-{\noindent{\em Proof:}\hspace{.5em}\textrm}
-{\hfill\qedsymbol
+  {\noindent{\em Proof:}\hspace{.5em}\textrm}
+  {\hfill\qedsymbol\par\vspace{1em}}
 
-\vspace{1em}}
+\newenvironment{proofof}[1]                 % loose proofs
+  {\begin{trivlist}\item[]{\em Proof of #1:\hspace{.5em}}\rm}
+% {\end{trivlist}}
+  {\hfill\qedsymbol
+   \end{trivlist}}
 
+\newenvironment{proofsketch}                % proof sketch
+  {\begin{trivlist}\item[]{\em Proof sketch:\hspace{.5em}}\rm}
+  {\hfill\qedsymbol
+   \end{trivlist}}
 
-
-
-\newenvironment{proofof}[1]			% loose proofs
-	{\begin{trivlist}\item[]{\em  Proof of #1:\hspace{.5em}}\rm}
-% 	{\end{trivlist}}
-	{\hfill\qedsymbol
-	\end{trivlist}}
-\newenvironment{proofsketch}			% proof sketch
-	{\begin{trivlist}\item[]{\em  Proof sketch:\hspace{.5em}}\rm}
-	{\hfill\qedsymbol
-	\end{trivlist}}
-
-\renewcommand{\qed}{} 		% turn off automatic AMS-style \qed'ing.
-\newcommand{\eotsymbol}{{\large $\Box$}} 	% can be redefined
+\renewcommand{\qed}{}                       % turn off automatic AMS \qed
+\newcommand{\eotsymbol}{{\large $\Box$}}    % can be redefined
 \newcommand{\eot}{{\hspace*{\fill}\eotsymbol}}
-\newcommand{\eottwo}{\vspace{-5ex}\par\eot}	% \eot after math display
-
-% ----------------------------------------------------------------------
-% case distinctions: label is flush left. 
-% caselist causes no indentation. May use \case for automatic numbering
-% itemlist causes indentation. 
-% nienumerate is like enumerate but flush left
-
-\newcounter{casecounter}
-\newlength{\normalparindent}
-\setlength{\normalparindent}{\parindent}
-\newenvironment{caselist}
-	{\begin{list}{{\bf Case \arabic{casecounter}:}}
-	 {\usecounter{casecounter}
-		\setlength{\leftmargin}{0ex}
-		\setlength{\labelwidth}{0ex} 		 
-		\setlength{\labelsep}{2ex}
-		\setlength{\itemindent}{\labelsep}	
-		\setlength{\parsep}{0ex}
-		\setlength{\listparindent}{\normalparindent}
-	}}	
-	{\end{list}}
-\newcommand{\case}{\item}
-\newcommand{\caseimp}{\case[$\imp$:]}
-\newcommand{\casepmi}{\case[$\pmi$:]}
-\newcommand{\impl}[2]{$\text{#1}\imp\text{#2}$}
-\newcommand{\caseimpl}[2]{\case[\impl{#1}{#2}:]}
-\newenvironment{itemlist}{\begin{list}{\undefinedcase}
- 	{	\setlength{\leftmargin}{2.5ex}
-		\setlength{\labelwidth}{1.5ex}
- 		\setlength{\labelsep}{1ex}
-		\setlength{\itemindent}{0ex}}}
- 	{\end{list}}
-
-\newcounter{nicounter}
-\newenvironment{nienumerate} % enumerate but no indentation
-	{\begin{list}{\arabic{nicounter}.}
-{\usecounter{nicounter} 		 \setlength{\leftmargin}{0ex}
-\setlength{\labelwidth}{0ex} 		 \setlength{\labelsep}{1ex}
-\setlength{\itemindent}{\labelsep} 	}	} 	{\end{list}}
+\newcommand{\eottwo}{\vspace{-5ex}\par\eot} % \eot after a math display
 
 
-
+% ======================================================================
+% 14 | Lists
+% ======================================================================
+% Use the standard itemize/enumerate environments.  The enumitem
+% package is loaded in packages.tex, so formatting can be controlled
+% locally.  The retired custom list wrappers were equivalent to:
+%
+% Indented, unlabelled list:
+%   \begin{itemize}[label={}, leftmargin=2.5ex, labelwidth=1.5ex,
+%                   labelsep=1ex, itemindent=0pt]
+%     \item ...
+%   \end{itemize}
+%
+% Flush-left numbered list:
+%   \begin{enumerate}[label=\arabic*., leftmargin=0pt, labelwidth=0pt,
+%                     labelsep=1ex, itemindent=1ex]
+%     \item ...
+%   \end{enumerate}
+%
+% Case-labelled list:
+%   \begin{enumerate}[label=\bfseries Case \arabic*:, leftmargin=0pt,
+%                     labelwidth=0pt, labelsep=2ex, itemindent=2ex,
+%                     align=left, parsep=0pt]
+%     \item ...
+%     \item[$\Rightarrow$:] ...
+%   \end{enumerate}

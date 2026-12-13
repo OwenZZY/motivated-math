@@ -1,58 +1,118 @@
-%\usepackage{makeidx}
-%\makeindex
-%======================================================================
-% Use fonts in the Times family.
-%
-%\DeclareOldFontCommand{\rm}{\rmfamily}{\mathrm}
-%\DeclareOldFontCommand{\bf}{\bfseries}{\mathbf}
-%\DeclareOldFontCommand{\it}{\itshape}{\mathit}
-%\DeclareOldFontCommand{\sf}{\sffamily}{\mathsf}
-%\DeclareOldFontCommand{\tt}{\ttfamily}{\mathtt}
-
-% General styles
-\usepackage[T1]{fontenc}
-\usepackage{latexsym}	% LaTeX fonts
-\usepackage{amsmath}  	% \text{} etc
-\usepackage{amsthm}   	% AMS style theorem and proof environments
-\usepackage{amssymb}  	% for \feedback symbol; superset of amsfonts
-\usepackage{mathrsfs}	% special script style \mathscr{S} for \Set
-%\usepackage{OldStandard} % vintage font matching the original paper
-%\usepackage{Oldstmaryrd} % old-style math symbols
-\usepackage{stmaryrd}
-\usepackage{xy}	% Xy-Pic
-\usepackage{bbm}
-\usepackage{mdframed}
-%\usepackage{natbib}
-%\usepackage{microtype}
-
+% ======================================================================
+% packages.tex
 % ----------------------------------------------------------------------
+% Shared package loading for all Notes documents.
+%
+% This is a preamble fragment, not a standalone document.  Load it after
+% \documentclass and before \begin{document}:
+%
+%   \input{../preamble/packages}
+%   \input{../preamble/alias}
+%
+% Package order matters.  hyperref is deliberately loaded near the end;
+% packages that depend on it (bookmark, cleveref) must follow it.
+%
+% Document-specific page geometry, headers, and title formats stay in the
+% corresponding main .tex file.
+% ======================================================================
 
-% To produce straighter arrows, uncomment the following two lines:
 
-%\xyoption{ps}		% backend
-%\xyoption{dvips}	% To have prettier straight lines etc.
+% ======================================================================
+% 01 | Encoding and typography
+% ======================================================================
+\usepackage[T1]{fontenc}             % T1 encoding: proper glyphs and hyphenation
+\usepackage{microtype}               % subtle character protrusion and font expansion
+\usepackage{setspace}                % line spacing via \setstretch
 
 
-% \usepackage{geometry}
-% \usepackage{graphicx}
+% ======================================================================
+% 02 | Mathematics
+% ======================================================================
+\usepackage{amsmath}                 % AMS math environments and commands
+\usepackage{amsthm}                  % theorem/proof styles and environments
+\usepackage{amssymb}                 % AMS symbols and \mathbb
+\usepackage{mathrsfs}                % \mathscr script alphabet
+\usepackage{bm}                      % bold math symbols; provides \bm
 
-%\usepackage[ruled,vlined,linesnumbered]{algorithm2e}%vlined
-\usepackage{empheq}
-\usepackage{blkarray}
-\usepackage{tikz}
-\usepackage{algpseudocode}
-\usepackage{enumitem}
 
-\usepackage{caption}
+% ======================================================================
+% 03 | Draft checking tools (commented)
+% ======================================================================
+% refcheck must be loaded after amsmath and/or hyperref; the math packages
+% above already satisfy that requirement.
+% \usepackage{refcheck}              % report unused labels and bibitems
+% \usepackage[pagewise]{lineno}      % line numbers in the margin; also use \linenumbers
+
+
+% ======================================================================
+% 04 | Special symbols and equation layouts (optional; unused)
+% ======================================================================
+% Uncomment only when a note actually needs one of these.
+% \usepackage{latexsym}              % legacy LaTeX symbol commands
+% \usepackage{stmaryrd}              % extra math symbols, e.g. \llbracket
+% \usepackage{bbm}                   % blackboard-bold variants, e.g. \mathbbm{1}
+% \usepackage{empheq}                % boxed/emphasized groups of equations
+% \usepackage{blkarray}              % matrices with labeled rows and columns
+
+
+% ======================================================================
+% 05 | Graphics, diagrams, and algorithms
+% ======================================================================
+\usepackage{graphicx}                % \includegraphics; needed by the LP figures
+\usepackage{epstopdf}                % on-the-fly EPS-to-PDF conversion for pdfLaTeX
+
+% Optional drawing and algorithm packages, currently unused.
+% \usepackage{xy}                    % legacy XY-Pic diagrams
+% \xyoption{ps}                      % XY-Pic PostScript backend
+% \xyoption{dvips}                   % XY-Pic dvips backend
+% \usepackage{tikz}                  % general TikZ drawings
+% \usepackage{tikz-cd}               % planned for upcoming notes; loads TikZ
+% \usepackage{algpseudocode}         % algorithmic pseudocode
+% Alternative algorithm package (planned for upcoming notes):
+% \usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+
+
+% ======================================================================
+% 06 | Layout, lists, and captions
+% ======================================================================
+\usepackage{geometry}                % page dimensions; configure per document
+\usepackage{enumitem}                % local itemize/enumerate customisation
+\usepackage{mdframed}                % framed theorem environments used by alias.tex
+\usepackage{array}                   % extended table column specifications
+\usepackage{caption}                 % caption formatting
 \captionsetup{width=1\textwidth}
-%\usepackage{bookmark}
-%\usepackage{cleveref}
-%\crefname{algocf}{alg.}{algs.}
-%\Crefname{algocf}{Algorithm}{Algorithms}
-
-\newcommand{\doublespaced}{\renewcommand{\baselinestretch}{2}\normalsize}
-\newcommand{\singlespaced}{\renewcommand{\baselinestretch}{1}\normalsize}
-\newcommand{\draftspaced}{\renewcommand{\baselinestretch}{1.5}\normalsize}  
-		% for 10pt draft only
+\usepackage{fancyhdr}                % page headers and footers
+\usepackage{titlesec}                % section-title formatting
 
 
+% ======================================================================
+% 07 | Hyperlinks and references
+% ======================================================================
+\usepackage{hyperref}                % clickable references and PDF metadata
+% \usepackage{bookmark}              % better PDF bookmarks; uncomment after hyperref
+% \usepackage{cleveref}              % smart cross-references; uncomment after hyperref
+% \crefname{algocf}{alg.}{algs.}
+% \Crefname{algocf}{Algorithm}{Algorithms}
+
+
+% ======================================================================
+% 08 | Indexing and legacy experiments (commented)
+% ======================================================================
+% Selective commenting:
+% \usepackage{comment}               % comment environment
+% \excludecomment{proof}             % example: suppress every proof environment
+%
+% Indexing and citations:
+% \usepackage{makeidx}               % index generation
+% \makeindex
+% \usepackage{natbib}                % author-year citations
+%
+% Vintage font experiments:
+% \usepackage{OldStandard}           % vintage text font from oldstandard/
+% \usepackage{Oldstmaryrd}           % old-style math symbols
+% Legacy font-command definitions from the old thesis template:
+% \DeclareOldFontCommand{\rm}{\rmfamily}{\mathrm}
+% \DeclareOldFontCommand{\bf}{\bfseries}{\mathbf}
+% \DeclareOldFontCommand{\it}{\itshape}{\mathit}
+% \DeclareOldFontCommand{\sf}{\sffamily}{\mathsf}
+% \DeclareOldFontCommand{\tt}{\ttfamily}{\mathtt}

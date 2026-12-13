@@ -1,12 +1,25 @@
 % !TEX root = ./csi-main.tex
 \chapter{Introduction}\label{chapter:intro} 
 
+How do observations become a basis for learning? We may use a sample average to estimate an unknown mean, update a probability model after observing data, or fit a neural network by minimizing a loss. These procedures serve different purposes, but understanding them leads to related questions: what do the observations tell us, what assumptions make that information useful, and what justifies the calculation we perform?
+
+This booklet develops probability theory with those questions in view. It is intended for readers who know calculus and basic linear algebra and want to understand the probabilistic language of statistics, machine learning, and deep learning. Its guiding principle is that motivation belongs within the mathematical development itself: a new object should answer a question we have reason to ask, and its construction should draw on what we already understand. We will examine what calls for each construction, which requirements determine it, and where a modeling choice remains. Following this development from elementary probability toward learning and inference, we will often find that an apparently unfamiliar concept is a familiar object taking on a new role.
+
+The connections are sometimes closer than their terminology suggests. A negative log-likelihood is a sum of transformed observations, so its average can be studied using a law of large numbers. A sampling distribution and a posterior distribution describe the same joint model in different conditional directions. A variational objective can arise from an exact identity whose remaining term measures the discrepancy between an approximate distribution and a posterior. Recognizing these relationships lets us carry understanding from one setting into another.
+
+We will therefore pay particular attention to how new objects enter the discussion. Whenever possible, we begin with a question that the available mathematics does not yet answer. We examine the difficulty, introduce what is needed, and return to the question. This is not necessarily the historical order of discovery; it is an order chosen to make the mathematical dependencies intelligible. We will also distinguish requirements from choices. Some constructions are determined by the properties we ask them to satisfy. Others depend on a modeling assumption or on the task we have chosen to solve.
+
+Care-with-notation supports this booklet. We will explain what an expression denotes before relying on its conventional abbreviations, and make clear which quantities vary, which are fixed, and which measure governs an expectation. The goal is to make the meaning of these notations clear before applying them in a conventional environment. Some arguments will take work, and not every question will be settled at its first appearance. We will also attempt to make clear what has been established or assumed, and what remains to be explained. The reader should be able to see both why a calculation is valid and why it is worth doing.
+
+We assume familiarity with calculus, elementary linear algebra, and the reading of mathematical arguments, but not a previous course in measure-theoretic probability. Some analytical tools are recalled when needed. Results stated as \emph{propositions} may be used without proof when their proofs lie outside our scope. \emph{Theorems} form the main development; any proof deferred or left to the reader is identified as such. Our aim is not to replace the compact notation used elsewhere with permanently longer formulas. Compact notation becomes useful once its omissions are understood. We want to reach the point where a reader can use it, expand it when necessary, and recognize when an assumption has changed. If a step is unclear, asking what is being held fixed, what is being averaged, or where a probability measure came from is a mathematical way to continue.
+
+\section{Reality and Uncertainty}
+
 We start with no knowledge of probability and consider the following intuitive example of coin flipping. 
 
 \begin{example}[Coin-Flipping]\label{ex:coin}
 A {\em coin-flipping} experiment is usually modeled with a binary {\em outcome}, represented by the set $\{0, 1\}$, where $0$ represents a landing on the tail and $1$ represents a landing on the head (or the other way around). We may then talk about and denote the {\em events} and the {\em certainty/uncertainty} after performing one experiment. 
 
-%The event space is $ \{\emptyset, \{0\}, \{1\}, \{0, 1\}\}$ so that we can interpret each event with probability as 
 \begin{itemize}[noitemsep]
 \item $\pp(\{0\})$ and $\pp(\{1\})$ are the probabilities of the coin landing on the tail or the head, respectively; if we say $\pp(\{1\}) = p \times 100 \%$ for some real number $0\leq p\leq 1$, then we would say $\pp(\{0\}) = (1-p)\times 100\%$. 
 \item $\pp(\{0, 1\})$ is the probability of the coin landing on the head {\bf or} the tail, which is something that happens certainly; we say that $\pp(\{0, 1\}) = 100\% = 1$. 
@@ -16,15 +29,28 @@ A {\em coin-flipping} experiment is usually modeled with a binary {\em outcome},
 If we assume $\pp(\{0\}) = \pp(\{1\}) = 1/2$, then the experiment is also known as the {\em fair coin-flipping experiment}. When we assume that the coin is manipulated so that it is {\em unfair}, where the probabilities of landing on the two sides are nonidentical, we generally set up a {\em parameter} $\theta = p$ taken from a parametric domain, the real interval $(0, 1)$, so that $\pp(\{1\}) = p$ and $\pp(\{0\}) = 1 - p$.  
 \end{example}
 
-For both classical and Bayesian probability, an experiment is {\em modeled} with a quadruple $S = (\Omega, {\cal F}, \Theta, \pp_{S, \theta})$, where $\Omega$ is a set called the {\em outcome space}, ${\cal F}$ is the set of subsets of $\Omega$ called the {\em event space} that obey certain rules that we will introduce soon, $\pp = \pp_{S, \theta}$ is a real-valued function defined on ${\cal F}$ called the {\em probability distribution}, and $\Theta$ is a set called the parameter space, which usually is a subset of an Euclidean space; For simplicity and depending on the final purpose, the subscripts $S$ and $\theta$ of $\pp_{S, \theta}$ are often omitted when the context is clear and $\theta$ is omitted if the true value of the parameter $\theta \in \Theta$ is assumed. 
-
-In the coin-flipping experiment, the outcome space is $\Omega = \{0, 1\}$ and the event space is $ {\cal F} = \{\emptyset, \{0\}, \{1\}, \{0,1\}\} $, which consists of all subsets of $\Omega$; such a set is also known as the power set of the outcome space $\{0, 1\}$. A {\em power set} of a set $S$ is the set of all subsets of $S$, denoted by $\calP(S)$. The real-valued probability function $\pp$ satisfies the property that 
+For both classical and Bayesian probability, an experiment is {\em modeled} with a triple $S = (\Omega, {\cal F}, \pp)$, where $\Omega$ is a set called the {\em outcome space}, ${\cal F}$ is a set of subsets of $\Omega$ called the {\em event space} obeys that
 \begin{itemize}[noitemsep]
-\item for all $A \in \cal F$, we have $\pp(\Omega \setminus A) = 1 - \pp(A)$. 
-\item $\pp(\emptyset) = 0$ and $\pp(\Omega) = 1$, and, 
+\item $\emptyset, \Omega \in \calF$, 
+\item if $A\in\calF$, then $\Omega \setminus \calF$, and
+\item $\cal F$ is closed under finite or countable union,
+\end{itemize} 
+and a {\em probability measure}, which is a real-valued function defined on $\calF$, such that
+\begin{itemize}[noitemsep]
+\item $\pp(\emptyset) = 0$ and $\pp(\Omega) = 1$,
+\item for all $A \in \cal F$, we have $\pp(\Omega \setminus A) = 1 - \pp(A)$, and 
 \item for $A, B\in {\cal F}$, we have that 
 \[ \pp(A\cup B) = \pp(A) + \pp(B) - \pp(A\cap B). \]
 \end{itemize}
+
+An immediate result is the celebrated {\em union bound}, whose proof immediately follows the induction on the number of events. 
+\begin{lemma}[Union Bound]
+Let $A_1, A_2, \dots, A_n\in\calF$; we have that 
+\[ \pp\left(\bigcup_{i=1}^n A_i\right)\leq \sum_{i=1}^n\pp(A_i) \]
+\end{lemma}
+
+In the coin-flipping experiment, the outcome space is $\Omega = \{0, 1\}$ and the event space is 
+\[ {\cal F} = \{\emptyset, \{0\}, \{1\}, \{0,1\}\}, \] which consists of all subsets of $\Omega$; such a set, the set containing all subsets of it, is also known as the {\em power set} of the target set. A {\em power set} of a set $S$, denoted by $\calP(S)$, is the set of all subsets of $S$. 
 
 \begin{example}[Dice-Rolling]\label{ex:dice}
 A {\em fair 6-sided dice-rolling} experiment is usually modeled with the outcome space $\Omega = \{1, 2, 3, 4, 5, 6\}$ where each element corresponds to the number represented on each side. If the dice is fair, then we assume $\pp(\{i\}) = 1/6$ for all outcomes $i \in \{1, 2, \dots, 6\}$. For the event space $\calP(\{1, 2, \dots, 6\})$, we may describe events in natural language; for examlple: 
@@ -36,19 +62,12 @@ More generally, a fair or {\em unfair} dice-rolling experiment may be modeled wi
 \[\Theta = \left\{(d_1, d_2, \dots , d_D): \forall i\in\{1,2,\dots 6\}, d_i \in\rr, \sum_{i = 1}^D d_i = 1  \right\}. \]
 \end{example}
 
-The event space can be more generally defined as a {\em $\sigma$-algebra} on a set $\Omega$, which satisfies the following condition: 
-\begin{itemize}[noitemsep]
-\item $\emptyset, \Omega \in {\cal F}$,  
-\item If $S \in {\cal F}$, then $\Omega\setminus S \in {\cal F}$. 
-\item $\cal F$ is closed under finite or countable union.
-\end{itemize}
-One may verify that the power set of a set is a $\sigma$-algebra and, moreover, it is a maximal one; that is, any $\sigma$-algebra on $\Omega$ is a subset of $\calP(\Omega)$. In finite outcome spaces, we may assign probability to each singleton that contains only one outcome. In contrast, this is generally infeasible for the uncountable case unless the probability space has a specific setup. 
-%As an example, consider the case when $\Omega = [0,1]$ and we have assigned $\pp(\{\omega\}) = c > 0$ for all elements $\omega \in \Omega $, then the countable subset $\{1/t: t\in \nn_+\} \subset \Omega$ has an undefined probability since each singleton set is disjoint and the sum of their probability does not exist. 
+The three conditions defining an event space are more generally known as a {\em $\sigma$-algebra} on a set $\Omega$. One may verify that the power set of a set is a $\sigma$-algebra and, moreover, it is a maximal one; that is, any $\sigma$-algebra on $\Omega$ is a subset of $\calP(\Omega)$. In finite outcome spaces, we may assign probability to each singleton that contains only one outcome. In contrast, this is generally infeasible for the uncountable case unless the probability space has a specific setup. 
 For uncountable cases, in which we will focus on $\Omega \subset \rr^d$ for $d\geq 1$, the probability is the Riemann integral of some underlying function over an event. That is, let $(\Omega, {\cal F}, \pp)$ be a probability space where $\pp = \int_\cdot f$ for some $f:\Omega \to \rr$; we have that \[\pp(A) = \int_{A} f = \int_{A} f(x)~\dd x ~~~\text{for each $A\in{\cal F}$}.\]
-Note that there is a unified definition of a probability function for both countable and uncountable cases using the Lebesgue integral; this is distracting from our main context, so we skip it. 
+Note that there is a unified definition of a probability function for both countable and uncountable cases using the Lebesgue integral, which we come back in a later chapter. 
 
 \begin{example}\label{ex:uniform}
-We suppose you know nothing about the {\em single-precision floating-point format} (a.k.a. FP32) or any number encoding in the computer and suppose you know nothing about the programming language \texttt{Python}. You want to generate a real number between 0 and 1 with no bias on any specific number; the IT helper gives you a Python code with \texttt{numpy.random.uniform()} and tells you that it is under the probability model such that its outcome space is $\Omega = [0, 1]$ and a probability function $f_U$ satisfies that, for intervals $I = (a, b), J = (c, d)\in{\cal F}$ such that $b-a = d-c$, we have that 
+We suppose you know nothing about the {\em single-precision floating-point format} (a.k.a. FP32) or any number encoding in the computer and suppose you know nothing about the programming language \texttt{Python}. You want to generate a real number between 0 and 1 with no bias on any specific number; the IT helper gives you Python code with \texttt{numpy.random.uniform()} and tells you that it is under the probability model such that its outcome space is $\Omega = [0, 1]$ and a probability function $f_U$ satisfies that, for intervals $I = (a, b), J = (c, d)\in{\cal F}$ such that $b-a = d-c$, we have that 
 \[ \int_{a}^b f_U(x)~ \dd x = \int_c^d f_U(x) ~\dd x. \]
 You then realize that, following the rules for a function to be a probability function and the above-mentioned property, we have that $ f_U(x) = 1$. Since you only learned probability for finite outcome spaces, you took a guess and asked the IT help dude, ``so the probability of me getting any number is 100\%?'' My dude did not laugh and gave a short tutorial: ``Well, not at all. When your outcome space is not a discrete set, such as an interval $(0, 1)$, the probability function itself basically represents no probability, but only the integral does.'' He then told you: ``If you take \texttt{numpy.random.uniform(0, 0.1)}, which means a number generator producing a number between 0 and 0.1 uniformly, then you will find that $f_U(x) = 10$ for all $x\in (0, 0.1)$. This does not mean that the function gives you 10 number; if you want 10 number, there is another parameter to insert in this function.'' 
 
@@ -78,14 +97,14 @@ To some extent, the probability of an event remains a hypothetical notion of ``u
 
 We start with a slightly abused, informal definition of a random variable. A {\em random variable}, which is neither random nor variable, is an observation of one experiment with a presumed outcome space. Let $X$ be the observation of a coin-flipping experiment; we may say ``$X = 1$'' if the coin lands on the head and ``$X=0$'' if the coin lands on the tail. Let $Y$ be a random variable in the class-grade case; we may say ``$Y = 65$'' if, under a certain selection strategy, we have selected a student who has a grade of 65.
 
-Throughout the first chapters we are always in the following special situation: the outcome space $\Omega$ is already a subset of $\rr$ (or of $\rr^d$). Thus, saying ``the outcome of the experiment is $x$'' or ``$X$ takes the value $x$'' refers to the same thing. In brief, we treat a random variable $X$ {\bf as a notation} for now.
+Throughout the first chapters we are always in the following special situation: the outcome space $\Omega$ is already a subset of $\rr$ (or of $\rr^d$). Thus, saying ``the outcome of the experiment is $x$'' or ``$X$ takes the value $x$'' refers to the same thing. In brief, we treat a random variable $X$ as a notation {\bf for now}.
 
-To be precise about what the notation abbreviates: let $S = (\Omega, {\cal F}, \pp)$ with $\Omega\subset\rr$, and let $B\in\calB(\rr)$ be an interval. Until later, the expression $\pp(X\in B)$ should be understood precisely as $\pp(B)$. Thus if $B=\{a\}$ is a singleton we write $X=a$; if $B=[a,b]$ is an interval we write $\pp(a\leq X\leq b)=\pp(X\in[a,b])$. 
+To be precise about what the notation abbreviates: let $S = (\Omega, {\cal F}, \pp)$ with $\Omega\subset\rr$, and let $B$ be an interval. Until later, the expression $\pp(X\in B)$ should be understood as $\pp(B)$ equivalently. Thus if $B=\{a\}$ is a singleton we write $X=a$; if $B=[a,b]$ is an interval we write $\pp(a\leq X\leq b)=\pp(X\in[a,b])$. 
 
-We do owe the reader a definition, and we pay that debt in Section~\ref{sec:rv-revisited}, where a random variable becomes a measurable function $X:\Omega\to\rr$ and $\pp(X\in B)=\pp\circ X^{-1}(B)$ holds by definition. Until then, every statement below should be read with $X=\mathrm{id}$ in mind; a reader who wants the general picture may look ahead without losing the thread, since when $\Omega\subset\rr$ and $X=\mathrm{id}$ the general definition degenerates to the notation used here.
+We do owe the reader a definition, and we pay that debt in Section~\ref{sec:rv-revisited}, where a random variable becomes a function $X:\Omega\to\rr$ and $\pp(X\in B)=\pp\circ X^{-1}(B)$ holds by definition. Until then, every statement below should be read with $X=\mathrm{id}$ in mind; a reader who wants the general picture may look ahead without losing the thread, since when $\Omega\subset\rr$ and $X=\mathrm{id}$ the general definition degenerates to the notation used here.
 
 \begin{example}[Random Variable Notations for Example~\ref{ex:dice}]
-Let $X$ be a random variable defined on a fair dice-rolling experiment, a probability space $(\Omega, {\cal F}, \pp_p)$ where $\Omega = \{1,2,\dots, 6\}$, ${\cal F} = \calP(\Omega)$, and $\pp(\{d\}) = 1/6$ for all $d\in \Omega$. The following are examples of notations for random variables. 
+Let $X$ be a random variable defined on a fair dice-rolling experiment, a probability space $(\Omega, {\cal F}, \pp)$ where $\Omega = \{1,2,\dots, 6\}$, ${\cal F} = \calP(\Omega)$, and $\pp(\{d\}) = 1/6$ for all $d\in \Omega$. The following are examples of notations for random variables. 
 \begin{itemize}[noitemsep]
 \item $\pp(X = d) = \pp(X\in\{d\}) = 1/6$.
 \item $\pp(1\leq X\leq 3 ) = \pp(1\leq X < 4) = \pp(X\in\{1, 2, 3\}) = 1/2$. 
@@ -183,7 +202,7 @@ Let $f$ be a function defined on a domain ${\cal X}$ and with codomain ${\cal Y}
 We also conventionally assume that $f$ is defined on an open set, such as an open interval $(a, b)$. We conventionally treat $x$ as a dummy variable, $f = f(x)$, so that $x$ merely is the name of the input instead of a value in $\cal X$; the Leibnitz's notation for the derivative $\dd / \dd x$ is an operator that sends $f(x)$ to $f'(x)$. Technically, by this notation, we cannot send $f$ to $f'$ by $\dd/\dd x$ since the variable $x$ in $\dd/\dd x$ is not really defined. Thus, the notation actually reads as 
 \[ \frac{\dd}{\dd x} \left(f(x)\right) = f'(x) \]
 and, for an actual $x_0\in{\cal X}$, 
-\[ \left.\frac{\dd}{\dd x} \left(f(x)\right)\right|_{x =x_0} = \left. f'(x)\right|_{x = x_0}  = f'(x_0)\]
+\[ \left.\frac{\dd}{\dd x} f(x) \right|_{x =x_0} = \left. f'(x)\right|_{x = x_0}  = f'(x_0)\]
 where the vertical bar denotes the evaluation of the function with input $x$ as $x_0$, and the last equality holds by the equivalence between the two notations. When we denote the derivative by Leibniz's notation, $\dd f/\dd x$, we really mean that 
 \[ f' = \frac{\dd f(x)}{\dd x}. \]
 Now, if we care only about the derivative as a function so that every input is taken from the same domain ${\cal X}$, then we write it as 
@@ -349,3 +368,7 @@ The simplest case of Fubini's Theorem is to consider the integration over a rect
 \[ \left\{ \bmat{x \\ y} : 0< y < x < 1  \right\} \] 
 defines a triangle; the slices $U_x = (x, 1)$ and $V_y = (0, y)$ and we need to write any integral on it by 
 \[ \int_0^1 \int_{x}^1 f(x, y)~\dd y \dd x = \int_0^1 \int_{0}^y f(x, y)~\dd x \dd y.\]
+
+\section{Conclusion}
+
+In this chapter, we first defined the bedrock of probability theory: random variables (in an informal way) and probability spaces. We noted that the notation for random variables is a temporary placeholder until a later, formal definition. Some special distributions are introduced, which mainly helps with intuition-building. We also reviewed some calculus, especially its notation conventions, to clarify their meaning, preventing later content from just being ``playing with notation.'' Beyond calculus, we will introduce more math at the beginning of each chapter to support the narrative arc instead of piling all math into a single chapter. 

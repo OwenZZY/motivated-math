@@ -1,28 +1,24 @@
-
 % TEX TS-program = LaTeXmk-clean
 
 \documentclass[12pt]{report}
 
+% Shared package set and notation macros.
 \input{../preamble/packages}
 \input{../preamble/alias}
-\usepackage{geometry}
-%\geometry{letterpaper, left=2cm, right=2cm, top=2cm, bottom=2cm}
+
+% Page layout.  The geometry package is loaded in packages.tex.
 \geometry{letterpaper, left=1.1in, right=1.1in, top=1in, bottom=1in}
+% Alternative page layout:
+% \geometry{letterpaper, left=2cm, right=2cm, top=2cm, bottom=2cm}
+% \geometry{letterpaper, left=1in, right=2.2in, top=1in, bottom=1in,
+%           marginparwidth=1.8in}
 
-%\geometry{letterpaper, left=1in, right=2.2in, top=1in, bottom=1in, marginparwidth=1.8in}
-
-\usepackage{epstopdf}
-%\usepackage{hyperref}
-%\usepackage[pagewise]{lineno}
-%\linenumbers
-%\usepackage{refcheck}
-
-\usepackage{setspace}
+% Document-specific line spacing.
 \setstretch{1.1}
 
-%\usepackage{comment}
-%\excludecomment{proof} 
-%
+% Optional draft tools; enable the corresponding package in packages.tex first.
+% \linenumbers
+% \excludecomment{proof}
 
 \begin{document}
 \title{Optimization Theory with Pedagogical Motivations}

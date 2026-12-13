@@ -2,20 +2,16 @@
 
 \chapter{Entropy and Divergence}\label{chapter:information}
 
-In this chapter, we start introducing practical contexts that are built on probability theory language. The quantities of this chapter, such as entropy, cross-entropy, and relative entropy, were born in communication theory, around Shannon's entropy. We do not follow that historical route of definitions via their coding theory face; instead, we give rational reconstructions: each quantity is introduced from its role in probability and statistics: as a measure of a distribution's uncertainty, of the cost of predicting data with a model, and of the distance between a model and the data it models, and is motivated by the problems of statistical inference and deep learning. 
-%The logarithm is forced by a single requirement, that the surprise of independent events add; no coding theory is needed for this. The deeper communication-theoretic story, in which these quantities earn their operational meaning as code lengths and channel capacities, is real but deferred: the reader whose goal is to parse the language of machine learning may stop here.
+In this chapter, we start introducing practical contexts that are built on probability theory language. The quantities of this chapter, such as entropy, cross-entropy, and relative entropy, were born in communication theory, around Shannon's entropy. We do not follow that historical route of definitions via their coding theory face; instead, we give rational reconstructions: each quantity is introduced from its role in probability and statistics as a measure of a distribution's uncertainty, of the cost of predicting data with a model, and of the distance between a model and the data it models, and is motivated by the problems of statistical inference and deep learning. 
 
-[On hold, a paragraph about the chapter, introducing why moment generating function is placed, and what is introduced next]
-
-
-\section{Information Theory}
+\section{Information Theory}\label{sec:info-theory}
 
 We consider a function that ranks the rareness of an event; defining it requires one axiom in the context of probability theory such that, for two events under a probability measure $\pp$, if $A$ happens more rarely than $B$ (i.e., $\pp(A) < \pp(B)$), then the ranking of $A$ is higher than the ranking of $B$.
 
 \begin{definition}
 A function $I: D\to[0, \infty)$ is so-called a {\em rareness function} if it satisfies that $D\subset (0, 1]$ and that, for $p, q\in D$ such that $p<q$, we have that $I(p) > I(q)$. 
 \end{definition}
-A function $I(p) = 1-p$ is a rareness function as a na\"ive example. In the context of coding theory and probability theory, we usually assume that $D = (0, 1]$ and that $I(1) = 0$ in the sense that, for an event that always happens, it is not rare at all. 
+A function $I(p) = 1-p$ is a na\"ive example of a rareness function. In the context of coding theory and probability theory, we usually assume that $D = (0, 1]$ and that $I(1) = 0$ in the sense that, for an event that always happens, it is not rare at all. 
 
 By monotonicity, we have that $I$ is an invertible function and, thus, the inverse $I^{-1}$ is a well-defined function. As such, consider its compositional form such that, for $p, q\in (0, 1]$, 
 \[ I(pq) = I\left( I^{-1}(I(p)) \cdot I^{-1}(I(q)) \right)  \] and we tentatively denote $F: [0, \infty)^2 \to [0, \infty)$ satisfies that, for $p, q\in(0, 1]$, 
@@ -63,9 +59,9 @@ for $p \in (0, 1].$ The scale factor $c$ fixes the unit of measurement such that
 We remark that an alternative way of writing Shannon's surprisal is to absorb the coefficient $c$ into the base, where \[ -c\ln p = -\log_b p \] where $b = \e^{1/c}$ or, equivalently, $b = 1/p_0$ where $p_0$ satisfies that $I(p_0) = 1$. For the rest of the context, we mean a surprisal specifically as $I(p)=-\ln p$ for $p\in(0,1]$; that is, we choose $c=1$, with normalizing reference $p_0=1/\e$ so that $I(p_0)=1$.
 
 Let $X\sim (\Omega, \calF, \pp)$ be a random variable defined over a probability space and $\nu$ be its reference measure. Shannon's surprisal applies to discrete random variables immediately, as $I(\pp(X\in\{x\}))$ has a clear definition for every element $x\in \Omega$ and {\em Shannon's entropy} is naturally defined as, write $p_X(x) = \pp(X\in\{x\})$ for the probability mass function, 
-\[H(\pp) = \sum_{x\in \Omega} -  p_X(x)\ln(p_X(x)  = \ee_\pp[I(X)]. \] 
+\[H(\pp) = \sum_{x\in \Omega} -  p_X(x)\ln(p_X(x))  = \ee_\pp[I(X)]. \] 
 
-In contrast, it would be awkward to apply Shannon's entropy to a continuous random variable, as $\pp(X\in\{x\}) = 0$ for every singleton event. In the same vein as extending conditional probability by Markov kernels, consider the pointwise surprisal ${I}_{\pp,\nu}:= -\ln\circ f:\Omega\to \rr$ where $f = \dd\pp/\dd\nu$ is the density with respect to the reference measure so the entropy has a unified definition. 
+In contrast, it would be awkward to apply Shannon's entropy to a continuous random variable, as $\pp(X\in\{x\}) = 0$ for every singleton event. In the same vein as extending conditional probability by Markov kernels, consider the {\em pointwise surprisal} ${I}_{\pp,\nu}:= -\ln\circ f:\Omega\to \rr$ where $f = \dd\pp/\dd\nu$ is the density with respect to the reference measure so the entropy has a unified definition. 
 
 \begin{definition}[$\nu$-Entropy]
 Let $X\sim (\Omega, \calF, \pp)$ be a random variable with a reference measure $\nu$, the {\em $\nu$-entropy} of the measure $\pp$ is 
@@ -75,178 +71,378 @@ Let $X\sim (\Omega, \calF, \pp)$ be a random variable with a reference measure $
 where $f_X = \dd\pp/\dd\nu$. 
 \end{definition}
 
-Note that a $\nu$-entropy aligns with Shannon's entropy as, if $\nu$ is the counting measure, then $\pp(X\in\{x\}) = (\dd\pp/ \dd\nu)(x)$. Usually, we omit the ``$\nu$-'' suffix if it is irrelevant or is clear from the context. In the same vein as ``measuring the rareness'', Kullback and Leibler (1951) introduced an entropy under the following assumption: suppose outcomes are generated by an unknown true distribution $\pp$ representing \emph{reality} (with density $f = \dd\pp/\dd\nu$), while an observer, such as a neural network, approximates reality with a learned model distribution $\bqq$ (with density $g = \dd\bqq/\dd\nu$), assuming $\pp \ll \bqq$.
-
-At any realized outcome $x \in \Omega$, we now have two competing measurements of rareness with their conventional notation: 
+Note that a $\nu$-entropy aligns with Shannon's entropy as, if $\nu$ is the counting measure, then $\pp(X\in\{x\}) = (\dd\pp/ \dd\nu)(x)$. Usually, we omit the ``$\nu$-'' suffix if it is irrelevant or is clear from the context. In the same vein as ``measuring the rareness'', Kullback and Leibler (1951) introduced an entropy under the following assumption: suppose outcomes are generated by an unknown true distribution $\pp$ representing \emph{reality} (with density $f = \dd\pp/\dd\nu$), while an observer, such as a neural network, approximates reality with a learned model distribution $\bqq$ (with density $g = \dd\bqq/\dd\nu$), assuming $\pp \ll \bqq$. At any realized outcome $x \in \Omega$, we now have two competing measurements of rareness with their conventional notation: 
 \begin{itemize}
     \item $I_{\pp,\nu}(x) = (-\ln \circ f)(x)$, the \emph{true surprisal} dictated by reality;
     \item $I_{\bqq,\nu}(x) = (-\ln \circ g)(x)$, the \emph{predicted surprisal} assigned by the neural network.
 \end{itemize}
 Whenever the neural network underestimates the likelihood of an event that reality actually produces ($g(x) < f(x)$), the network experiences more shock than reality warrants. Subtracting the true rareness from the network's perceived (currently learned) rareness isolates this \emph{excess surprisal} at $x$:
 \[  I_{\bqq,\nu}(x) - I_{\pp,\nu}(x) = (-\ln \circ g)(x) - (-\ln \circ f)(x) = \ln\left(\frac{f(x)}{g(x)}\right).  \]
-Averaging this pointwise discrepancy with respect to reality $\pp$ defines the \emph{relative entropy}, or \emph{Kullback--Leibler (KL) divergence}, from $\bqq$ to $\pp$ is denoted and defined as
+Averaging this pointwise discrepancy with respect to reality $\pp$ defines the \emph{relative entropy}, or \emph{Kullback-Leibler (KL) divergence}, from $\bqq$ to $\pp$ is denoted and defined as
 \[ \kl \bpp\bqq :=\ee_\pp\!\left[ \ln\left(\frac{\dd\pp}{\dd\bqq}\right) \right]=  \int_\Omega f(x)\ln\left(\frac{f(x)}{g(x)}\right)~\nu(\dd x). \]
-In machine learning, this explains why neural networks are trained via cross-entropy minimization: reality's entropy $H_\nu(\pp) = \ee_\pp[(-\ln \circ f)(X)]$ does not depend on the parameters in a neural network. Minimizing the expected excess surprise $\kl\bpp\bqq$ is equivalent to minimizing the {\em cross-entropy} of $\bqq$ from $\bpp$, $H_\nu(\pp, \bqq) = \ee_\pp[(-\ln \circ g)(X)]$, defined as in the following, which literally describes the goal of training the network so that it is no longer surprised by reality.
+In machine learning, this explains why neural networks are trained via cross-entropy minimization: reality's entropy $H_\nu(\pp) = \ee_\pp[-\ln \circ f]$ does not depend on the parameters in a neural network. Minimizing the expected excess surprise $\kl\bpp\bqq$ is equivalent to minimizing the {\em cross-entropy} of $\bqq$ from $\bpp$, $H_\nu(\pp, \bqq) = \ee_\pp[-\ln \circ g]$, defined as in the following, which literally describes the goal of training the network so that it is no longer surprised by reality.
 
-\begin{theorem}[Cross-Entropy]
+\begin{theorem}\label{thm:cross-entropy}
 Given a random variable $X$ sampling from $(\Omega, \calF)$ with two hypothesis $X\sim \pp$ and $X\sim \bqq$, where we assume $\pp \ll \bqq$; we have that 
 \[ \kl\bpp\bqq = \ee_\pp[I_{\bqq,\nu}(X) - I_{\pp,\nu}(X)].  \] 
-The expectation is also denoted by $H_\nu(\pp, \bqq) := \ee_\pp[I_{\bqq,\nu}(X)]$. 
 \end{theorem}
 
+By linearity, the KL-divergence may be written as $\kl\bpp\bqq = \ee_\pp[I_{\bqq,\nu}(X)] - \ee_\pp[I_{\pp,\nu}(X)]$; the second expectation is the $\nu$-entropy that we have defined; the first expectation, on the other hand, is also known as the {\em cross-entropy}, denoted by $H_\nu(\pp, \bqq):= \ee_\pp[I_{\bqq,\nu}(X)]$ and we immediately obtain the fundamental decomposition
+\[  H_\nu(\pp, \bqq) = H_\nu(\pp) + \kl\bpp\bqq.  \]
 
 
-%\[ H_{\nu}(\pp, \bqq) := \ee_\pp[ I_{\bqq,\nu}(X)] = \int_\Omega -\ln\left(\frac{\dd\bqq}{\dd\nu}\right)~\dd\pp = - \int_\Omega f_X(x)\ln\left( g_X(x) \right) ~\nu(\dd x) \] 
-% Let $f_X = \dd\pp/\dd\nu$ and $g_X = \dd\bqq/\dd\nu$; 
+%We finish the main section with some remarks on the scalars and a spoiler on the objective measures. The three functionals above are one quantity read at three levels of aggregation: for any probability measure $\mu$, the pointwise surprisal $I_{\mu, \nu}$ is the pointwise building block, the expected excess surprise $\ee_\pp[I_{\bqq, \nu}(X) - I_{\pp, \nu}(X)]$ is the KL divergence $\kl\bpp\bqq$, and the expected true surprise $\ee_\pp[I_{\pp, \nu}(X)]$ is the $\nu$-entropy $H_\nu(\pp)$. To choose between the application of the entropy or the divergence, consider that, since the Radon-Nikodym derivative $\dd\pp/\dd\bqq = (\dd\pp/\dd\nu)/(\dd\bqq/\dd\nu)$ cancels the reference measure, $\kl\bpp\bqq$ is completely independent of $\nu$ (and invariant under smooth coordinate transformations). In contrast, $H_\nu(\pp)$ carries the subscript $\nu$ because it implicitly benchmarks $\pp$ against $\nu$ itself; in other words, setting $\bqq = \nu$, so that $g \equiv 1$ on $\supp(\pp)$, makes the model surprise $I_{\nu, \nu} = -\ln 1 = 0$ vanish, leaving an excess surprise of $-I_{\pp, \nu}$ and yielding
+%   \[ \kl\bpp\nu = -H_\nu(\pp). \]
+%Thus, $\nu$-entropy is simply the negative KL divergence of $\pp$ relative to the background measure $\nu$.
 
-%
-%\begin{definition}[Relative Entropy, Kullback–Leibler 1951]
-%Given two probability measures $\pp$ and $\bqq$ over the same measurable spaces $(\Omega, \calF)$ with the reference measure $\nu$; the {\em relative entropy} or, also known as, the {\em Kullback-Leibler (KL) divergence} is denoted and defined by 
-%\[ \kl \bpp\bqq := H_\nu(\bpp, \bqq) - H_\nu(\pp) = \ee_\pp\left[\ln\left( \frac{\dd\pp}{\dd\bqq} \right) \right] \]
-%
-%\end{definition}
-%
-%\begin{remark}[surprise, excess surprise, and the reference measure]
-%Fix the reference measure $\nu$ and write $f = \dd\pp/\dd\nu$, $g = \dd\bqq/\dd\nu$. The two informations in play answer two different questions about the same outcome $x$: $I_{\pp,\nu}(x) = -\ln f(x)$ is how rare $x$ is \emph{under the truth}, whereas $I_{\bqq,\nu}(x) = -\ln g(x)$ is how rare $x$ is \emph{under the model}. Their difference
-%\[ I_{\bqq,\nu}(x) - I_{\pp,\nu}(x) = -\ln\left(g(x)\right) + \ln\left(f(x)\right)= \ln\frac{\dd\pp}{\dd\bqq}(x) \]
-%is therefore the surprise that the model reports but the truth does not, i.e.\ the
-%\emph{excess surprise} of the model at $x$. Taking its expectation under $\pp$ recovers
-%relative entropy,
-%\[
-%\kl \bpp\bqq
-%= \ee_\pp\!\left[ I_{\bqq,\nu}(X) - I_{\pp,\nu}(X) \right]
-%= \ee_\pp\!\left[ \ln \frac{\dd\pp}{\dd\bqq}(X) \right],
-%\]
-%so the three quantities of this chapter are one object read at three scales:
-%$I_{\cdot,\nu}$ is the atom, its excess $I_{\bqq,\nu}-I_{\pp,\nu}$ integrated under $\pp$ is
-%the divergence, and its expectation under $\pp$ alone,
-%$H_\nu(\pp) = \ee_\pp[I_{\pp,\nu}(X)]$, is the entropy. In the same reading, the
-%cross-entropy is the expectation of the \emph{model's} information under the truth,
-%$H_\nu(\pp,\bqq) = \ee_\pp[I_{\bqq,\nu}(X)]$, and the identity
-%$H_\nu(\pp,\bqq) = H_\nu(\pp) + \kl\bpp\bqq$ is nothing but the linearity of expectation
-%applied to $I_{\bqq,\nu} = I_{\pp,\nu} + (I_{\bqq,\nu} - I_{\pp,\nu})$.
-%Finally, the entropy is the degenerate case in which the model is the reference measure
-%itself: with $\bqq = \nu$ (formally, $g\equiv 1$ on $\operatorname{supp}\pp$) the excess
-%vanishes and $\kl \bpp\nu = H_\nu(\pp)$; this is why $H_\nu$ carries the subscript $\nu$
-%and why it is \emph{not} invariant under a change of reference, unlike $\kl\bpp\bqq$.
-%\end{remark} 
-
-\subsection{Jensen's Inequality}
-
-Through out the section, we say $\varphi:(a,b)\to \rr$ is a convex function over the interval $(a, b)$, meaning that $\varphi( (1-t) x + ty) \leq (1-t) \varphi(x) + t \varphi(y)$. 
-
-%\begin{lemma}
-%Every convex function $\varphi$ is continuous. \hfill \qedsymbol
-%\end{lemma}
-
-\begin{proposition}
-Let $(\Omega, \calF, \pp)$ be a probability space and $\mu$ be the reference measure. Let $\varphi$ be a convex function; we have that  
-\end{proposition}
+In what follows, the two probability measures $\pp$ and $\bqq$ usually are under the following context. The true probability measure $\pp:= \pp_{\mathrm{true}}$ represents the underlying true data distribution, which is practically unknown, collected from real-life data, and treated as a hypothesis (a common choice is the Gaussian distribution). The other measure is usually a parameterized measure $\bqq:= \bqq_\theta$, where $\theta$ can vary with context: either the distribution's parameters or the data distribution's tunable parameters. $\bqq$ may be known or unknown under different settings; for example, in statistical inference, $\bqq$ usually is some presumed distribution for fitting, while in machine- or deep-learning context, it is usually unknown and described purely by the set of model outputs. 
 
 
-\begin{remark}[A single object at three scales and reference invariance]
-The three functionals above are one quantity read at three levels of aggregation: $I_{\cdot, \nu}$ is the pointwise atom, the expected excess surprise $\ee_\pp[I_{\bqq, \nu}(X) - I_{\pp, \nu}(X)]$ is the KL divergence $\kl\bpp\bqq$, and the expected true surprise $\ee_\pp[I_{\pp, \nu}(X)]$ is the $\nu$-entropy $H_\nu(\pp)$. By linearity of expectation applied to $I_{\bqq, \nu} = I_{\pp, \nu} + (I_{\bqq, \nu} - I_{\pp, \nu})$, we immediately obtain the fundamental decomposition
-\[
-H_\nu(\pp, \bqq) = H_\nu(\pp) + \kl\bpp\bqq.
-\]
-Notice also how the two terms behave under a change of reference measure from $\nu$ to $\tilde{\nu}$:
-\begin{enumerate}
-    \item Because the Radon--Nikodym derivative $\dd\pp/\dd\bqq = (\dd\pp/\dd\nu)/(\dd\bqq/\dd\nu)$ cancels the reference measure, $\kl\bpp\bqq$ is completely independent of $\nu$ (and invariant under smooth coordinate transformations).
-    \item By contrast, $H_\nu(\pp)$ carries the subscript $\nu$ because it implicitly benchmarks $\pp$ against $\nu$ itself: setting $\bqq = \nu$ formally (so that $g \equiv 1$ on $\operatorname{supp}\pp$) makes the model surprise $I_{\nu, \nu} = -\ln 1 = 0$ vanish, leaving an excess surprise of $-I_{\pp, \nu}$ and yielding
-    \[
-    \kl\bpp\nu = -H_\nu(\pp).
-    \]
-    Thus, $\nu$-entropy is simply the negative KL divergence of $\pp$ relative to the background measure $\nu$.
-\end{enumerate}
-\end{remark}
+\subsection{Gibbs' Inequality: Non-Negativity of Relative Entropy}
 
-\section{Generating Functions}
+A careful reader inspecting the definition of excess surprise may spot an apparent loophole. Let $f$ denote the density of the true distribution and $g$ be the density of some model's distribution. At any outcome $x \in \Omega$ where the model overestimates the truth (i.e., $g(x) > f(x)$), the pointwise excess surprise produces a negative value 
+\[ I_{\bqq, \nu}(x) - I_{\pp, \nu}(x) = \ln\frac{f(x)}{g(x)} < 0. \]
+This raises a natural question: can a cleverly mismatched model $\bqq \neq \pp$ exploit these lucky outcomes to beat reality on average, achieving $\kl\bpp\bqq < 0$?
 
-Etymologically, the term {\em moment} comes from the Latin word ``momentum'', meaning {\em moving power}; it was a physics term denoting a system's central power. Probabilists and statisticians later adopted this {\em method of moments} for estimating the population center as follows. Let $X\sim f_X$ be a random variable defined on with outcome space ${\cal X}$; the {\em $n$-th (raw) moment} of $X$ is defined as 
-\[ \int_{\cal X} x^n f_X(x)~\dd x. \]
-Notice that the first moment coincides with the expected value of $X$. By LOTUS, Theorem~\ref{lotus}, we may write the $n$-th moment as $\ee[X^n]$. The {\em $n$-th central moment}, or the {\em $n$-th moment about the mean} is then defined as 
-\[ \int_{\cal X} (x - \ee[X])^n f_X(x)~\dd x = \ee[(X - \ee[X])^n],\]
-where the equation holds again by LOTUS. Observe that the {\em second central moment} is also referred to as the {\em variance} of $X$, and we may expand so that 
-\[\begin{split} \var(X) = \ee\left[(X - \ee[X])^2\right] & = \ee[X^2 - 2X\ee[X] + \ee[X]^2]\\
-&  = \ee[X^2] - 2\ee[X]\ee[X] + \ee[X]^2 \\ 
-& = \ee[X^2] - \ee[X]^2. 
-\end{split}\] 
+The obstacle is that probability is a conserved budget. Because $\int_\Omega g(x)\,\nu(\dd x) = 1$, 
+inflating the model's density in one region necessarily starves another region of mass. 
+Moreover, the logarithm punishes under-prediction far more severely than it rewards 
+over-prediction: doubling a predicted density trims surprise by only $\ln 2$, whereas 
+letting a predicted density slip toward $0$ sends surprise racing toward $+\infty$. 
+The following fundamental inequality—known as {\em Gibbs' inequality}—shows that this 
+asymmetry is decisive: while a wrong model can get lucky on individual trials, it can 
+never undercut the true distribution on average.
 
-
-\subsection{Moment Generating Functions}
-
-Recall that we introduced the characteristic function of a random variable $X$ as the output of the Fourier transform of the density function $f_X  \mapsto  \varphi_X $ where
-\[ \varphi_X(t) = \ee[\exp(\ii t X)] = \int_{\calX} \exp(\ii t x) f_X(x) ~\dd x. \]
-Observe that 
-\[\begin{split}
- \frac{\dd \varphi_X}{\dd t} (t) ~ & = \frac{\dd}{\dd t} \int_{\calX} \exp(\ii t x) f_X(x) ~\dd x \\
-&  = \int_{\calX}   \left( \frac{\dd}{\dd t} \exp(\ii t x) \right) f_X(x) ~\dd x \\
-& = \int_{\calX}   \ii x \exp(\ii t x) f_X(x) ~\dd x \\
-& = \ee[\ii X \exp(\ii tX)]. 
- \end{split} \]
-and, further, one may verify that 
-\[  \frac{\dd^n \varphi_X}{\dd t^n} (t) = \ee[\ii^n X^n \exp(\ii tX)]. \]
-This property, then, gives us its evaluation at $t = 0$, we have $ \frac{\dd^n \varphi_X}{\dd t^n} ( 0 ) = \ii^n \ee[X^n]. $
-
-Indeed, as long as we eliminate the term $\ii^n$, which is an element in $\{\ii, -1, -\ii, 1\}$, we may obtain the moment generating function. Let 
-\[D_X = \left\{t\in\rr: \int_{\rr} \e^{t x} f_X(x) ~\dd x \text{ converges}  \right\};\] 
-the {\em moment generating function} is the function $M_X: D_X \to \rr$ such that  
-\[ M_X(t) = \int_{\rr} \e^{t x} f_X(x) ~\dd x. \]
-And we thus have 
-$  \frac{\dd^n M_X}{\dd t^n} (0) = \ee[X^n]. $
-One may think of that $ M_X(t) = \varphi_X(- \ii t) $, however, be careful since $\varphi_X$ is defined on $\rr$, not $\cc$. One may notice that the moment generating function has some symmetry with the Laplace transform $\calL$: indeed, one may consider the bilateral Laplace transform with a negated input such that $\calL\{f_X\}( - t ) = M_X(t)$. We do not delve further into the physical meaning of the Laplace transform but note that many algebraic techniques in the corresponding fields may then be employed in probability theory. In the following, we make an observation about the behavior of $D_X$ in general. 
-\begin{lemma}
-The domain of a moment generating function is one interval containing $0$. In particular, $D_X$ is never empty.
-\end{lemma}
-\begin{proof}
-Let $X$ be a random variable and $M_X: D_X \to \rr$. We first have that $M_X(0) = \ee[\exp(0 X)] = \ee[1] =1$ is defined always; thus, $0\in D_X$. It is left to prove that, for all $t_1, t_2\in D_X$, $t\in [t_1, t_2]$ implies that $t\in D_X$. Since $\exp$ is convex, suppose $t_1, t_2\in D_X$ and $t_1 \leq t \leq t_2$, where $t = \alpha t_1 + (1-\alpha) t_2$ for some $\alpha \in (0, 1)$, we have that 
-\[ \e^{t x} \leq \alpha \e^{t_1 x}  + (1 - \alpha) \e^{t_2 x}. \] 
-We then have an inequality, since $f_X$ is a positive function, that 
+\begin{theorem}[Gibbs' Inequality]\label{thm:gibbs}
+Let $\pp$ and $\bqq$ be probability measures on $(\Omega, \calF)$ with $\pp \ll \bqq$; we have that
+\[ \kl\bpp\bqq \ge 0, \]
+with equality if and only if $\pp = \bqq$.
+\end{theorem}
+\begin{proof} 
+Suppose that $\nu$ is the common reference measure and write $f = \dd\pp/\dd\nu$. Let $\Omega_+ := \{\omega \in \Omega : f(\omega) > 0\}$. Recall the elementary tangent inequality $\ln t \le t - 1$ for all $t > 0$, with equality if and only if $t = 1$. We apply the bound, and note that $-\ln(t) = \ln(t^{-1})$, so that we have 
 \[ \begin{split}
-M_X(t)~& = \int_{\calX} \e^{t x} f_X(x) ~\dd x \\
-& \leq \int_{\calX} \left( \alpha \e^{t_1 x}  + (1 - \alpha) \e^{t_2 x}\right) f_X(x) ~\dd x \\ 
-& \leq \alpha \int_{\calX} \e^{t_1 x}  f_X(x) ~\dd x + (1 - \alpha) \int_{\calX}  \e^{t_2 x} f_X(x) ~\dd x \\
-& = \alpha\ee[\e^{t_1 X}] +  (1-\alpha)\ee[e^{t_2 X}]. 
+-\kl\bpp\bqq  & = - \int_{\Omega_+} \ln\left(\left(\frac{\dd\pp}{\dd\bqq}\right)^{-1}\right) ~\dd\pp \\
+&\leq \int_{\Omega_+} \left(\left(\frac{\dd\pp}{\dd\bqq}\right)^{-1} - 1 \right) ~\dd\pp\\
+&= \int_{\Omega_+} \left( \frac{\dd\pp}{\dd\bqq}\right)^{-1} ~\dd\pp- \int_{\Omega_+} 1 ~\dd\pp \\
+&= \int_{\Omega_+} \left( \frac{\dd\pp}{\dd\bqq}\right)^{-1}\frac{\dd\pp}{\dd\bqq} ~\bqq(\dd x) - 1\\
+& = \bqq(\Omega_+) - 1 
 \end{split} \]
-Since both $t_1, t_2\in D_X$, the two expectations exist, and thus $M_X(t)$ is defined and is some real number. 
+For the last line, since $\bqq$ is a probability measure, it must be less than or equal to 1; thus, $-\kl\bpp\bqq \leq 0$, and its negation is always non-negative.  
+
+When the equality holds, we have two conditions. First, we have $\bqq(\Omega_+) = 1$, in which it gives $\bqq\ll \bpp$; this gives that $\dd\bqq/\dd\bpp = (\dd\pp/\dd\bqq)^{-1}$. 
+Second, in order for the equality to hold, we have the inequality squeezed to equality: that is, we have $\ln(t) = t-1$ if and only if $t=1$, so we have $(\dd\pp/\dd\bqq)^{-1} = 1$ almost everywhere in $\Omega$, which gives that their densities are equal almost everywhere. Thus, we have $\bpp = \bqq$. 
 \end{proof}
 
-\subsection{Cumulant Generating Functions}
+We remark that the $\ln(t) \leq t-1$ extends to Jensen's inequality trick in a more general way. As an immediate corollary of the decomposition $H_\nu(\pp, \bqq) = H_\nu(\pp) + \kl\bpp\bqq$, we obtain the operational lower bound
+\[ H_\nu(\pp, \bqq) \ge H_\nu(\pp), \]
+with equality if and only if $\bqq = \pp$: no model can achieve a lower expected surprise 
+than the true law generating the data.
 
-In Theorem~\ref{thm:multi-convo}, we have showed that, for independent random variables $X_1, X_2, \dots, X_n$ and $S_n = X_1 + X_2 + \dots + X_n$, we have 
-\[ \varphi_{S_n}(t) = \prod_{i=1}^n \varphi_{X_i}(t)\]
-for $t \in \bigcap_{i=1}^n D_{X_i}$; if  the list of random variables is identically distributed, then
-$\varphi_{S_n}(t) = {\varphi_{X_1}(t)}^n.$
+\section{Conditional KL-Divergence}\label{sec:conditional-kl-divergence}
 
-Here we make an assertion: $\ln$ is good, and addition is better than multiplication. 
+In this section we consider the KL-divergence's action over joint probability measures. In particular, we will adopt the setting in Chapter~\ref{chapter:markov-kernel} on Markov kernels. Throughout the section, we use the following notation convention. 
 
-\begin{remark}
-In the following, many logarithms will appear seemingly from nowhere; however, we will not fully explore their natural emergence, as the narrative arc will then detour into information theory, explaining terms that will never appear twice. Conclusively, there are a few advantages in applying $\ln$ in the terms. 
-\begin{itemize}[noitemsep]
-\item In information theoreym they call a function $I$ ``surprise'' if $I(pq) = I(p) + I(q)$, and it unique up to a scalar that $I = \ln$. 
-\item The logorithm function is ``order preserving'' such that, $x < y$ implies that $\ln(x)<\ln(y)$; further, as the derivative of $\ln(x)$ is $1/x$, the logorithm ``scales'' down the value so that it ``clusters'' data by their magnitude.
-\item Applying the logarithm also has a computational advantage that, by $\ln(xy) = \ln(x) + \ln(y)$, many multiplications can be turned into additions, which is much cheaper from a computational perspective. 
-\end{itemize}
-\end{remark}
+\begin{assumption}\label{assumption:conditional-kl-divergence}
+Let $\bpp$ and $\bqq$ be measures over $(T\times \calD, \calF_T\otimes \calF_D)$ and let $\rho$ and $\nu$ be the reference measure over $(T, \calF_T)$ and $(\calD, \calF_D)$, respectively. We will denote the $T$-marginal measures by $\pi_\pp := \pp(\cdot \times \calD)$ and $\pi_\bqq:= \bqq(\cdot\times \calD)$. By the disintegration theorem, we then write 
+\[ \pp(S\times A) = \int_S K_\pp(\theta, A)~ \pi_\pp(\dd\theta) \quad\text{and}\quad \bqq(S\times A) = \int_S K_\bqq(\theta, A)~ \pi_\bqq(\dd\theta). \] 
 
-Given a moment generating function $M_X$, the {\em cumulant generating function} is denoted and defined by 
-\[ \kappa_X(t) := \ln M_X(t). \] 
-As we mentioned that, for $S_n = X_1 + X_2 + \dots + X_n$ gives $ M_{S_n}(t) = \prod_{i=1}^n M_{X_i}(t),$ we have that 
-\[ \kappa_{S_n}(t) = \ln \left( \prod_{i=1}^n M_{X_i}(t) \right) = \sum_{i=1}^n \ln M_{X_i}(t) = \sum_{i=1}^n \kappa_{X_i}(t).  \]
+For further breakdown, we associate the letter $f$ with $\bpp$ and the letter $g$ with $\bqq$. Precisely, we will represent Proposition~\ref{prop:bayes-density} (Bayes' Theorem) with that 
+\[ \frac{\dd\bpp}{\dd(\rho\otimes \nu) }(\theta, x) = f_K(x\mid \theta) f_\pi(\theta) \qquad
+\text{where}
+\qquad  f_K(x\mid \theta) := \frac{\dd K_{\pp}(\theta, \cdot)}{ \dd \nu }(x) \quad \text{and}\quad f_\pi := \frac{\dd\pi_\pp }{\dd\rho}. \] 
+Similarly, we write 
+\[ \frac{\dd\bqq}{\dd(\rho\otimes \nu) }(\theta, x) = g_K(x\mid \theta) g_\pi(\theta) \qquad
+\text{where}\qquad
+g_K(x\mid \theta) := \frac{\dd K_{\bqq}(\theta, \cdot)}{ \dd \nu }(x)
+ \quad \text{and}\quad 
+g_\pi := \frac{\dd\pi_\bqq }{\dd\rho}. \] 
+\end{assumption}
+
+With Assumption~\ref{assumption:conditional-kl-divergence}, the syntax sugar from the Radon-Nikodym derivatives exerts its force again. 
+
+\begin{lemma}[Factorization of the joint Radon-Nikodym derivative]\label{lemma:factorization-joint-rn-derivative}
+Suppose that Assumption~\ref{assumption:conditional-kl-divergence} holds and further suppose that $\bpp\ll \bqq$. We have that $\pi_\bpp\ll \pi_\bqq$ and $K_\bpp(\theta, \cdot) \ll K_\bqq(\theta, \cdot)$, for any $\theta\in T$. In particular, we have that 
+\[ \frac{\dd\pp}{\dd\bqq}(\theta, x)
+= \frac{\dd\pi_\bpp}{\dd\pi_\bqq}(\theta)\frac{\dd K_\bpp(\theta, \cdot)}{\dd K_\bqq(\theta, \cdot)}(x). \]
+\end{lemma}
+\begin{proof}
+We assume that Assumption~\ref{assumption:conditional-kl-divergence} holds. The first conclusion on the absolute continuity holds by definition straightforwardly. Observe that the RN-derivatives appearing in the statement are all in the form of  
+\[ \frac{\dd\pp}{\dd(\rho\otimes\nu)} = \frac{\dd\pp}{\dd\bqq}\frac{\dd\bqq}{\dd(\rho\otimes\nu)}, \quad 
+\frac{\dd\pi_\bpp}{\dd\rho} = \frac{\dd\pi_\bpp}{\dd\pi_\bqq}\frac{\dd\pi_\bqq}{\dd\rho}, 
+\quad\text{and}\quad 
+\frac{\dd K_\bpp(\theta, \cdot)}{\dd \nu} = \frac{\dd K_\bpp(\theta, \cdot)}{\dd K_\bqq(\theta, \cdot)}\frac{\dd K_\bqq(\theta, \cdot)}{\dd \nu}
+, \] which reduces to evaluating the two RN-derivatives with respect to the product reference measures. But then, the equalities follow exactly from the definition of each derivative and, thus, the statement follows. 
+\end{proof}
 
 
-\begin{remark}[Why the MGF appears here]
-Write $K_X(t)=\ln M_X(t)$ for the {\em cumulant generating function}. The bridge to the rest of this chapter is the following. For a distribution with density $p$, the surprise $S=-\ln p(X)$ has entropy as its first cumulant,
-\[ H(p)=\ee[S]=K_S'(0), \]
-and the relative entropy is a cumulant derivative, hence a rate function. This is why the MGF and its logarithm appear here rather than in the earlier chapters: the characteristic function is oscillatory and drives the central limit theorem, while the MGF/CGF is convex and drives exponential rates and entropy.
-\end{remark}
+
+\begin{theorem}[Chain rule for KL divergence]\label{thm:kl-chain-rule}
+Under Assumption~\ref{assumption:conditional-kl-divergence} and let $\Theta\sim\pi_\pp$ be a random variable, we have that 
+\[ \kl\pp\bqq = \kl{\pi_\bpp}{\pi_\bqq} + \ee_{\Theta\sim\pi_\pp} \left[\kl{K_\bpp(\Theta, \cdot)}{ K_\bqq(\Theta, \cdot)}\right].  \]
+\end{theorem}
+\begin{proof}
+Let $(\Theta, X)$ be the joint random variables such that $\Theta (\theta,x) = \theta$ and $X(\theta,x) = x$. 
+Following exactly from the definition and Lemma~\ref{lemma:factorization-joint-rn-derivative}, we have that 
+\[ \kl\bpp\bqq = \ee_\bpp\left[\ln\left(\frac{\dd\bpp}{\dd\bqq}\right)\right] = \ee_\bpp\left[\ln\left(\frac{\dd\pi_\bpp}{\dd\pi_\bqq}(\Theta)\frac{\dd K_\bpp(\Theta, \cdot)}{\dd K_\bqq(\Theta, \cdot)}(X)\right)\right]. \]
+By the product rule of logarithms, we have that 
+\[ 
+\kl\bpp\bqq = 
+\ee_\bpp\left[\ln\left(\frac{\dd\pi_\bpp}{\dd\pi_\bqq}(\Theta)\right)\right] + 
+\ee_\bpp\left[\ln\left(\frac{\dd K_\bpp(\Theta, \cdot)}{\dd K_\bqq(\Theta, \cdot)}(X)\right)\right]. 
+\] 
+
+We may apply Bayes' Theorem in the density form to the first summand as that 
+\[\begin{split} 
+\ee_\bpp\left[\ln\left(\frac{\dd\pi_\bpp}{\dd\pi_\bqq}(\Theta)\right)\right] & = \int_{T\times\calD} \ln\left(\frac{\dd\pi_\bpp}{\dd\pi_\bqq}(\theta)\right)~ \pp(\dd\theta, \dd x) \\
+& = \int_{T} \ln\left(\frac{\dd\pi_\bpp}{\dd\pi_\bqq}(\theta)\right) \left(\int_{\calD} f_K(x\mid \theta) ~\nu(\dd x) \right) ~ \pi_\bpp(\dd \theta). 
+\end{split}\]
+As $K(\theta, \cdot)$ is a probability measure over $(\calD, \calF_D)$, we have that $\int_\calD f_K(x\mid\theta)\nu(\dd x) = K(\theta, \calD) = 1$ and, thus, 
+\[  \ee_\bpp\left[\ln\left(\frac{\dd\pi_\bpp}{\dd\pi_\bqq}(\Theta)\right)\right]  = \int_{T} \ln\left(\frac{\dd\pi_\bpp}{\dd\pi_\bqq}(\theta)\right)  ~ \pi_\bpp(\dd \theta) = \ee_{\pi_\bpp}\left[\ln\left(\frac{\dd\pi_\bpp}{\dd\pi_\bqq}(\Theta)\right)\right] = \kl{\pi_\bpp}{\pi_\bqq}.   \] 
+
+For the second summand, applying the disintegration of $\bpp$ yields
+\[\begin{split}
+\ee_\bpp\left[\ln\left(\frac{\dd K_\bpp(\Theta, \cdot)}{\dd K_\bqq(\Theta, \cdot)}(X)\right)\right]
+&= \int_{T\times\calD} \ln\left(\frac{\dd K_\bpp(\theta, \cdot)}{\dd K_\bqq(\theta, \cdot)}(x)\right) ~\bpp(\dd\theta, \dd x) \\
+&= \int_T \left( \int_\calD \ln\left(\frac{\dd K_\bpp(\theta, \cdot)}{\dd K_\bqq(\theta, \cdot)}(x)\right) ~K_\bpp(\theta, \dd x) \right) ~\pi_\bpp(\dd\theta) \\
+&= \int_T \kl{K_\bpp(\theta, \cdot)}{K_\bqq(\theta, \cdot)} ~ \pi_\bpp(\dd\theta) \\
+&= \ee_{\Theta \sim \pi_\bpp}\left[\kl{K_\bpp(\Theta, \cdot)}{K_\bqq(\Theta, \cdot)}\right].
+\end{split}\]
+Combining the two summands completes the proof.
+\end{proof}
+As per Theorem~\ref{thm:kl-chain-rule}, the expectation in the summand is also known as the {\em conditional KL-divergence}
+\[ \kl{K_\bpp}{K_\bqq\mid \pi_\pp} := \ee_{\Theta\sim\pi_\pp} \left[\kl{K_\bpp(\Theta, \cdot)}{ K_\bqq(\Theta, \cdot)}\right] \] so that the theorem statement follows clearer as that 
+\[ \kl\pp\bqq = \kl{\pi_\bpp}{\pi_\bqq} + \kl{K_\bpp}{K_\bqq\mid \pi_\pp}.  \]
+
+\begin{corollary}
+Under Assumption~\ref{assumption:conditional-kl-divergence}, we have that 
+\[ \kl\bpp\bqq \geq \kl{\pi_\pp}{\pi_\bqq} \] and equality holds whenever $\kl{K_\bpp}{K_\bqq\mid \pi_\pp} = 0$, which is equivalently that $K_\bpp = K_\bqq$. 
+\end{corollary}
+\begin{proof}
+Gibbs' Theorem (Theorem~\ref{thm:gibbs}) gives the non-negativity of KL-divergence and, thus, $ \kl{K_\bpp}{K_\bqq\mid \pi_\pp}$ is non-negative as it is an integral with a positive integrand. 
+\end{proof}
+
+\section{Coordinate Symmetry, Marginalization, and Data Processing}
+
+Recall, in Section~\ref{sec:inversed-prob}, we discussed the structural symmetry between $(T, \calF_T)$ and $(\calD, \calF_D)$ when they are both standard Borel spaces; we proceed with a similar notation in this section to Assumption~\ref{assumption:conditional-kl-divergence}. Denote the $\calD$-marginals of $\bpp$ and $\bqq$ by $m_\bpp := \bpp(T \times \cdot)$ and $m_\bqq := \bqq(T \times \cdot)$. By Proposition~\ref{prop:bayes-density}, the joint measures $\bpp$ and $\bqq$ equally admit reverse disintegrations with respect to $m_\bpp$ and $m_\bqq$, we denote the inverse Markov kernel by $R_\bpp$ and $R_\bqq$ from $(\calD, \calF_D)$ to $(T, \calF_T)$, dominated by $\rho$, such that
+\[
+\bpp(S \times A) = \int_A R_\bpp(x, S)~m_\bpp(\dd x)
+\quad\text{and}\quad
+\bqq(S \times A) = \int_A R_\bqq(x, S)~m_\bqq(\dd x).
+\]
+Applying Theorem~\ref{thm:kl-chain-rule} in both coordinate orders therefore yields two decompositions of the same quantity $\kl{\bpp}{\bqq}$ such that
+\begin{equation}\label{eq:kl-two-way-chain} \begin{split} 
+\kl{\bpp}{\bqq} & = \kl{\pi_\bpp}{\pi_\bqq} + \kl{K_\bpp}{K_\bqq \mid \pi_\bpp} \\
+& = \kl{m_\bpp}{m_\bqq} + \kl{R_\bpp}{R_\bqq \mid m_\bpp}.
+\end{split} \end{equation}
+Two celebrated inequalities follow immediately from inspecting~\eqref{eq:kl-two-way-chain} (even though we may only use it in a much later chapter). 
+
+\begin{corollary}[Marginalization and data-processing inequality]\label{cor:kl-marginal-dpi}
+Suppose that Assumption~\ref{assumption:conditional-kl-divergence} holds, and let $m_\bpp := \bpp(T\times\cdot)$ and $m_\bqq := \bqq(T\times\cdot)$. Both marginal divergences are bounded above by the joint divergence
+    \[
+    \kl{\pi_\bpp}{\pi_\bqq} \leq \kl{\bpp}{\bqq}
+    \qquad\text{and}\qquad
+    \kl{m_\bpp}{m_\bqq} \leq \kl{\bpp}{\bqq}.
+    \]
+If in addition $\bpp$ and $\bqq$ share the same forward Markov kernel that $K_\bpp(\theta, \cdot) = K_\bqq(\theta, \cdot)$ for $\pi_\bpp$-almost every $\theta \in T$, then
+    \[
+    \kl{m_\bpp}{m_\bqq} \leq \kl{\pi_\bpp}{\pi_\bqq}.
+    \]
+\end{corollary}
+\begin{proof}
+Since KL-divergence is non-negative, both conditional expectations in~\eqref{eq:kl-two-way-chain} are non-negative, which yields both inequalities in~(1) at once. When $K_\bpp(\theta, \cdot) = K_\bqq(\theta, \cdot)$ for $\pi_\bpp$-almost every $\theta \in T$, the conditional term on the left-hand side of~\eqref{eq:kl-two-way-chain} vanishes identically, leaving $\kl{\bpp}{\bqq} = \kl{\pi_\bpp}{\pi_\bqq}$. 
+\end{proof}
+
+We finish this section with an algebraic corollary of Corollary~\ref{cor:density-multiplicity}. 
+
+\begin{corollary}
+Let $(\mu_i)_{i\in\{1,2,\dots, n\}}$ and $(\eta_i)_{i\in\{1,2,\dots,n\}}$ be two lists of probability measures such that $\mu_i\ll\eta_i$ for all $i\in\{1,2,\dots,n\}$. We have that 
+\[ \kl{\bigotimes_{i=1}^n \mu_i}{\bigotimes_{i=1}^n \eta_i} = \sum_{i=1}^n\kl{\mu_i}{\eta_i}. \]
+\end{corollary}
+\begin{proof}
+Let $\mu_i$ and $\eta_i$ be measures over some measurable spaces $(\Omega_i, \calF_i)$; we have that 
+\[ \begin{split}
+ \kl{\bigotimes_{i=1}^n \mu_i}{\bigotimes_{i=1}^n \eta_i} 
+ & = \int_{\Omega_1\times \Omega_2\times \dots \times \Omega_n} -\ln\left( \frac{\dd \bigotimes_{i=1}^n \mu_i}{\dd \bigotimes_{i=1}^n \eta_i} \right) ~\dd\left(\bigotimes_{i=1}^n \mu_i \right) \\
+& = \int_{\Omega_1\times \Omega_2\times \dots \times \Omega_n} -\ln\left(  \prod_{i=1}^n \frac{\dd \mu_i}{\dd \eta_i} \right) ~\dd\left(\bigotimes_{i=1}^n \mu_i \right) \\
+& = \int_{\Omega_1\times \Omega_2\times \dots \times \Omega_n} - \sum_{i=1}^n \ln\left(  \frac{\dd \mu_i}{\dd \eta_i} \right) ~\dd\left(\bigotimes_{i=1}^n \mu_i \right) \\
+ \end{split}\]
+by Corollary~\ref{cor:density-multiplicity} and the product rule of logarithms. We then apply Fubini's and Tonelli's Theorems, and observe that $1 = \int_{\Omega_i} ~\dd \mu_i$ for every $i\in\{1,2,\dots,n\}$; we then have that 
+\[  \kl{\bigotimes_{i=1}^n \mu_i}{\bigotimes_{i=1}^n \eta_i} =  \sum_{i=1}^n \int_{\Omega_i} - \ln\left(  \frac{\dd \mu_i}{\dd \eta_i} \right) ~\dd\mu_i = \sum_{i=1}^n\kl{\mu_i}{\eta_i},\]
+which completes the proof. 
+\end{proof}
+
+\section{Cross-Entropy and Statistical Inference}
+
+In this section, we study the {\em maximum likelihood estimate} in statistical inference. This context is usually introduced merely as a formula and a maximization problem, perhaps right after introducing the tasks of statistical inference. Here, however, we are equipped with a complete theoretical background to motivate MLE from first principles, and we will realize that the formula for MLE is essentially an entropy from a Markov kernel len. We remark that, in this section, the notations are generally renewed. 
+
+
+We consider the statistical task such that we have a reality that we observe and collect data from. And then we consider reconstructing or, at least, approximating the reality: an underlying assumption, of course, is that we know nothing but the observations from it. In a probabilistic language, consider the {\em reality} $(D, \calF_D)$, which is assumed to be a standard Borel space with reference measure $\nu$, and the reality follows a hypothetical law $\pp = \pp_{\mathrm{true}}$ so that the observations are independent and identically distributed random variables $X_1, X_2,\dots, X_n\sim \pp$. The statistical task then is to approximate the unknown law $\pp$ using some distribution $\bqq\in\{\bqq_\theta:\theta \in T\}$, with we reasonably assume that $\pp\ll\bqq_\theta$ for all $\theta\in T$, which reads as ``every observation needs to be covered by our hypothesis $\bqq_\theta$.''
+ 
+%In previous sections and chapters, we assumed a parameter space with a distribution and a data space. Here we restrict to the case where the data space is the main universe and $T$ parameterizes the distribution over the data space. Precisely, consider , and there is a true probability measure , also referred to as , such that any observation is drawn from this distribution $X\sim (D,\calF_D,\pp)$. We now have the following setting:  ; we write $\bm X_n = (X_1, X_2, \dots, X_n)$ and an arbitrary observation $\bmx_n = (x_1, x_2, \dots, x_n) \in D^n$ by $X_i = x_i$. 
+
+What quantifies whether any $\bqq$ is a good approximation? A natural candidate is the ``surprise'' of a distribution against another one, namely, the KL-divergence $\kl{\pp}{\bqq} = \ee_{\pp}[I_{\bqq, \nu} - I_{\pp, \nu}]$; namely, if I sample from reality, then we should not be ``surprised'' by the candidate approximation. Our statistical task is then very much the minimization problem  
+\begin{equation}\label{eqn:mle-kl}
+\theta\rast \in \argmin_{\theta\in T}~ \kl{\pp}{\bqq_\theta}
+\end{equation}
+to minimize the surprise: notice that the KL-divergence is not the only quantifier one may minimize, and we choose it here merely because of the chapter-relevancy. Reflecting on the problem task, to compute analytically 
+\[ \kl{\pp}{\bqq_\theta} = \int_{\Omega} \ln f(x) - \ln g_\theta(x) ~ \pp(\dd x), \] 
+where $f = \frac{\dd\pp}{\dd\nu}$ and $g_\theta = \frac{\dd\bqq_\theta}{\dd \nu}$, we need the knowledge of the density $f$ and, thus, the direct computation is infeasible. 
+
+Finally, recall Theorem~\ref{thm:cross-entropy} where we established connection that 
+\[ \kl{\bpp}{\bqq_\theta} = H_\nu(\pp, \bqq_\theta) - H_\nu(\pp); \]
+in this equation, on the other sider, the $\nu$-entorpy $H_\nu(\pp)$ remains inert from the change of $\bqq$ or, rather, the change of $\theta$, therefore the minimization problem~(\ref{eqn:mle-kl}) is equivalently 
+\[ \argmin_{\theta\in T}~ \kl{\pp}{\bqq_\theta} = \argmin_{\theta\in T}~ H_\nu(\pp, {\bqq_\theta}) \]
+ 
+
+%Yet, precisely due to the initial goal of statistics and probability, we will use observations $X_i \sim \pp$ as a lens to approximate the reality. 
 
 
 
-%\section{Cumulant Genera}
+\subsection{Emperical Cross-Entropy}
 
-Let $\bpp, \bqq$ be two probability measures over $(\Omega, \calF)$ satisfies that $\bpp\ll\bqq$. The discrimination information is 
+%Statisitcally, the list of observations constructs an empirical measure $\hat\pp_n$ 
+Since $(X_i)_{i\in\{1,2,\dots, n\}}$ is a list of independent and identically distributed random variables, $(-\ln g_\theta(X_i))_{i\in\{1,2,\dots, n\}}$ of transformed random variables are also independent and identically distributed. We then may apply the strong law of large numbers, Theorem~\ref{thm:SLLN}, so that 
+\[ \frac1n \sum_{i=1}^n - \ln g_\theta(X_i)~~ \convergeas~~ \ee_\pp[-\ln g_\theta(X_1)] = \int_{\calD} -\ln \frac{\dd\bqq_\theta}{\dd \nu} ~\dd\pp = H_\nu(\pp, \bqq_\theta). \]
 
-Let $X = \{x_1, x_2, \dots, x_n\} \subset \Omega$ is a 
+%Since we know nothing about the reality except the sampled data and we may only observe it by samples $X_1, X_2, \dots, X_n\sim\pp$, we need a model between the empirical data and the approximation family $\{\bqq_\theta: \theta \in T\}$. 
+Now, we may consider the averaging $\frac1n\sum - \ln g_\theta(X_i) $ as an entropy $\hat\pp_n$ over Dirac measures. Consider the sample $\bmx$ and each individual random variable such that $X_i(\bmx) = x_i$, we first define 
+\[ \hat\pp_{\bmx} := \frac1n \sum_{i=1}^n \delta_{X_i(\bmx)} \]
+so that we make the first extension, with some abuse of language, that
+\[ H_\nu(\hat\pp_\bmx, \bqq_\theta) := \frac1n\sum_{i=1}^n - \ln g_\theta(x_i) = \int_{D} -\ln \circ\, g_\theta ~\dd\hat\pp_\bmx; \]
+that is, even $\hat\pp_\bmx\not\ll \bqq$, we define {\em empirical cross-entropy} regardless. In the same vein, the empirical cross-entropy awaits an observation; more abstractly, we extend the measure for a sequence of random variables so that 
+\[ \hat\pp_{\bm X_n} := \frac{1}{n}\sum_{i=1}^n \delta_{X_i(\cdot)} \]
+or simply $ \hat\pp_n := \hat\pp_{\bm X_n}$ so that $H_\nu(\hat\pp_n, \bqq)$ is defined as $ H_\nu(\hat\pp_n, \bqq):= \int_{D} -\ln \circ\, g_\theta(X_i) ~\dd\hat\pp_n$. 
 
-Consider two hypotheses $\hypo_1$ and $\hypo_2$, which conjecture that the data follows the distribution $\bpp$ and $\bqq$, respectively. We set a ``belief'' $\alpha \in [0, 1]$, a probability that we belive $\hypo_1$ is the true distribution and $\hypo_2$
+This narrative arc of empirical cross-entropy reduces the approximation problem toward an unknown distribution to a minimization problem with respect to a massive enough collection of data. Thus, we may now assume a collection of data, and then work on the optimization with respect to the parameter set $T$. 
+
+%
+%\subsection{Loss from Decision Theory}
+%
+%A {\em loss} is a general decision theory term for a function $\ell:\Omega\to\rr$ describing a penalty for each outcome (of an experiment, an observation, or a trade); it can be arbitrary with no axiomatic assumption. In the context of probability and inference, the rareness is a natural choice that 
+%\[ \ell(x; \bqq_\theta) = -\ln\, g_\theta(x) \]
+%called a {\em logarithm loss}, or simply {\em log-loss}, which takes also a probability measure so that the collection forms a specific family. Similarly to information and entropy, decision theory is interested less in one outcome and more in the overall expectation or averaging of penalties, also known as a {\em risk} $ \calR_\bpp(X) = \ee_{X\sim \pp}[\ell(X)]. $ For log-loss, we have that 
+%\[ \calR_\bpp(X; \bqq_\theta) := \ee_{X\sim \pp}[\ell(X; \bqq)] = \ee_{X\sim \bpp}[ -\ln\, g_\theta(X) ] = - \int_\Omega \ln\, g_\theta(x)~\pp(\dd x) = H_\nu(\bpp, \bqq). \]
+%
+%In the MLE problem, penalties, with a fixed dataset, are then an excellent marker for whether $\bqq_\theta$ is a good approximator or not. 
+%
+
+\subsection{Connection between Bayesian and Statistical Inference}
+
+How do we roam in the likelihood space? In Chapter~\ref{chapter:markov-kernel}, we made an assumption on the prior measure $\pi$ over a standard Borel set $(T, \calF_T)$ with a reference measure $\rho$. We should make the following clear. The prior $\pi$ is generally not assumed to exist in the context of statistical inference, but it may be phrased so that $T$ is a reasonable region: that is, even if $T=\rr$, we may assume $T$ is an interval with $\pi = \rho$ so that it is a uniform distribution. In particular, for the computational aspect of MLE, this probability measure does not matter at all; therefore, a hypothetical distribution will not harm the narrative and will not motivate the same term repetitively. Thus, we may make alignments between the Bayesian and statistical inference. We denote $\pi$ for this hypothetical assumption and $\bjj$ for the joint distribution over $(T\times D, \calF_T\otimes \calF_D)$. 
+
+As we introduced the hypothetical distribution, we may define the Markov kernel 
+\[ K: T\times \calF_D \to \rr \quad\text{where}\quad K(\theta, \cdot) = \bqq_\theta,\] 
+%From $K(\theta, A)$ we may proceed with differentiating with respect to $\nu$ so that 
+in which
+\[ g_K(x\mid\theta) = \frac{\dd K(\theta, \cdot)}{\dd \nu}(x) = \frac{\dd \bqq_\theta}{\dd \nu}(x) = g_\theta(x);\]
+we thus define in analogy that $L_x(\theta)$ to be the {\em pointwise likelihood}. Meanwhile, as we are changing the lens of viewing the kernel $K$ on $\theta$, recall that we have $Q_A(S):= \bjj(S\times A)$ and 
+so that $L_A = \dd Q_A/\dd \pi $, denoting the likelihood of $\theta$ given the dataset $A$ essentially, is just the change of probability of the same event over a different len via the parameter space. 
+
+We now turn to a more notational concern; as $X_i\sim \pp$ for each $i\in\{1,2,\dots,n\}$, the dataset $\bmx = (x_1, x_2, \dots, x_n)$ is actually over the $n$-fold product space $\left(D^n, {\calF_D}^{\otimes n}\right)$ and random variable $\bm X_n \sim {\bqq_\theta}^{\otimes n}$. Yet, since the random variables are independent, we have that 
+\[ \frac{\dd{\bqq_\theta}^{\otimes n}}{\dd\nu^{\otimes n}}(x_1, x_2, \dots, x_n) = \prod_{i=1}^n \frac{\dd\bqq_\theta}{\dd\nu}(x_i)  = \prod_{i=1}^n g_\theta(x_i) \] 
+and we thus consider the pointwise likehood on $ (T\times D^n, \calF_T\otimes ({\calF_D}^{\otimes n})) $   
+\begin{equation}\label{eqn:likelihood} 
+L_{\bmx}(\theta) := \prod_{i=1}^n g_\theta(x_i).
+\end{equation}
+ As we have discussed in Section~\ref{sec:info-theory}, we defined the meaning of ``how surprising'' one outcome is. We consider taking $-\ln$ of Equation~\ref{eqn:likelihood} so that 
+\[ -\ln \left(L_{\bmx}(\theta)\right) = - \ln \left(\prod_{i=1}^n g_\theta(x_i)\right) = - \sum_{i=1}^n (\ln\circ g_\theta)(x_i) =  n\cdot H_\nu(\hat\pp_\bmx, \bqq_\theta), \] 
+which is also called the {\em negative log-likelihood} (and, certainly, every component corresponds to a name) and aligns with the previous ``entropy''-narrative arc. This, then, in turn, is another way to say that minimizing the ``surprise'' KL-divergence is to minimize the negative log-likelihood; since the logarithm is an increasing function, minimizing the empirical cross-entropy is then equivalent to {\em maximizing the likelihood}: thus, the naming origin is settled.   
+
+Finally, as we are only making the approximation given a dataset $\bmx = \bmx_n$ that approximates the maximization problem, instead of $\theta\rast \in \argmin_{\theta\in T} \kl{\bpp}{\bqq_\theta}$, we consider the maximization solely given the dataset 
+\[ {\hat\theta}_{\bmx} \in \argmax_{\theta\in T} \prod_{i=1}^n g_\theta(x_i) = \argmin_{\theta\in T} - \sum_{i=1}^n (\ln\circ g_\theta)(x_i).  \]
+One the family $\{\bqq_\theta:\theta\in T\}$ and the input dataset $\bmx$ are fixed, it boils down to only varying $\theta$ among the family; therefore, we denote the formula by 
+\[ H_\bmx(\theta) := - \sum_{i=1}^n (\ln\circ g_\theta)(x_i) \] for each MLE problem; note that $H_\bmx(\theta)$ is the unnormalized quantity of $H_{\nu}(\hat\pp_\bmx, \bqq_\theta)$; the scale does not matter for our primary target of finding an optimal parameter to maximize the likelihood. 
+
+%However, although we reasonably assume $\pp\ll\bqq_\theta$ for all $\theta$, $\hat\pp_n$ uses a counting measure as its reference measure, which is generally orthogonal to $\pp$ and all $\bqq_\theta$ since the reference measures are practically the Lebesgue measure. Here, we would simply bypass the entropy/divergence narrative and return to it later. 
+
+\subsection{On Computing a Maximizer}
+
+We briefly discuss the computational aspect of the MLE problem. If $\{\bqq_\theta:\theta\in T\}$ is a nice family whose derivatives can be computed easily, then we may analytically compute the maximizer of the likelihood given the sample. 
+
+\begin{example}[Sunrise Problem continued, again]
+Recall the sunrise problem back in Chapter~\ref{chapter:markov-kernel}, where we assume that $\{\bqq_\theta = \ber(\theta):\theta \in (0,1)\}$. In a Bernoulli distribution setting, we have the probability mass function 
+\[g_\theta(x) = \theta^x(1-\theta)^{1-x} = \left\{
+{\begin{array}{ll}
+\theta & \text{ if } x = 1, \text{and} \\
+1-\theta & \text{ if } x = 0. \\
+\end{array}}
+\right.\]
+For any $n$-day observation, we have a list $\bmx = \bmx_n \in\{0, 1\}^n$. Consider the negative log-likelihood and simplify
+\[ H_\bmx(\theta) =  - \sum_{i=1}^n (\ln\circ g_\theta)(x_i) = - \sum_{i=1}^n \ln\left(\theta^{x_i}(1-\theta)^{1-x_i}\right) =  - k \ln \theta + (n-k)\ln(1-\theta), \]
+where $k$ denotes the number of 1's in $\bmx$. 
+We are then left with applying the derivative with respect to $\theta$ (i.e., calculus tricks) to find the min/max of the empirical cross-entropy where
+\[ \frac{\dd H_\bmx}{\dd \theta} (\theta) = -\frac{k}{\theta} + \frac{n-k}{1-\theta} \]
+in which it is zero at $\hat\theta_\bmx = k/n$, and one may verify that the second derivative is greater than zero at $\hat\theta_\bmx$. 
+%with the assumption of uniform distribution $\Theta\sim \uniform(0,1)$, the Rule of Succession, Proposition~\ref{prop:rule-of-succession}. 
+\end{example}
+
+\begin{example}
+Suppose that $\{\bqq_\theta = N(\theta, \sigma^2) : \theta\in\rr\}$ where $\sigma^2$ is a constant: one may well assume that $\sigma^2$ is also a variable while we adopt our assumption of constant variance for simplicity. We then have 
+\[g_\theta(x) = \frac{1}{\sqrt{2\pi \sigma^2}} \exp\left( -\frac{(x-\theta)^2}{2\sigma^2} \right) 
+= \frac{1}{\sqrt{2\pi \sigma^2}} \exp\left(\frac{1}{2\sigma^2} (- (x-\theta)^2) \right) \] 
+and 
+\[ \ln\circ g_\theta(x) = -\frac{1}2\ln( 2\pi\sigma^2 ) - \frac{1}{2\sigma^2}(x-\theta)^2 \]
+We then have 
+\[\begin{split} 
+H_\bmx(\theta) = - \sum_{i=1}^n \ln\circ g_\theta(x_i) 
+& = \left(\sum_{i=1}^n \frac{1}2\ln( 2\pi\sigma^2 )\right) + \frac{1}{2\sigma^2}(x_i-\theta)^2 \\
+& =   \frac{n}2\ln( 2\pi\sigma^2 ) + \frac{1}{2\sigma^2}\sum_{i=1}^n (x_i-\theta)^2
+\end{split}. \]
+We would denote the sample mean by $\bar x =  \frac1n\sum_{i=1}^nx_i$ and the summation expands as 
+\[\begin{split} \sum_{i=1}^n (x_i-\theta)^2 
+& = \sum_{i=1}^n x_i^2 - \sum_{i=1}^n 2x_i \theta + \sum_{i=1}^n \theta^2 \\
+& = \left(\sum_{i=1}^n x_i^2 \right) - 2n\bar x \theta + n \theta^2. \\
+\end{split}\]
+We also have 
+\[ \left(\sum_{i=1}^n x_i^2 \right) + n (\theta^2 -  2\bar x \theta)   = \left(\sum_{i=1}^n x_i^2 \right) + n (\theta^2 -  2\bar x \theta + \bar x^2 - \bar x ^2) = \left(\sum_{i=1}^n x_i^2  \right) + n (\theta -  \bar x )^2 - n \bar x^2 \]
+Finally, there is a simplification trick
+\[ \sum_{i=1}^n (x_i - \bar x)^2
+= \sum_{i=1}^n (x_i^2 - 2 x_i\bar x +  {\bar x}^2)
+= \left(\sum_{i=1}^n x_i^2\right) - 2 \bar x \left(\sum_{i=1}^n x_i \right) + n{\bar x}^2
+= \left(\sum_{i=1}^n x_i\right) - n{\bar x}^2, \]
+which, substituting back, we have 
+\[ \begin{split} 
+H_\bmx(\theta) 
+& = \frac{n}2\ln( 2\pi\sigma^2 ) + \frac{1}{2\sigma^2}\left( n (\theta -  \bar x )^2  +  \sum_{i=1}^n (x_i - \bar x)^2  \right) \\
+& = \frac{n}2\ln( 2\pi\sigma^2 ) + \frac{n}{2\sigma^2}  (\theta -  \bar x )^2  +  \frac{1}{2\sigma^2}\sum_{i=1}^n (x_i - \bar x)^2. \\
+\end{split} \]
+We note that $(\dd H_\bmx/\dd\theta)(\theta) = (n/\sigma^2)(\theta - \bar x) $ and, thus, the maximum likelihood happens at $\hat\theta_\bmx = \bar x$. 
+\end{example} 
+
+
+When the parametric family $\{\bqq_{\theta} : \theta \in T\}$ is more expressive than the closed-form families above, the stationarity condition $\frac{\dd H_{\bmx}}{\dd \theta}(\theta) = 0$ rarely admits an algebraic solution. Assume $T \subset \rr$ is an open interval and that $\theta \mapsto H_{\bmx}(\theta)$ is continuously differentiable. Rather than locating a minimizer in one stroke, we replace global inversion with an iterative sequence $(\theta\rise{t})_{t \in \nn}$ in $T$.
+
+The sequence begins by fixing an initial parameter $\theta\rise{0} \in T$. Theoretically, only one admissibility requirement is forced upon this choice: $\bqq_{\theta\rise{0}}$ must assign positive density to every observation in $\bmx$ so that the initial empirical surprisal $H_{\bmx}(\theta\rise{0})$ is finite. Beyond admissibility, the starting point is unconstrained; one may simply regard $\theta\rise{0}$ as a single seed chosen from $(T, \calF_T)$ before consulting the geometry of $H_{\bmx}$.
+
+Standing at an iterate $\theta\rise{t} \in T$, first-order Taylor expansion approximates $H_{\bmx}$ locally by a tangent line:
+\[
+H_{\bmx}(\theta\rise{t} + \delta)
+= H_{\bmx}(\theta\rise{t}) + \frac{\dd H_{\bmx}}{\dd \theta}(\theta\rise{t})\,\delta + o(|\delta|).
+\]
+To lower the empirical surprisal locally, $\delta$ simply needs the opposite sign of the slope: we step left when the curve rises to the right, and step right when it falls. Choosing $\delta = -\eta_t \frac{\dd H_{\bmx}}{\dd \theta}(\theta\rise{t})$ for a positive \emph{step size} $\eta_t > 0$ forces the first-order change to be
+\[
+-\eta_t \left(\frac{\dd H_{\bmx}}{\dd \theta}(\theta\rise{t})\right)^2 \leq 0,
+\]
+strictly decreasing $H_{\bmx}$ at every non-stationary point (for sufficiently small $\eta_t$). This yields the \emph{gradient descent} recursion
+\[
+\theta\rise{t+1}
+= \theta\rise{t} - \eta_t \frac{\dd H_{\bmx}}{\dd \theta}(\theta\rise{t})
+= \theta\rise{t} + \eta_t \sum_{i=1}^n \left.\frac{\dd}{\dd \theta}(\ln \circ\, g_{\theta})(x_i)\right|_{\theta = \theta\rise{t}},
+\]
+which repeats until $\left|\frac{\dd H_{\bmx}}{\dd \theta}(\theta\rise{t})\right|$ vanishes within a prescribed tolerance. Conceptually, each step nudges the parameter in the aggregate direction that lowers the surprisal of the sample.
+
+In general, a model carries more than one tunable parameter (e.g., allowing both the mean and variance of a Gaussian to vary, or parameterizing a distribution via a neural network), so that the parameter becomes a multi-dimensional vector $\bmtheta = (\theta_1, \theta_2, \dots, \theta_d) \in T \subset \rr^d$. In that setting, the scalar derivative $\frac{\dd H_{\bmx}}{\dd \theta}$ generalizes to the gradient vector $\nabla H_{\bmx}(\bmtheta)$, where $\nabla H_{\bmx}(\bmtheta) \in \rr^n$ and each component is $(\partial H_\bmx/\partial \theta_i)(\theta_i)$. The recursion then takes its standard form
+\[
+\bmtheta\rise{t+1} = \bmtheta\rise{t} - \eta_t \nabla H_{\bmx}(\bmtheta\rise{t}).
+\]
+
+Deceptively simple in form, this recursion immediately exposes five burdens that we defer to a dedicated chapter on statistical computation:
+\begin{enumerate}
+    \item \emph{Non-convexity and initialization sensitivity:} whether the limit depends on $\bmtheta\rise{0}$, and whether a stationary point $\nabla H_{\bmx} = \bm 0$ is a global minimizer, a local minimizer, or a saddle point;
+    \item \emph{Step-size calibration and curvature:} how to choose $(\eta_t)_{t \in \nn}$ so that iterates neither diverge by overshooting nor stall, as governed by the local curvature of $H_{\bmx}$;
+    \item \emph{Domain and boundary constraints:} how to keep $\bmtheta\rise{t}$ inside $T$ when $T \subsetneq \rr^d$ (\eg, $T = (0,1)$ in the Bernoulli model);
+    \item \emph{Sum scalability:} how to approximate $\nabla H_{\bmx}$ when $n$ is too large to evaluate the full sum at each step, leading to \emph{stochastic gradient} methods;
+    \item \emph{Gradient intractability:} the deeper obstacle in latent-variable models, where $g_{\bmtheta}(x)$ is itself an intractable marginal integral, preventing direct evaluation of $\nabla_{\bmtheta} \ln g_{\bmtheta}(x)$ and motivating variational bounds.
+\end{enumerate}
+
+
