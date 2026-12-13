@@ -1,0 +1,78 @@
+#!/bin/bash
+# TeXShop engine: auxiliary files in ./build, PDF in the project root.
+cd "$(dirname "$1")" || exit 1
+base="$(basename "$1" .tex)"
+mkdir -p build
+
+aux="build/${base}.aux"
+out="build/${base}.out"
+toc="build/${base}.toc"
+fdb="build/${base}.fdb_latexmk"
+rootlog="${base}.log"
+
+# Remove a stale root log from a previous failed run.
+rm -f "$rootlog"
+
+# If aux is gone but latexmk's database remains, discard the database so
+# latexmk starts with LaTeX instead of trying BibTeX first.
+if [ ! -f "$aux" ] && [ -f "$fdb" ]; then
+    rm -f "$fdb"
+fi
+
+# Drop generated files that ended mid-line after an interrupted run.
+cleaned=0
+for f in "$aux" "$out" "$toc"; do
+    if [ -f "$f" ] && [ -n "$(tail -c 1 "$f")" ]; then
+        rm -f "$f"
+        cleaned=1
+    fi
+done
+if [ "$cleaned" -ne 0 ]; then
+    rm -f "$fdb"
+fi
+
+# Halt at the first error and return a non-zero status.
+latexmk -pdf -file-line-error -synctex=1 \
+        -interaction=nonstopmode -halt-on-error \
+        -auxdir=build -outdir=. "${base}.tex"
+status=$?
+
+# Copy SyncTeX back so TeXShop Cmd-click navigation works.
+if [ -f "build/${base}.synctex.gz" ]; then
+    cp -f "build/${base}.synctex.gz" . 2>/dev/null || true
+fi
+
+if [ "$status" -ne 0 ]; then
+    # Keep a root copy of the log for human inspection.  Normalize any
+    # absolute file:line path back to a path relative to the root file.
+    if [ -f "build/${base}.log" ]; then
+        sed -E -i '' "s|^${PWD}/|./|" "build/${base}.log"
+        cp -f "build/${base}.log" "$rootlog"
+    else
+        : > "$rootlog"
+    fi
+
+    # Remove only auxiliary files that are actually incomplete.
+    cleaned=0
+    for f in "$aux" "$out" "$toc"; do
+        if [ -f "$f" ] && [ -n "$(tail -c 1 "$f")" ]; then
+            rm -f "$f"
+            cleaned=1
+        fi
+    done
+    if [ "$cleaned" -ne 0 ]; then
+        rm -f "$fdb"
+    fi
+
+    # TeXShop's Goto Error parser activates only when the final console
+    # chunk ends with TeX's "? " prompt.  Emit a compact error block in
+    # that exact format, using a path relative to the root document.
+    errline=$(grep -E '^([^:]+):[0-9]+: ' "build/${base}.log" 2>/dev/null | head -n 1)
+    if [ -n "$errline" ]; then
+        errline=$(printf '%s\n' "$errline" | sed "s|^${PWD}/|./|")
+        line=$(printf '%s\n' "$errline" | sed -E 's|^.*:([0-9]+): .*|\1|')
+        printf '\n===== First LaTeX error =====\n%s\nl.%s\n? ' "$errline" "$line"
+    fi
+fi
+
+exit "$status"
