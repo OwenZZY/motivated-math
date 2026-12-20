@@ -227,10 +227,8 @@ Let $X_1, X_2, \dots $ be a sequence of pairwise independent random variables (n
 we have that $(M_n) \convergeinprob \mu$. 
 \end{theorem}
 \begin{proof}
-Fix $\epsilon, \eta \in \rr_{++}$; we would show that there is some $N_0 \in \nn$ so that $\pp(|M_n - \mu| > \epsilon ) < \eta$ for all $n > N_0$. 
-
-By the definition of $(\mu_n)\to \mu$. Let $N \in \nn$ sufficiently large so that
-\[ |\mu_n - \mu| < \epsilon/2 \quad \text{and} \quad {\sigma_n}^2 < \frac{\epsilon^2\eta}{4} \]
+Fix $\epsilon, \eta \in \rr_{++}$; we would show that there is some $N_0 \in \nn$ so that $\pp(|M_n - \mu| > \epsilon ) < \eta$ for all $n > N_0$. By the definition of $(\mu_n)\to \mu$. Let $N \in \nn$ sufficiently large so that
+\[ |\mu_n - \mu| < \frac{\epsilon}2 \quad \text{and} \quad {\sigma_n}^2 < \frac{\epsilon^2\eta}{4} \]
  for all $n > N$. Observe that $|M_n - \mu| > \epsilon$ only if $|M_n - \mu_n| > \epsilon/2$ and $|\mu_n - \mu| < \epsilon/2$; we then have that 
 \[ \pp(|M_n - \mu| \geq \epsilon) \leq \pp(| M_n - \mu_n | > \frac{\epsilon}2). \]
 We then apply the Chebyshev Inequality so that 
