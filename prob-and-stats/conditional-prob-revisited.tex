@@ -45,7 +45,7 @@ is undefined if $\Theta$ is a continuous random variable; that is, the probabili
 %      $\pp(\cdot\mid\Theta=\theta)$ divides by $\pi(\{\theta\})=0$.
 %\end{enumerate}
 
-\section{Markov Kernels}
+\section{Markov Kernels}\label{section:markovkernel}
 
 In order to tackle the sunrise problem, we need to take a step back and reconsider the definition of joint probability spaces; consider the joint probability space $(T\times \calD, \calF_T\otimes \calF_{\calD}, \pp)$ {\bf defined} by a ``prior space'' and a family of probability spaces
  \[ (T,  \calF_T,  \pi) \qquad\text{and}\qquad \Big\{(\calD, \calF_{\calD}, \pp_\theta): \quad \theta\in T\Big\} \]
@@ -104,6 +104,7 @@ Let $(T,\mathcal F_T, \pi)$ be a probability space and $(\mathcal D, \calF_{\cal
 In particular, with respect to any $A\in \calF_{\calD}$, $K$ is unique up to $\pi$-null sets. 
 \end{proposition}
 
+
 \begin{lemma}[Kernel sections are likelihoods]\label{prop:kernel-is-likelihood}
 Fix $A\in\calF_{\calD}$ and let $K$ be a kernel representing $\pp$ as in
 Proposition~\ref{prop:disintegration}. Then $K(\cdot,A)=L_A$
@@ -136,6 +137,8 @@ Let $(T,\mathcal F_T,\pi)$ be a probability space and $(\mathcal D,\calF_{\calD}
 Moreover the $T$-marginal of $\pp$ has that $\pp(\cdot \times \calD) = \pi$.
 \end{proposition}
 
+By the uniqueness of determination between a joint probability and a pair of a prior measure and markov kernel, we call the disintegration a semi-product 
+\[ \pi \ltimes K := \pp \qquad \text{where} \quad (\pi\ltimes K)(S\times A) = \int_S K(\theta, A)~\pi(\dd\theta). \]
 
 \begin{corollary}[The bridge]\label{cor:bridge}
 Under the hypotheses of Proposition~\ref{prop:disintegration}, the following are equivalent for a kernel $K$.

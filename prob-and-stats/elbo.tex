@@ -3,12 +3,135 @@
 \chapter{Variational Auto-Encoders}
 
 In Section~\ref{section:mle}, we discussed a simple assumption and solution to fit real-world data: the world follows one clear distribution, such as a uniform or normal distribution, and we optimize over a simple family $\calQ = \{\bqq_\theta: \theta\in T\}$ over some parameter family $T$. Yet, with a slightly more complicated case, the one-model assumption fails to fit: consider $\pp$ over the data space $(D, \calF_D)$ where
-\[ \pp = \frac 12 \phi_{3,1} + \frac12 \phi_{-3, 1} \]
-where $\phi_{\mu, \sigma^2} = N(\mu, \sigma)$ is the normal distribution; one may verify that $\pp$ is indeed a probability measure. 
-If $\{\bqq_\theta = \phi_{\theta, 1}: \theta\in\rr \}$, then there will be some numerically optimal maximizer, but all fitting will not be fitting $\pp$ near-close. 
+\begin{equation}\label{eqn:exmaple-of-combination}\pp = \frac57 N({3,1}) + \frac27 N({-5, 4}) \end{equation}
+where $N(\mu, \sigma^2)$ is the normal distribution; one may verify that $\pp$ is indeed a probability measure. 
+If $\{\bqq_\theta = N(\theta, 1): \theta\in\rr \}$, then, though there will be some numerically optimal maximizer, none fitting would be close to $\pp$.
+ 
+A direct solution is to consider using a convex combination of nice-behaving distributions instead of a single distribution, such as in the above-mentioned case (\ref{eqn:exmaple-of-combination}). The idea is essentially an extension of a Markov kernel in Section~\ref{section:markovkernel}, where $\bqq_\theta = K(\theta, \cdot)$; the extension says that instead of one, we consider $\theta$ is pulled out from the distribution but some maximization problem, and introduce some dummy {\em latent} variable $z$, so that $\bqq_\theta$ is rather described by a convex combination of $K_\theta(z, \cdot)$, for some space $z\in \calZ$.  
 
-A solution to it is to, instead of assigning a family $\calQ$ for optimization, assume the family is generated from a broader, general, versatile family. Recall the criteria, or the definition, of a probability density function: over a measurable space $(\Omega, \calF)$, a function $g:$
+\begin{remark}
+
+One solution is to assume the family is generated from a broader, more general, versatile family, rather than assigning a family $ \calQ$ for optimization. Recall the criteria, or the definition, of a probability density function: over a measurable space $(\Omega, \calF)$ with a reference measure $\nu$, a real-valued function $g_\theta:\Omega \to \rr$ is a density function if 
+\[ g_\theta(\omega)\geq 1\text{ for all }\omega \in \Omega\quad\text{and}\quad\int_\Omega g_\theta~\dd\nu = 1. \]
+This may be accomplished more abstractly by considering an arbitrary function $s_\theta: \Omega \to \rr$ whose integral converges such that 
+\[ C(s_\theta) := \int_{\Omega} \exp(s_\theta(u)) ~\nu(\dd u)
+\qquad\text{and then define}\qquad
+ g_\theta(\omega) := \frac{\exp(s_\theta(\omega))}{C(s_\theta)}; \] one may verify that $g_\theta$ is indeed a probability density function. Yet, as a trade-off, $g_\theta$ remains uncomputable in the general case as the normalizing constant $C(s_\theta)$ remains intractable. In Chapter~\ref{chapter:information}, a key takeaway is the logarithm applied to the density as a maximization objective; the same rationale applies here and, essentially, the optimization problem is then subject to 
+ \[ \ln(g_\theta(\omega)) = s_\theta(\omega) - \ln C(s_\theta). \] 
+
+\end{remark}
 
 \section{Latent Space Model}
 
-We add a ``third dimension'' to the model. The latent space $(Z, \calF_Z)$ 
+While the data space, along with its hypothetical distribution, $(D, \calF_D, \pp)$, and its reference measure $ \nu $ remain intact, we consider the following rearrangement. Instead of some static $\rr^d$ as the parameter space. We consider a {\em latent space} $(\calZ, \calF_\calZ)$, where conventionally $\calZ\subseteq \rr^{d_z}$ for some $d_z\in\nn\setminus\{0\}$, and the {\em parameter space} is no longer a constant set but a family of functions 
+\[ T \subset  {\left(\rr^{d_p}\right)}^{\calZ} = \mathrm{Fun}(\calZ, \rr^{d_p}) \]
+where the codomain is some Euclidean space $d_p \in \nn\setminus \{0\}$.  The Markov kernel then is $K_\bmtheta: \calZ \times \calF_D\to \rr$, which is some distribution controlled by $\bmtheta$; in particular, we should view it as $\bmtheta = \bmtheta(z)$ chained by $z$ as well. By the disintegration theorem, we denote the joint and marginal 
+\[ \bjj_\bmtheta := \pi\ltimes K_\bmtheta \qquad \text{and}\qquad \bqq_\bmtheta := \bjj_\bmtheta(\calZ\times \cdot). \]
+Here we should clarify some notation drift between Chapter~\ref{chapter:markov-kernel} and the current chapter. 
+
+%We then consider the fitting family $\calQ$ to have every $\bqq_\theta\in \calQ$ satisfy that 
+%\[ \bqq_\bmtheta(A) := \int_Z K_\bmtheta(z, A) ~\pi(\dd z), \]
+%which defines a joint measure $\bjj_\bmtheta = \pi \ltimes K_\bmtheta$ by the disintegration theorem. 
+%One may verify that 
+%$ \bqq_\bmtheta(D) = \int_Z K_\bmtheta(z, D) ~\pi(\dd z) = 1 $
+%which defines a joint distribution, and we denote it by 
+%\[ \bjj_\bmtheta = \pi\ltimes K_\bmtheta \qquad\text{where}\qquad  (\pi\ltimes K_\bmtheta)(S\times A) := \int_S K_\bmtheta(z, A) ~\pi(\dd z). \]
+
+\begin{table}[htb]
+\center
+\begin{tabular}{|l|l|l|} \hline
+Inference model & Bayesian & {Latent Variable (at fixed $\theta \in T$)} \\
+\hline\hline
+Product space & $(T \times \mathcal{D}, \mathcal{F}_T \otimes \mathcal{F}_{\mathcal{D}})$ & $(\mathcal{Z} \times \mathcal{D}, \mathcal{F}_{\mathcal{Z}} \otimes \mathcal{F}_{\mathcal{D}})$ \\ \hline
+Prior (on first slot) & $\pi$ on $(T, \mathcal{F}_T)$ & $\pi$ on $(\mathcal{Z}, \mathcal{F}_{\mathcal{Z}})$ \\ \hline
+Forward kernel into $\mathcal{D}$ & $K(\bmtheta, A)$ & $K_\theta(z, A)$ \\ \hline
+Joint measure & $\mathbf{P} = \pi \ltimes K$ & $\bjj_\theta = \pi \ltimes K_\theta$ \\ \hline
+$\mathcal{D}$-marginal (Evidence) & $m(A) = \int_T K(\theta, A)\,\pi(\mathrm{d}\theta)$ & $\mathbf{Q}_\theta(A) = \int_{\mathcal{Z}} K_\theta(z, A)\,\pi(\mathrm{d}z)$ \\ \hline
+%Inverse kernel (Posterior) & $K^\dagger(x, S)$ on $T$ & $R_\theta(x, S)$ on $\mathcal{Z}$ \\ \hline
+\end{tabular}
+\end{table}
+
+
+\begin{example}\label{example:latent-model-1}
+Consider the example distribution (\ref{eqn:exmaple-of-combination}). Of course, the reality is more complex than this case, but the idea is that the world happens to be bimodal. It is then a conventional assumption that all modals are describing some normal distribution, so we say 
+\[ \bmtheta(z) = [ \mu(z), \sigma(z)^2]^\top. \]
+We further assume that $\calZ = \{0, 1\}$ consists of two elements, which ``happen'' to use the right number of latent elements, and we define 
+\[ \mu(z) = 3(1-z) + (-5)z, \quad \sigma(z) = 1(1-z) +  2z, \quad\text{and } \pi = \frac57\delta_0 + \frac27\delta_1  \]
+where $\delta_x$ is the Dirac measure. 
+We then define the Markov kernel 
+\[ K_{\bmtheta}(z, \cdot) = N\left([\bmtheta(z)]_1, [\bmtheta(z)]_2\right), \]
+which defines  
+\[ \bqq_\bmtheta = \int_\calZ K_\bmtheta(z, \cdot) ~\pi(\dd z) =  \frac57 N\left([\bmtheta(0)]_1, [\bmtheta(0)]_2\right) + \frac27N\left([\bmtheta(1)]_1, [\bmtheta(1)]_2\right), \]
+which fits $\pp$ in (\ref{eqn:exmaple-of-combination}) perfectly. 
+\end{example}
+
+In Example~\ref{example:latent-model-1}, we have chosen $\calG = \{N(m, s^2): m, s\in\rr\}$ to be the family of all normal distributions and set the latent space $\calZ = \{0,1\}$, resulting in $\mu$ and $\sigma$ being two assignments that 
+\[ \bmtheta(z) = \left\{
+\begin{array}{ll} 
+[3, 1]^\top & \text{ if } z=0 \\{}
+[-5, 2]^\top & \text{ if } z=1. 
+\end{array} \right. \]
+Yet, it is quite an artificial choice; In practice, the latent space is assumed to follow the standard normal distribution so that $\calZ = \rr^{d_z}$ and $\pi = N(\bm0, I_{d_z})$ so that there are no ``slots'' of parameters to set manually. 
+
+We continue the demonstration with Example~\ref{example:latent-model-1} with $\calZ = \rr$ and $\pi = N(0,1)$ and observe that we may extend $\bmtheta$ and abbreviate so that 
+\begin{equation}\label{eqn:indicator-switch} \bmtheta(z) = 
+\bmat{ \mu(z) \\
+\sigma(z) }  = 
+\bmat{  3 + (-3 - 5) \bm1_{(c, \infty)}(z) \\
+ 1 + (-1 + 2) \bm1_{(c, \infty)}(z) } \end{equation}
+where we use the indicator function $\bm1_{B}(z) = 1$ if $z\in B$, and 0 otherwise, and $c$ is a constant that controls when the switch happens, which we will derive soon. Note that, as we change $\pi = N(0,1)$, the evaluation of $\bqq_\theta$ changes to 
+\[ \bqq_\theta = \int_\calZ K_\bmtheta(z,\cdot) ~\pi(\dd z) = \int_\calZ K_\bmtheta(z,\cdot) ~ \phi_{0,1}(z)  ~\dd z, \]
+where recall that $\phi_{0,1}(z) = (\dd\pi/\dd\lambda)(z)$ is the density function of the standard normal distribution and $\lambda$ is the Lebesgue measure. Here, though it may be visually misleading, $K_\bmtheta(z, \cdot)$ is a piecewise constant in $z$ as that $K(z, \cdot) = N(3, 1)$ if $z\in(-\infty, c]$ and $K(z, \cdot) = N(-5, 4)$ if $z\in(c, \infty)$ and we may decompose the integral into 
+\[ \bqq_\bmtheta = \left(\int_{(-\infty, c]} \phi_{0,1}(z)  ~\dd z\right)N(3, 1)  + \left(\int_{(c, \infty)} \phi_{0,1}(z)  ~\dd z\right) N(-5, 4). \]
+At this point, we just need to choose $c$ so that $\int_{(-\infty, c]} \phi_{0,1}(z)= \bm\Phi(c) = 5/7$, where $\bm\Phi$ is the cumulative distribution function of $N(0,1)$; that is, choose $c = \bm\Phi^{-1}(5/7)$, which is either a lookup table or a computational action to perform. 
+
+
+Next, we will further extend this example so that the indicator function is eliminated. Giveb $k, c\in \rr$, the {\em sigmoid function} $\sig: \rr \to (0, 1)$ is defined by 
+\[ \sig(z; k, c) := \frac{1}{ 1 + \exp(-k(z-c))} = \frac{\exp(k(z-c))}{ 1 + \exp(k(z-c))}. \]
+It has two main properties that make it the continuous counterpart of the step function $\bm1_{(c, \infty)}$ defined on a Euclidean space. 
+
+\begin{lemma}\label{lemma:sigmoid}
+Any sigmoid function satisfies the following properties. 
+\begin{itemize}
+\item For $k>0$, a sigmoid function $\sig(z; k, c)$ is an increasing function and $\Sig(z; k, c) = 1/2$ if and only if $c=z$. Furthermore, as $k\to\infty$, we have $\Sig(\cdot; k, c) \to \bm1_{(c, \infty)}$ for all $z\in\rr\setminus\{c\}$. 
+\item For all $k, c, z \in \rr$, we have $\sig(z; -k, c) = 1-\sig(z;k,c)$. 
+\item For a fixed $k > 0$ and $c, c' \in \rr$ such that $c<c'$, then $\sig(z; k, c) > \sig(z; k, c')$. 
+\end{itemize}
+\end{lemma}
+
+\begin{example}[Telescoping Sum of Sigmoid Functions]\label{example:conv-comb-normal}
+Consider that the reality is in the form of a convex combination of normal distributions 
+\[ \pp := \sum_{i=1}^t p_i N(m_i, s_i^2) \] 
+where $p_i\in\rr_{++}$ and $\sum_{i=1}^k p_i = 1$ and we assume without loss of generality $m_1<m_2<\dots <m_t$. For $i\in\{1,2,\dots, t - 1\}$, define 
+\[ c_i = \bm\Phi^{-1}\left( \sum_{j=1}^i p_j \right) \] so that the $c_1, c_2, \dots, c_{t-1}$ partitions $\rr$ into intervals
+\[ \rr = (-\infty, c_1)\cup [c_1, c_2) \cup [c_2, c_3)\cup \dots\cup [c_{t-1}, \infty) \] in which 
+\[ \bm\Phi(c_1) = p_1,\quad \bm\Phi(c_2) - \bm\Phi(c_1) = p_2, \quad \dots, \quad 1 - \bm\Phi(c_{t-1}) = p_t. \]
+We then replace the indicator function, as in the setup in (\ref{eqn:indicator-switch}), with sigmoid functions by 
+\[
+\begin{split}
+\mu_k(z) & := m_1 + \sum_{i=1}^{t-1} (m_{i+1} - m_i) \sig(z;k,c_i)\\ 
+\sigma_k(z) & := s_1 + \sum_{i=1}^{t-1}(s_{i+1} - s_i) \sig(z;k,c_i)
+\end{split} \] so that 
+$\bmtheta_k(z) = [\mu_k(z), \sigma_k(z)]^\top$. Here, we make a brief remark that $\sigma_k(z) \geq 0$ for all $z\in\calZ$. Note that 
+\[ \sigma_k(z) = s_1 + \sum_{i=1}^{t-1}(s_{i+1} - s_i) \sig(z;k,c_i) = \sum_{i=1}^t \left( \sig(z; k, c_{i-1}) - \sig(z; k, c_i) \right)s_i;\]
+as per Lemma~\ref{lemma:sigmoid}, we have the coefficient $\sig(z;k,c_{i-1}) - \sig(z;k,c_i) > 0$. Since $s_i $ has $s_i>0$, we have $\sigma_k(z) \geq 0$. Again by Lemma~\ref{lemma:sigmoid}, we have $\sig(\cdot; k, c)\to \bm1_{(c,\infty)}$ as $k\to\infty$ other than $z=c$. The following is straightforward to show
+\[K_{\bmtheta_k}(z,\cdot) = N([\bmtheta_k(z)]_1, [\bmtheta_k(z)]_2),\qquad \bqq_{\bmtheta_k} = \int_{\calZ} K_{\bmtheta}(z, \cdot)~\pi(\dd z) \]
+and we have that $\bqq_{\bmtheta_k} \convergeInProb \pp$ for $k\to\infty$ almost everywhere (that is, everywhere except $z\in\{c_1, c_2,\dots, c_{t-1}\}$. 
+\end{example}
+
+\subsection{On Computing }
+
+We continue on to the discussion of the statistical task of minimizing the surprise $H_\nu(\pp, \bqq_\bmtheta)$ over $\bmtheta\in T$. Following the discussion as in Section~\ref{section:mle}, the computational aspect follows the empirical cross-entropy and Monte Carlo Integration so that we approximate the reality with 
+\[ \hat\ee_{n,\pp}[-\ln\circ g_\bmtheta] ~\convergeas ~\ee_\pp[-\ln\circ g_\bmtheta] = H_\nu(\pp, \bqq_\bmtheta), \]
+where $g_\bmtheta = \dd\bqq_\bmtheta/\dd\nu$ is the $\calD$-marginal denstiy; in particular, it is defined by
+\[
+\frac{\dd \bqq_\theta}{\dd \nu}(x) = 
+\frac{\dd}{\dd \nu} \left(\int_\calZ K_\bmtheta(z, \cdot) ~\pi(\dd z)\right)(x) = 
+\int_\calZ \frac{\dd K_\bmtheta(z, \cdot) }{\dd \nu}(x)  ~\pi(\dd z) = 
+\int_\calZ g_{K_\bmtheta}(x \mid z)  ~\pi(\dd z)
+ \]
+ and we thus denote 
+ \[ g_\bmtheta(x) := \int_\calZ g_{K_\bmtheta}(x \mid z)  ~\pi(\dd z). \]
+%
+% In Examples x and y, we assumed $\pp$ is nicely a convex combination; in practice, $\pp$ is never a known distribution and, as per Section~\ref{section:mle}, the only information we have about $\pp$ is the dataset drawn from reality. Now we follow 
+%
