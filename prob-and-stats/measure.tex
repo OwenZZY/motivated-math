@@ -1,7 +1,7 @@
 % !TEX root = ./csi-main.tex
 \chapter{Advancing from Calculus}
 
-As we have proceeded with a rich amount of knowledge in probability theory, we are generously equipped with enough intuition on the notations. In this chapter, we advance to unify random variables and introduce more notions in 
+As we have acquired a rich amount of knowledge in probability theory, we are generously equipped with enough intuition about the notation. In this chapter, we advance to unify random variables and introduce more notions 
 
 
 A probability space $(\Omega, \calF, \pp)$ is also known as a {\em measure space} with an extra condition such that $\pp(\Omega) = 1$. 
@@ -47,7 +47,7 @@ has that  $\mu(N) = 0. $
 
 %\subsection{Lebesgue Integral}
 
-In order to {\bf not} fall into the trap of playing with symbols, we consider the following definitions of integrals; non-rigorously, a big difference between a Riemann integral and a Lebesgue integral is that the definition invokes the Axiom of Choice. Given $\Sigma_X$ and $\Sigma_Y$ being $\sigma$-alebras of $X$ and $Y$, respectively; a function $f: X\to Y$ is {\em $(\Sigma_X, \Sigma_Y)$-measurable} if, for all $B \in \Sigma_Y$, there is some $A\in \Sigma_X$ so that $f(A) = B$. As a special case, we say $f$ is {\em $\Sigma_X$-measurable} if $\Sigma_Y$ is some well-understood $\sigma$-algebra such as $\calB(\rr)$ and $\calB(\rr)$. 
+In order to {\bf not} fall into the trap of playing with symbols, we consider the following definitions of integrals; non-rigorously, a big difference between a Riemann integral and a Lebesgue integral is that the definition invokes the Axiom of Choice. Given $\Sigma_X$ and $\Sigma_Y$ being $\sigma$-alebras of $X$ and $Y$, respectively; a function $f: X\to Y$ is {\em $(\Sigma_X, \Sigma_Y)$-measurable} if $f^{-1}(B)\in\Sigma_X$ for all $B \in \Sigma_Y$. As a special case, we say $f$ is {\em $\Sigma_X$-measurable} if $\Sigma_Y$ is some well-understood $\sigma$-algebra such as $\calB(\rr)$ and $\calB(\rr)$. 
 
 Let $(\Omega, \calF, \mu)$ be a measure space and let $A\in\calF$. A $\calF$-measurable function $f: A \to [0, \infty)$ is said to be simple if the image $\operatorname{im}(f)$ is a finite set. That is, there exists $n\in\nn$, such that there is a partition $A = A_1 \cup A_2\cup\dots \cup A_n$ and a list of real numbers $c_1, c_2,\dots, c_n\in\rr_+$ so that, for all $x\in A$, 
 \[ s(x) = \sum_{i = 1}^n c_i \bm1_{A_i}(x); \]
@@ -158,6 +158,20 @@ Given a probability space $S = (\Omega, \calF, \pp)$; recall that a function $f:
 We usually denote and call $\pp_X := \pp\circ(X^{-1}):\calB(\rr)\to\rr$ as the {\em pushforward probability measure} and denote the definition by $X\sim S = (\Omega, \calF, \pp)$, or simply $X\sim \pp_X$. Let $B\in\calB(\rr)$, the notation $X\in B$ should be now interpreted as, for the unique preimage $A = X^{-1}(B)$, 
 \[\pp(X\in B) = \pp_X(B) = \pp(X^{-1}(B))  = \pp(A). \] 
 
+\begin{proposition}[Change of variables under pushforward]\label{prop:change-of-variables-under-pushforward}
+Let $(\Omega, \calF, \pp)$ be a probability and $X\sim\pp$; that is, $X:\Omega\to\calX$ for some $\calX\subset\rr$. For any $\calF$-measurable function $h:\rr\to\rr$ such that $h\geq 0$, we have that 
+\[ \int_\Omega g\circ X~\dd\pp = \int_\calX g~\dd\pp_X,\]
+where $\pp_X:= \pp\circ X^{-1}$. 
+\end{proposition}
+\begin{proofsketch}
+The proof starts by expanding the two integrals by their definition that 
+\[ \int_\Omega g\circ X~\dd \pp = \sup_{t\leq g\circ X} \int_\Omega t~\dd \pp \qquad\text{and} \qquad 
+\int_\Omega g~\dd \pp_X = \sup_{s\leq g} \int_\calX s~\dd \pp_X. \]
+The remaining task is to show that 
+$ \int_\Omega g\circ X~\dd \pp \leq \sup_{s\leq g} \int_\calX s~\dd \pp_X$ and  $\int_\Omega g~\dd \pp_X\leq  \sup_{t\leq g\circ X} \int_\Omega t~\dd \pp$; we omit the rest of the proofs due to relevancy. 
+\end{proofsketch}
+
+
 \begin{remark} Let $X\sim (\Omega, \calF, \pp)$ be a continuous random variable, and $\pp_X = \pp\circ X^{-1}$. Since $\pp(X\leq x) = \pp\left(X^{-1}((-\infty, x]))\right) = F_X(x)$ defines the cumulative distribution function, the density function is precisely the Radon-Nikodym derivative $f = \dd\pp_X/\dd\lambda$ with respect to the Lebesgue measure. In particular, let $g$ be another $\rr$-valued function and we evaluate the integral over $A\in\calB(\rr)$ essentially as the Riemann integral 
 \[ \int_A g ~\dd\pp = \int_A g f ~ \dd\lambda = \int_A g(x) f(x) ~\dd x. \]
 As such, we have $X(\Omega) \subset \rr$ and $\ee[X]$ being
@@ -170,6 +184,7 @@ Note that we have re-adopted the $\ee_\pp$ notation for the expectation since, i
 \[\ee_\pp[g] =  \int_{\rr} g(x) ~\pp(\dd x)  =  \int_{\rr} g(x) f(x) ~\lambda(\dd x) \]
 where $f = \dd\pp/\dd\lambda$.  
 
+\subsection{Product Measures}
 
 Let $(\calX, \Sigma_X, \pp)$ and $(\calY, \Sigma_Y, \bqq)$ be probability spaces. We now define the ``independence''-analogy for their underlying probability spaces. Consider the Cartesian product $\calX \times \calY$; we denote the minimal $\sigma$-algebra that contains the subset-products 
 \[ \Sigma_X \otimes \Sigma_Y \superset \{ A \times B : A \in \Sigma_X, B\in \Sigma_Y\}\] and we denote by 
@@ -200,10 +215,17 @@ Let $X_1, X_2, \dots \sim (\calX, \Sigma, \pp)$ be a list of independent and ide
 \pp^{\otimes \infty}:= \bigotimes_{i \in \nn} \pp. \]
 \end{definition}
 
+In particular, we have the following uniqueness argument. 
+
+\begin{proposition}
+Suppose that $X_1\sim \pp_1, X_2\sim\pp_2, \dots, X_n\sim\pp_i$ be a list of indepenent and identially distributed random variables; the law of the joint random variable $(X_1, X_2,\dots, X_n)$ is $\bigotimes_{i=1}^n \pp_i$. \hfill\qedsymbol
+\end{proposition}
+
+
 Yet, though we have the extension theorem, the most common case we consider remains to be a finite-dimensional product set, where we consider only $ n$ independent and identically distributed trials 
 \[ \left( \calX^n,\quad \Sigma^{\otimes n},\quad \pp^{\otimes n } \right). \]
 
-Consider an outcome $\bmy_n = (y_1, y_2, \dots, y_n) \in \calX^n$; the {\em cylinder set of $\bmy_n$} in $\calX^\infty$ is the set determined by finitely many
+[TODO: edit]Consider an outcome $\bmy_n = (y_1, y_2, \dots, y_n) \in \calX^n$; the {\em cylinder set of $\bmy_n$} in $\calX^\infty$ is the set determined by finitely many
 coordinates, 
 \[\{\bmx = (x_1, x_2, \dots) \in\calX^\infty : \forall i\in\{1,2,\dots,n\}, x_i = y_i   \}. \] 
 We omit the further generalization of the definition to an arbitrary index subset $F\subset \nn$ or to the cylinder set of a subset $A \subset \calX^n$, in which both definitions follow intuitively. 
@@ -226,3 +248,22 @@ Take the multiplication, and apply Tonelli's and Fubini's Theorems; we have that
 \[ \pp(A)\bqq(B) = \int_{A\times B} f_X(x)f_Y(y)~ (\mu\otimes \nu)(\dd x, \dd y). \]
 We then have, $(\mu\otimes\nu)$-almost everywhere, that $f_{X,Y}(x, y) = f_X(x)f_Y(y)$. 
 \end{proof}
+
+\section{Limiting Theorems Clarified}
+
+We discussed joint random variables, whose distribution is not a single distribution $\pp$ but the product measure $\pp^{\otimes \infty}$ or the cylinder set $\pp^{\otimes n}$. 
+
+\begin{theorem}[SLLN measure form]
+Let $(\Omega, \calF, \pp)$ be a probability space and $h:\Omega\to\rr$ be a measurable function that satisfies that $\ee_\pp|h|$ is exists and is finite; we have that 
+\[ \pp^{\otimes \infty}\left(
+\left\{\bmx \in \Omega^\nn : \lim_{n\to\infty} \frac1n \sum_{i=1}^n h([\bmx]_i) = \ee_\pp[h] \right\}
+\right) = 1. \]
+\end{theorem}
+
+\begin{theorem}[WLLN measure form]
+Let $(\Omega, \calF, \pp)$ be a probability space, $h:\Omega\to\rr$ be a measurable function such that $ \ee_\pp| h | $ exists and is finite, and $n\in\nn$. For all $\epsilon \in \rr_{++}$, there is some $\eta \in \rr_{++}$ such that 
+\[ \pp^{\otimes n}\left(
+\left\{\bmx \in \Omega^n: \left| \left(\frac1n \sum_{i=1}^n h([\bmx]_i)\right) - \ee_\pp[h]\right| > \epsilon \right\}
+\right) < \eta. \]
+\end{theorem}
+
