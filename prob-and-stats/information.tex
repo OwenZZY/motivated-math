@@ -158,15 +158,24 @@ g_K(x\mid \theta) := \frac{\dd K_{\bqq}(\theta, \cdot)}{ \dd \nu }(x)
 g_\pi := \frac{\dd\pi_\bqq }{\dd\rho}. \] 
 \end{assumption}
 
-With Assumption~\ref{assumption:conditional-kl-divergence}, the syntax sugar from the Radon-Nikodym derivatives exerts its force again. 
+With Assumption~\ref{assumption:conditional-kl-divergence}, the syntactic sugar from the Radon-Nikodym derivatives exerts its force again. Yet we need to ensure that the assumptions can be stated smoothly. 
+
+\begin{proposition}[Absolute continuity of joint probability measures]\label{lemma:abs-cont-joint}
+Suppose that Assumption~\ref{assumption:conditional-kl-divergence} holds. We have that $\pp\ll \bqq$ if and only if $\pi_\pp\ll \pi_\bqq$ and $K_\pp(\theta, \cdot) \ll K_\bqq(\theta, \cdot)$~$\pi_\pp$-almost everywhere. 
+\end{proposition}
+\begin{proofsketch}
+The backward implication holds straightforwardly; we sketch the proof for the forward direction. Suppose $\pp\ll\bqq$; that is, for $ S\times A\in \calF_T\otimes \calF_D $, if $\bqq(S\times A) =0$, then $\pp(S\times A) = 0$, which immediately gives $\pi_\pp\ll\pi_\bqq$. Now, suppose that $K_\bqq(\theta, A) = 0$; we have that $\int_S K_\bqq(\theta, A) \pi_\bqq(\dd\theta) = \bqq(S\times A) = 0$. By the hypothesis, we have $\bpp(S\times A) = 0$ and, thus, $\int_S K_\pp(\theta, A) \pi_\pp(\dd\theta) = 0$. Since $K_\pp(\theta, A)$ is non-negative (i.e., a probability measure), we have that $K_\pp(\theta, \cdot) = 0$ for $\pi_\pp$-a.e..
+
+The remaining of the proof is to show $K_\pp(\theta, \cdot)\ll K_\bqq(\theta, \cdot)$ via $f_K(x\mid \theta) = (\dd K_\pp(\theta, \cdot)/\dd \nu)(x)$ and $g_K(x\mid \theta) = (\dd K_\bqq(\theta, \cdot)/\dd \nu)(x)$; what is left is essentially technical partitioning of any $\pi_\pp$-null set. 
+\end{proofsketch}
 
 \begin{lemma}[Factorization of the joint Radon-Nikodym derivative]\label{lemma:factorization-joint-rn-derivative}
-Suppose that Assumption~\ref{assumption:conditional-kl-divergence} holds and further suppose that $\bpp\ll \bqq$. We have that $\pi_\bpp\ll \pi_\bqq$ and $K_\bpp(\theta, \cdot) \ll K_\bqq(\theta, \cdot)$, for any $\theta\in T$. In particular, we have that 
+Suppose that Assumption~\ref{assumption:conditional-kl-divergence} holds and further suppose that $\bpp\ll \bqq$. We have that $\pi_\bpp\ll \pi_\bqq$ and $K_\bpp(\theta, \cdot) \ll K_\bqq(\theta, \cdot)$, for almost every $\theta\in T$. In particular, we have that 
 \[ \frac{\dd\pp}{\dd\bqq}(\theta, x)
 = \frac{\dd\pi_\bpp}{\dd\pi_\bqq}(\theta)\frac{\dd K_\bpp(\theta, \cdot)}{\dd K_\bqq(\theta, \cdot)}(x). \]
 \end{lemma}
 \begin{proof}
-We assume that Assumption~\ref{assumption:conditional-kl-divergence} holds. The first conclusion on the absolute continuity holds by definition straightforwardly. Observe that the RN-derivatives appearing in the statement are all in the form of  
+We assume that Assumption~\ref{assumption:conditional-kl-divergence} holds and the first conclusion on the absolute continuity holds as in Proposition~\ref{lemma:abs-cont-joint}. Observe that the RN-derivatives appearing in the statement are all in the form of  
 \[ \frac{\dd\pp}{\dd(\rho\otimes\nu)} = \frac{\dd\pp}{\dd\bqq}\frac{\dd\bqq}{\dd(\rho\otimes\nu)}, \quad 
 \frac{\dd\pi_\bpp}{\dd\rho} = \frac{\dd\pi_\bpp}{\dd\pi_\bqq}\frac{\dd\pi_\bqq}{\dd\rho}, 
 \quad\text{and}\quad 
@@ -424,7 +433,7 @@ In general, a model carries more than one tunable parameter (e.g., allowing both
 \bmtheta\rise{t+1} = \bmtheta\rise{t} - \eta_t \nabla H_{\bmx}(\bmtheta\rise{t}).
 \]
 
-\subsection{On Computing an Expectation: Monte Carlo Integration}
+%\subsection{On Computing an Expectation: Monte Carlo Integration}
 
 \section{Conclusion}
 Deceptively simple in form, this recursion immediately exposes five burdens that we defer to a dedicated chapter on statistical computation:
