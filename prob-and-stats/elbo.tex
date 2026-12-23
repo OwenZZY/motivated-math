@@ -119,7 +119,51 @@ as per Lemma~\ref{lemma:sigmoid}, we have the coefficient $\sig(z;k,c_{i-1}) - \
 and we have that $\bqq_{\bmtheta_k} \convergeInProb \pp$ for $k\to\infty$ almost everywhere (that is, everywhere except $z\in\{c_1, c_2,\dots, c_{t-1}\}$. 
 \end{example}
 
-\subsection{On Computing }
+\subsection{Extended Reality}
+
+Previously, we have made an assumption that each reality $\pp$, which is approximated by the family $\calQ$, and the reality is coupled with a latent space following $\pi = N(0,1)$ so that our world is essentially 
+\[ N(0,1)\ltimes \bpp\qquad\text{and}\qquad \{N(0,1)\ltimes\QQ: \bqq\in\calQ \}.\] 
+Yet, the law of the latent space $\pi$ has no necessary reason to be $N(0,1)$; we will discuss its choice convention in practice later on. In this section, we proceed with a broader landscape on viewing the ``reality'' and consider a ``dual'' question about the latent space. 
+
+Let $\calK(D, \calF_\calZ)$ be the collection of Markov kernels from $D$ to $\calF_\calZ$; we start this subsection by considering a dual problem with the inverse Markov kernel $R_\bmtheta$ where by Theorem~\ref{thm:bayes-kernel-form} 
+\[ \int_S K_\bmtheta(z, A) ~\pi(\dd z) = \bjj_\bmtheta(S \times A) = \int_A R_\bmtheta(x, S)~\bqq_\bmtheta(\dd x) \]
+
+As we hypothetically assumed $\pp$ over the data space, we then apply a len over the disintegration theorem, and we take the inverse direction so that, for $A\subset D$, we denote and define a Markov kernel from $\calZ$ to $\calF_D$ and joint probability 
+\[ L(x, \cdot) := \pi\qquad\text{so that}\qquad \MM_L(S\times A) := \int_A L(x, S)~\pp(\dd x). \]
+with some hypothetical parameter $\bmtheta\in T$, is to ask what is the optimal extension kernel $L\rast$ so that 
+\begin{equation} \label{eqn:optimize-kl-extended-reality}
+L\rast = \arginf_{L\in\calK(D, \calF_\calZ)} \kl{\MM_L}{\JJ_\bmtheta}. 
+\end{equation}
+Now, by construction, we have 
+\[ \MM_L(S\times A) = \int_A L(x, S)~\pp(\dd x) \qquad\text{and}\qquad 
+\bjj_\bmtheta(S\times A) = \int_A R_{\bmtheta}(x, S) ~\bqq_\bmtheta(\dd x) \]
+where $R_\bmtheta: D\times \calF_\calZ \to \rr$ is the inverse Markov kernel of $K_\bmtheta$. 
+
+\begin{remark}
+Here we remark on an extension of the definition of the KL-divergence and the following assumption. We defined the KL-divergence to be $\kl{\pp}{\bqq} = \ee[I_{\bqq, \nu} - I_{\pp, \nu}]$ when $\pp\ll\bqq$ in the sense that the modelling of $\bpp$ to approximates $\pp$ covers all possible outcome of $\pp$. It is then natural to define 
+\[ \kl{\bpp}{\bqq} := \infty \quad \text{if }\bpp \not\ll \bqq  \]
+in the sense that there is some outcome of reality not covered by the model, which is ``very surprising.'' 
+
+Yet, even with $\pp\ll\bqq$, the expected excess surprise may not exist (converge). Throughout the subsequent discussion, we assume that the proposed model $\bqq_{\bmtheta}$ has finite expected excess surprise against reality, i.e., \(\mathrm{KL}(\mathbf P\|\mathbf Q_{\boldsymbol{\theta}})<\infty\). This condition is satisfied, for instance, whenever both distributions are finite convex combinations of nondegenerate Gaussian distributions.
+\end{remark}
+
+We now come back to the optimization problem (\ref{eqn:optimize-kl-extended-reality}). Since we have made the hypothesis on our approximation family so that all $\bqq\in\calQ$ satisfy $\pp\ll \bqq$, by Lemma~\ref{lemma:abs-cont-joint}, we have $\MM_L\ll\bjj$ if and only if $L(x,\cdot) \ll R_\bmtheta(x, \cdot)$ $\pp$-almost every $x\in D$. We then apply the chain rule for KL-divergence, Theorem~\ref{thm:kl-chain-rule}, so that 
+\[ \kl{\MM_L}{ \bjj_\bmtheta } = \kl{\pp}{\bqq_\bmtheta}
++ \kl{L}{R_\bmtheta\mid \pp}. \]
+By Corollary~\ref{cor:kl-marginal-dpi}, we have $\kl{L}{R_\bmtheta\mid \pp}\geq0$ and, note particularly that, $R_\bmtheta \in \calK(D, \calF_\calZ)$. Along with Gibbs' inequality (Theorem~\ref{thm:gibbs}), the KL-divergence is always non-negative, and the minimization problem is defined and, if $L = R_\bmtheta$  for $\pp$-almost everywhere, then we have 
+\[ \inf_{\substack{\bmtheta\in T, \\L\in\calK(D, \calF_\calZ)}}\kl{\MM_L}{ \bjj_\bmtheta } = \inf_{\bmtheta\in T} \kl{\pp}{\bqq_\bmtheta}. \]
+
+\begin{proposition}
+For each fixed $\bmtheta\in T$, we have that 
+\[ \min_{L\in \calK(D, \calF_\calZ)} \kl{\MM_L}{\bjj_\bmtheta} = \kl{\pp}{\bqq_\bmtheta}. \]
+Moreover, the minimum is attained if and only if $ L(x, \cdot) = R_\bmtheta(x, \cdot) $
+for $\pp$-almost everywhere, where $R_\bmtheta(x, \cdot)$ is the inversed Markov kernel. 
+\end{proposition}
+\begin{corollary}
+
+\end{corollary}
+
+\subsection{}
 
 We continue on to the discussion of the statistical task of minimizing the surprise $H_\nu(\pp, \bqq_\bmtheta)$ over $\bmtheta\in T$. Following the discussion as in Section~\ref{section:mle}, the computational aspect follows the empirical cross-entropy and Monte Carlo Integration so that we approximate the reality with 
 \[ \hat\ee_{n,\pp}[-\ln\circ g_\bmtheta] ~\convergeas ~\ee_\pp[-\ln\circ g_\bmtheta] = H_\nu(\pp, \bqq_\bmtheta), \]

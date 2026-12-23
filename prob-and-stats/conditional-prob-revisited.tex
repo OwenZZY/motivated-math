@@ -277,7 +277,7 @@ where we would define $\pp(\Theta\in S\mid X = x) := K\rdag(x, S)$.
 %Conversely, given two kernals that defines both 
 %\end{corollary}\calF_{\calD}
 
-\begin{theorem}[Bayes, kernel form]
+\begin{theorem}[Bayes, kernel form]\label{thm:bayes-kernel-form}
 Let $\pp$ be a probability measure on $(T\times\calD,\ \calF_T\otimes\calF_{\calD})$ with marginals $\pi$ and $m$, and suppose $(\calD,\calF_{\calD})$ and $(T,\calF_T)$ are standard Borel. There exist Markov kernels $K:T\times\calF_{\calD}\to[0,1]$ and $K\rdag:\calD\times\calF_T\to[0,1]$ such that, for every $S\in\calF_T$ and $A\in\calF_{\calD}$,
 \[ \pp(S\times A) = \int_S K(\theta, A)~\pi(\dd\theta) = \int_A K\rdag(x, S)~m(\dd x). \]
 Moreover $K(\cdot, A)$ is unique up to $\pi$-null sets and $K\rdag(\cdot, S)$ up to $m$-null sets. Conversely, any pair $(\pi, K)$ generates such a joint probability measure $\pp$ by Proposition~\ref{prop:kernel-to-joint}, whose $\calD$-marginal is forced to be $m(A)=\int_T K(\theta,A)~\pi(\dd\theta)$; if $(T,\calF_T)$ is standard Borel, the dual kernel $K\rdag$ then exists for it.
